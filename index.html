@@ -292,23 +292,316 @@
             transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.18, 1);
         }
 
+        /* ================= BACK BUTTON & TOGGLE BAR ================= */
+        .earnova-back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(30, 58, 138, 0.28);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #38bdf8;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .earnova-back-btn:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateX(-2px);
+        }
+
+        .earnova-toggle-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0 12px 0;
+            width: 100%;
+            align-items: start;
+            box-sizing: border-box;
+        }
+        .earnova-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            height: 46px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.28), rgba(14, 165, 233, 0.16));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: center;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .earnova-toggle-btn::after {
+            content: "▾";
+            font-size: 12px;
+            opacity: 0.85;
+            transition: transform 0.2s ease;
+        }
+        .earnova-toggle-btn.active {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+        .earnova-toggle-btn.active::after {
+            transform: rotate(180deg);
+        }
+        .earnova-hidden-section {
+            display: none !important;
+        }
+        @keyframes earnovaSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .earnova-panel-open {
+            animation: earnovaSlideIn 0.2s ease-out;
+        }
+        @media (max-width: 768px) {
+            .earnova-compact-mobile {
+                max-height: 62vh;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 14px !important;
+            }
+        }
+
+        /* ================= OFFER DETAILS OVERLAYS ================= */
+        .offer-details-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #050c1d;
+            overflow-y: auto;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            color: #ffffff;
+        }
+        .offer-details-backdrop.is-open {
+            display: block;
+        }
+        .offer-details-panel {
+            max-width: 520px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 18px 16px 96px;
+            background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
+            position: relative;
+        }
+        .offer-details-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .offer-back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(15, 36, 77, 0.9);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .offer-details-heading {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .offer-hero-card {
+            background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+        .offer-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .offer-verified-pill {
+            font-size: 11px;
+            font-weight: 700;
+            color: #7dd3fc;
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(125, 211, 252, 0.3);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+        .offer-reward-pill {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .offer-hero-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .offer-hero-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .offer-hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+        .offer-hero-desc {
+            margin: 4px 0 8px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+        .offer-status-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #93c5fd;
+            background: rgba(30, 58, 138, 0.45);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .offer-path-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+        .offer-step-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .offer-step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #0d234d;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .offer-step-card {
+            flex: 1;
+            background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .offer-step-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .offer-step-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .offer-step-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .offer-step-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #cbd5e1;
+        }
+        .offer-step-list li {
+            margin-bottom: 5px;
+        }
+        .offer-bottom-cta-wrap {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 14px 16px;
+            background: rgba(5, 13, 33, 0.94);
+            border-top: 1px solid rgba(96, 165, 250, 0.2);
+            display: flex;
+            justify-content: center;
+        }
+        .offer-start-now-btn {
+            width: 100%;
+            max-width: 488px;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 18px;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #060f24; }
         ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 99px; }
     </style>
 </head>
-<body class="text-slate-200 relative min-h-screen flex flex-col pb-20 md:pb-0">
+<body class="text-slate-200 relative min-h-screen flex flex-col pb-12 md:pb-0">
 
 <!-- TOAST NOTIFICATION CONTAINER -->
-<div id="toast-container" class="fixed bottom-24 md:bottom-5 left-1/2 -translate-x-1/2 z-[200] flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
+<div id="toast-container" class="fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 z-[200] flex flex-col gap-2 pointer-events-none w-max max-w-[90vw]"></div>
 
-<!-- TOP HEADER (Z-INDEX 30 SO DESKTOP & MOBILE SIDEBAR STAY ABOVE IT CLEANLY) -->
+<!-- TOP HEADER -->
 <header class="bg-[#08122b]/95 backdrop-blur-md border-b border-blue-500/20 sticky top-0 z-30">
     <div class="md:pl-64">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between md:justify-end h-16 gap-3">
 
-                <!-- Mobile Hamburger Button Only (No Duplicate Brand Header) -->
+                <!-- Mobile Hamburger Button -->
                 <button type="button" onclick="toggleMobileSidebar()" aria-label="Open Navigation Menu" class="md:hidden h-10 w-10 rounded-xl bg-[#0f1d44] hover:bg-[#16295c] border border-blue-400/30 text-slate-200 flex items-center justify-center shrink-0 transition">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -322,19 +615,19 @@
                         <span class="font-extrabold text-amber-300 text-xs sm:text-sm tracking-tight"><span id="header-balance">0.00</span></span>
                     </button>
 
-                    <!-- Header Sign In Button (Shown when logged out) -->
+                    <!-- Header Sign In Button -->
                     <button id="header-login-btn" onclick="openLoginModal()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm px-4 py-1.5 sm:py-2 rounded-full border border-blue-400/30 shadow transition">
                         Sign In
                     </button>
 
-                    <!-- Profile Menu Wrapper (Shown when logged in) -->
+                    <!-- Profile Menu Wrapper -->
                     <div id="user-profile-info" class="profile-menu-wrapper hidden">
                         <button class="profile-trigger shrink-0 pr-1.5" id="profileBtn" onclick="toggleProfileMenu()" aria-label="Account Menu">
                             <img id="nav-profile-pic" src="https://www.svgrepo.com/show/498547/profile.svg" onerror="this.src='https://www.svgrepo.com/show/498547/profile.svg'" alt="Profile" class="nav-avatar">
                             <svg class="w-3.5 h-3.5 text-slate-400 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
                         </button>
 
-                        <!-- Clean Dark Navy Account Dropdown -->
+                        <!-- Account Dropdown -->
                         <div class="profile-dropdown" id="profileDropdown">
                             <div class="dropdown-header">
                                 <img id="dropdown-profile-pic" src="https://www.svgrepo.com/show/498547/profile.svg" onerror="this.src='https://www.svgrepo.com/show/498547/profile.svg'" alt="User" class="dropdown-avatar">
@@ -377,10 +670,10 @@
                             <div class="dropdown-divider"></div>
 
                             <div class="dropdown-group">
-                               <a href="https://wa.me/918368781802?text=Hi%20Earnova%20Support%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener noreferrer" onclick="closeProfileMenu();" class="dropdown-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                <span>Help &amp; Support</span>
-                             </a>
+                                <a href="https://wa.me/918368781802?text=Hi%20Earnova%20Support%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener noreferrer" onclick="closeProfileMenu();" class="dropdown-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                    <span>Help &amp; Support</span>
+                                </a>
 
                                 <a href="privacy.html" target="_blank" onclick="closeProfileMenu();" class="dropdown-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -406,12 +699,12 @@
 </header>
 
 <!-- MOBILE SIDEBAR BACKDROP -->
-<div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-40 hidden md:hidden"></div>
+<div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-40 hidden md:hidden"></div>
 
-<!-- LEFT SIDEBAR NAVIGATION (EARNOVA) -->
+<!-- LEFT SIDEBAR NAVIGATION -->
 <aside id="leftSidebar" class="fixed top-0 bottom-0 left-0 w-64 -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col bg-[#08122b] border-r border-blue-500/20 z-50 justify-between p-4 shadow-2xl md:shadow-none">
     <div class="space-y-6 pt-1">
-        <!-- Brand Block Inside Sidebar -->
+        <!-- Brand Block -->
         <div class="flex items-center justify-between gap-2 px-1.5 py-1">
             <div onclick="showTab('dashboard'); closeMobileSidebar();" class="flex items-center gap-3 cursor-pointer min-w-0">
                 <div class="h-10 w-10 rounded-xl bg-[#0f1d44] border border-blue-400/30 p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
@@ -423,13 +716,12 @@
                 </div>
             </div>
 
-            <!-- Mobile Close Drawer Button -->
             <button type="button" onclick="closeMobileSidebar()" aria-label="Close Navigation Menu" class="md:hidden h-8 w-8 rounded-lg bg-[#0f1d44] border border-blue-400/25 text-slate-300 hover:text-white flex items-center justify-center shrink-0">
                 ✕
             </button>
         </div>
 
-        <!-- 5 Navigation Links -->
+        <!-- Navigation Links -->
         <nav class="space-y-1.5" aria-label="Sidebar Navigation">
             <button id="sbtn-dashboard" onclick="showTab('dashboard'); closeMobileSidebar();" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/15 transition text-left">
                 <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -465,10 +757,13 @@
                 </svg>
                 <span>Withdraw</span>
             </button>
+
             <div class="my-2 border-t border-blue-500/20"></div>
 
-            <a href="https://wa.me/918368781802?text=Hi%20Earnova%20Support%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener noreferrer" onclick="closeProfileMenu();" class="dropdown-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="https://wa.me/918368781802?text=Hi%20Earnova%20Support%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener noreferrer" onclick="closeMobileSidebar();" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/15 transition text-left">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
                 <span>Help &amp; Support</span>
             </a>
 
@@ -479,7 +774,7 @@
                 <span>Privacy Policy</span>
             </a>
 
-            <button id="sbtn-logout" onclick="closeMobileSidebar(); logout();" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/15 transition text-left">
+            <button id="sbtn-logout" onclick="closeMobileSidebar(); logout();" class="sidebar-nav-btn hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/15 transition text-left">
                 <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
                 </svg>
@@ -502,9 +797,8 @@
         <!-- ==================== HOME / DASHBOARD TAB ==================== -->
         <section id="dashboard" class="tab-content active space-y-6 md:space-y-8">
 
-            <!-- CLEAN, SLEEK DARK NAVY HERO SECTION (NO CLUTTERED INNER BOX) -->
+            <!-- HERO SECTION -->
             <div class="navy-card rounded-2xl relative overflow-hidden p-6 sm:p-8 md:p-10">
-                <!-- Subtle Ambient Glow for Desktop Balance -->
                 <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-24 right-16 w-56 h-56 rounded-full bg-amber-400/10 blur-3xl"></div>
 
@@ -554,7 +848,7 @@
                 </div>
             </div>
 
-            <!-- SIGN IN BANNER (Only shown when logged out) -->
+            <!-- SIGN IN BANNER -->
             <div id="google-login-section" class="navy-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="text-center sm:text-left">
                     <h2 class="font-bold text-base text-white">Sign in to Track Your Offers &amp; Wallet Balance</h2>
@@ -584,1284 +878,79 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  
-<!-- TIDE APP ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <span class="text-base font-extrabold text-sky-300 tracking-tight">tide</span>
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Tide Business Account App</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Mobile App • Account Open + ₹50 Funding • 45–60d</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹95</span>
-        <button type="button" onclick="openTideAppDetails()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
-
-<!-- OFFER DETAILS OVERLAY (TIDE APP) -->
-<div id="tideAppOfferDetails" class="td-details-backdrop" aria-hidden="true">
-    <div class="td-details-panel">
-        <div class="td-details-header">
-            <button type="button" onclick="closeTideAppDetails()" class="td-back-btn" aria-label="Back">←</button>
-            <h2 class="td-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="td-hero-card">
-            <div class="td-hero-top">
-                <span class="td-verified-pill">✓ VERIFIED TASK</span>
-                <span class="td-reward-pill">+₹95</span>
-            </div>
-            <div class="td-hero-main">
-                <div class="td-hero-icon">tide</div>
-                <div>
-                    <div class="td-hero-title">TIDE APP</div>
-                    <p class="td-hero-desc">Business account &amp; admin tools for freelancers, contractors &amp; businesses</p>
-                    <div class="td-status-tag">Cashback Allowed • Mobile App • Min ₹50 Deposit</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="td-path-label">COMPLETION PATH</div>
-
-        <div class="td-step-wrap">
-            <div class="td-step-num">01</div>
-            <div class="td-step-card">
-                <div class="td-step-head">
-                    <span class="td-step-title">Account Open &amp; ₹50 Funding</span>
-                    <span class="td-step-meta">FINAL • +₹95</span>
-                </div>
-                <ol class="td-step-list">
-                    <li>Click <strong>Start Now</strong> below and install the <strong>Tide App</strong> on mobile</li>
-                    <li>Enter email &amp; mobile number, verify email and mobile OTP, and complete registration</li>
-                    <li>Open the account successfully and add at least <strong>₹50 deposit/funding</strong> (only funded accounts qualify)</li>
-                    <li>Validation &amp; payout take 45–60 days (Organic/Bio traffic only; YouTube &amp; paid ads not allowed)</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="td-bottom-cta-wrap">
-            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fwww.tide.co%2Fen-IN%2F" target="_blank" rel="noopener noreferrer nofollow" class="td-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
-
-<style>
-    .td-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
-
-    .td-details-backdrop.is-open {
-        display: block;
-    }
-
-    .td-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
-
-    .td-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .td-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .td-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
-
-    .td-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .td-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .td-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .td-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .td-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .td-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #1d4ed8, #0284c7);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 17px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .td-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .td-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .td-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .td-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .td-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .td-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .td-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .td-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .td-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .td-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .td-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .td-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .td-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .td-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openTideAppDetails() {
-        var el = document.getElementById("tideAppOfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeTideAppDetails() {
-        var el = document.getElementById("tideAppOfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>
+                    <!-- TIDE APP ROW CARD -->
+                    <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <span class="text-base font-extrabold text-sky-300 tracking-tight">tide</span>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Tide Business Account App</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Mobile App • Account Open + ₹50 Funding • 45–60d</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-amber-300 text-base mb-1">₹95</span>
+                            <button type="button" onclick="openOfferModal('tideAppOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                        </div>
+                    </div>
 
                     <!-- SCAPIA CREDIT CARD ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <span class="text-base font-extrabold text-orange-400 tracking-tight">SC</span>
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback • YT Allowed</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Scapia Federal Bank Credit Card</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Age 23–60 • CIBIL 720+ • Card Disbursal • 45–60d</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
-        <button type="button" onclick="openScapiaCardDetails()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
+                    <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <span class="text-base font-extrabold text-orange-400 tracking-tight">SC</span>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback • YT Allowed</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Scapia Federal Bank Credit Card</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Age 23–60 • CIBIL 720+ • Card Disbursal • 45–60d</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                            <button type="button" onclick="openOfferModal('scapiaCardOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                        </div>
+                    </div>
 
-<!-- OFFER DETAILS OVERLAY (SCAPIA CREDIT CARD) -->
-<div id="scapiaCardOfferDetails" class="sc-details-backdrop" aria-hidden="true">
-    <div class="sc-details-panel">
-        <div class="sc-details-header">
-            <button type="button" onclick="closeScapiaCardDetails()" class="sc-back-btn" aria-label="Back">←</button>
-            <h2 class="sc-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="sc-hero-card">
-            <div class="sc-hero-top">
-                <span class="sc-verified-pill">✓ VERIFIED TASK</span>
-                <span class="sc-reward-pill">+₹250</span>
-            </div>
-            <div class="sc-hero-main">
-                <div class="sc-hero-icon">SC</div>
-                <div>
-                    <div class="sc-hero-title">SCAPIA CREDIT CARD</div>
-                    <p class="sc-hero-desc">Federal Bank travel credit card with zero forex markup &amp; airport lounge perks</p>
-                    <div class="sc-status-tag">Age 23–60 • CIBIL 720+ • 5-Day Cookie • 45–60 Days</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="sc-path-label">COMPLETION PATH</div>
-
-        <div class="sc-step-wrap">
-            <div class="sc-step-num">01</div>
-            <div class="sc-step-card">
-                <div class="sc-step-head">
-                    <span class="sc-step-title">Card Application &amp; Disbursal</span>
-                    <span class="sc-step-meta">FINAL • +₹250</span>
-                </div>
-                <ol class="sc-step-list">
-                    <li>Click <strong>Start Now</strong> below to open the Scapia Credit Card application page</li>
-                    <li>Fill the initial form, confirm OTP, and complete work &amp; application details</li>
-                    <li>Complete verification on the call from the team until the card is disbursed</li>
-                    <li>Eligibility: Age 23–60 years, CIBIL 720+, valid ID/address proof (Mobile Web &amp; Desktop)</li>
-                    <li>Complete within 5 days of clicking; validation takes 45–60 days (Organic &amp; YouTube allowed; paid ads not allowed)</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="sc-bottom-cta-wrap">
-            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fapply.scapia.cards%2F" target="_blank" rel="noopener noreferrer nofollow" class="sc-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
-
-<style>
-    .sc-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
-
-    .sc-details-backdrop.is-open {
-        display: block;
-    }
-
-    .sc-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
-
-    .sc-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .sc-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .sc-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
-
-    .sc-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .sc-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .sc-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .sc-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .sc-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .sc-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #ea580c, #1d4ed8);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .sc-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .sc-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .sc-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .sc-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .sc-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .sc-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .sc-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .sc-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .sc-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .sc-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .sc-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .sc-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .sc-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .sc-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openScapiaCardDetails() {
-        var el = document.getElementById("scapiaCardOfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeScapiaCardDetails() {
-        var el = document.getElementById("scapiaCardOfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>
-                    
                     <!-- KOTAK 811 ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="kotak.png" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-rose-400 tracking-tight\'>811</span>'" class="w-full h-full object-cover" alt="Kotak 811">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Banking • Savings</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Kotak 811 Savings Account</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Zero Balance A/c &amp; ₹2,000+ Deposit • Age 25–45</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
-        <button type="button" onclick="openKotak811Details()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
+                    <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <img src="kotak.png" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-rose-400 tracking-tight\'>811</span>'" class="w-full h-full object-cover" alt="Kotak 811">
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Banking • Savings</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Kotak 811 Savings Account</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Zero Balance A/c &amp; ₹2,000+ Deposit • Age 25–45</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                            <button type="button" onclick="openOfferModal('kotak811OfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                        </div>
+                    </div>
 
-<!-- OFFER DETAILS OVERLAY (KOTAK 811) -->
-<div id="kotak811OfferDetails" class="k811-details-backdrop" aria-hidden="true">
-    <div class="k811-details-panel">
-        <div class="k811-details-header">
-            <button type="button" onclick="closeKotak811Details()" class="k811-back-btn" aria-label="Back">←</button>
-            <h2 class="k811-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="k811-hero-card">
-            <div class="k811-hero-top">
-                <span class="k811-verified-pill">✓ VERIFIED TASK</span>
-                <span class="k811-reward-pill">+₹250</span>
-            </div>
-            <div class="k811-hero-main">
-                <div class="k811-hero-icon">811</div>
-                <div>
-                    <div class="k811-hero-title">KOTAK 811</div>
-                    <p class="k811-hero-desc">Zero balance digital savings account with virtual debit card</p>
-                    <div class="k811-status-tag">Age 25–45 • Min ₹2,000 Deposit • 30 Days</div>
+                    <!-- FIVERR ROW CARD -->
+                    <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <span class="text-base font-extrabold text-emerald-400 tracking-tight">fi</span>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Fiverr First Service Order</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Freelance Marketplace • Paid Service Order • 45–60d</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                            <button type="button" onclick="openOfferModal('fiverrOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="k811-path-label">COMPLETION PATH</div>
-
-        <div class="k811-step-wrap">
-            <div class="k811-step-num">01</div>
-            <div class="k811-step-card">
-                <div class="k811-step-head">
-                    <span class="k811-step-title">Account Open &amp; Initial Deposit</span>
-                    <span class="k811-step-meta">FINAL • +₹250</span>
-                </div>
-                <ol class="k811-step-list">
-                    <li>Click <strong>Start Now</strong> below to open the official Kotak 811 website</li>
-                    <li>Register for a new Kotak 811 account using your PAN, Aadhaar &amp; basic details</li>
-                    <li>Complete KYC &amp; deposit <strong>₹2,000 or above</strong> in your new Kotak 811 account</li>
-                    <li>Eligibility: Age 25–45 years, income ₹3L+ (complete in one session without ad-blocker; missing claims not allowed)</li>
-                    <li>Tracking updates in 96 hours and reward confirms within 30 days</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="k811-bottom-cta-wrap">
-            <a href="https://bilty.co/wCDELY" target="_blank" rel="noopener noreferrer nofollow" class="k811-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
-
-<style>
-    .k811-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
-
-    .k811-details-backdrop.is-open {
-        display: block;
-    }
-
-    .k811-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
-
-    .k811-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .k811-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .k811-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
-
-    .k811-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .k811-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .k811-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .k811-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .k811-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .k811-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #e11d48, #1d4ed8);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .k811-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .k811-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .k811-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .k811-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .k811-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .k811-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .k811-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .k811-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .k811-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .k811-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .k811-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .k811-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .k811-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .k811-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openKotak811Details() {
-        var el = document.getElementById("kotak811OfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeKotak811Details() {
-        var el = document.getElementById("kotak811OfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>
-
-   <!-- FIVERR ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <span class="text-base font-extrabold text-emerald-400 tracking-tight">fi</span>
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Fiverr First Service Order</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Freelance Marketplace • Paid Service Order • 45–60d</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
-        <button type="button" onclick="openFiverrDetails()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
-
-<!-- OFFER DETAILS OVERLAY (FIVERR) -->
-<div id="fiverrOfferDetails" class="fv-details-backdrop" aria-hidden="true">
-    <div class="fv-details-panel">
-        <div class="fv-details-header">
-            <button type="button" onclick="closeFiverrDetails()" class="fv-back-btn" aria-label="Back">←</button>
-            <h2 class="fv-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="fv-hero-card">
-            <div class="fv-hero-top">
-                <span class="fv-verified-pill">✓ VERIFIED TASK</span>
-                <span class="fv-reward-pill">+₹250</span>
-            </div>
-            <div class="fv-hero-main">
-                <div class="fv-hero-icon">fi</div>
-                <div>
-                    <div class="fv-hero-title">FIVERR</div>
-                    <p class="fv-hero-desc">Global freelance marketplace for design, web, video, writing &amp; digital services</p>
-                    <div class="fv-status-tag">Cashback Allowed • Paid Service Purchase • 45–60 Days</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="fv-path-label">COMPLETION PATH</div>
-
-        <div class="fv-step-wrap">
-            <div class="fv-step-num">01</div>
-            <div class="fv-step-card">
-                <div class="fv-step-head">
-                    <span class="fv-step-title">Account Signup &amp; Service Purchase</span>
-                    <span class="fv-step-meta">FINAL • +₹250</span>
-                </div>
-                <ol class="fv-step-list">
-                    <li>Click <strong>Start Now</strong> below to open the official Fiverr website</li>
-                    <li>Create a new Fiverr buyer account and purchase any eligible freelance service</li>
-                    <li>Complete payment in one session without ad-blockers (missing claims are not accepted)</li>
-                    <li>Tracking updates within 48 hours and reward validates in 45–60 days (Organic/Bio traffic only; YouTube &amp; paid ads not allowed)</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="fv-bottom-cta-wrap">
-            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fwww.fiverr.com" target="_blank" rel="noopener noreferrer nofollow" class="fv-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
-
-<style>
-    .fv-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
-
-    .fv-details-backdrop.is-open {
-        display: block;
-    }
-
-    .fv-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
-
-    .fv-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .fv-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .fv-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
-
-    .fv-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .fv-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .fv-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .fv-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .fv-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .fv-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #059669, #1d4ed8);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .fv-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .fv-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .fv-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .fv-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .fv-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .fv-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .fv-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .fv-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .fv-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .fv-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .fv-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .fv-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .fv-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .fv-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openFiverrDetails() {
-        var el = document.getElementById("fiverrOfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeFiverrDetails() {
-        var el = document.getElementById("fiverrOfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>                 
 
             <!-- BONUS EARNINGS / MEMBER ACTIVITIES -->
             <div class="space-y-3.5">
@@ -2007,655 +1096,243 @@
         <!-- ==================== PARTNER OFFERS / TASKS TAB ==================== -->
         <section id="tasks" class="tab-content max-w-4xl mx-auto py-2">
             <div class="mb-5">
-                <button onclick="showTab('dashboard')" class="text-blue-400 font-semibold text-xs hover:underline mb-2 inline-block">← Back to Home</button>
+                <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                </button>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-white">All Verified Partner Offers</h2>
                 <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Complete partner offers carefully according to their instructions to receive wallet credit after verification.</p>
             </div>
 
             <div class="w-full space-y-3.5">
-              <!-- CREDITLINKS ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <span class="text-base font-extrabold text-sky-300 tracking-tight">CL</span>
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback • YT Allowed</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">CreditLinks Instant Loan</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Desktop Only • Mobile OTP + Income Form • 45–60d</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹300</span>
-        <button type="button" onclick="openCreditLinksDetails()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
-
-<!-- OFFER DETAILS OVERLAY (CREDITLINKS) -->
-<div id="creditlinksOfferDetails" class="cl-details-backdrop" aria-hidden="true">
-    <div class="cl-details-panel">
-        <div class="cl-details-header">
-            <button type="button" onclick="closeCreditLinksDetails()" class="cl-back-btn" aria-label="Back">←</button>
-            <h2 class="cl-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="cl-hero-card">
-            <div class="cl-hero-top">
-                <span class="cl-verified-pill">✓ VERIFIED TASK</span>
-                <span class="cl-reward-pill">Upto ₹300</span>
-            </div>
-            <div class="cl-hero-main">
-                <div class="cl-hero-icon">CL</div>
-                <div>
-                    <div class="cl-hero-title">CREDITLINKS</div>
-                    <p class="cl-hero-desc">Alternative non-bank personal &amp; business financial loans</p>
-                    <div class="cl-status-tag">Cashback Allowed • Desktop Browser Only • 45–60 Days</div>
+                <!-- CREDITLINKS ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-sky-300 tracking-tight">CL</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback • YT Allowed</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">CreditLinks Instant Loan</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Desktop Only • Mobile OTP + Income Form • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹300</span>
+                        <button type="button" onclick="openOfferModal('creditlinksOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="cl-path-label">COMPLETION PATH</div>
-
-        <div class="cl-step-wrap">
-            <div class="cl-step-num">01</div>
-            <div class="cl-step-card">
-                <div class="cl-step-head">
-                    <span class="cl-step-title">Loan Application &amp; Disbursal</span>
-                    <span class="cl-step-meta">FINAL • Upto ₹300</span>
+                <!-- SCAPIA CREDIT CARD ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-orange-400 tracking-tight">SC</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback • YT Allowed</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Scapia Federal Bank Credit Card</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Age 23–60 • CIBIL 720+ • Card Disbursal • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                        <button type="button" onclick="openOfferModal('scapiaCardOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
                 </div>
-                <ol class="cl-step-list">
-                    <li>Open this offer on a <strong>Desktop / Laptop browser</strong> (Mobile Web/App not tracked)</li>
-                    <li>Click <strong>Start Now</strong> below to visit CreditLinks</li>
-                    <li>Verify mobile number via OTP and fill the income details form</li>
-                    <li>Complete loan application (reward depends on approved loan amount; disputed/cancelled loans do not qualify)</li>
-                    <li>Validation takes 45–60 days (Organic &amp; YouTube allowed; paid ads/SEM not allowed)</li>
-                </ol>
-            </div>
-        </div>
 
-        <div class="cl-bottom-cta-wrap">
-            <a href="https://inr.deals/BEUni7" target="_blank" rel="noopener noreferrer nofollow" class="cl-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
+                <!-- KOTAK 811 ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="kotak.png" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-rose-400 tracking-tight\'>811</span>'" class="w-full h-full object-cover" alt="Kotak 811">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Banking • Savings</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Kotak 811 Savings Account</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Zero Balance A/c &amp; ₹2,000+ Deposit • Age 25–45</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                        <button type="button" onclick="openOfferModal('kotak811OfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
 
-<style>
-    .cl-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
+                <!-- FIVERR ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-emerald-400 tracking-tight">fi</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Fiverr First Service Order</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Freelance Marketplace • Paid Service Order • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                        <button type="button" onclick="openOfferModal('fiverrOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
 
-    .cl-details-backdrop.is-open {
-        display: block;
-    }
-
-    .cl-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
-
-    .cl-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .cl-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .cl-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
-
-    .cl-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .cl-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .cl-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .cl-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .cl-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .cl-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #1d4ed8, #0284c7);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .cl-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .cl-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .cl-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .cl-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .cl-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .cl-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .cl-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .cl-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .cl-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .cl-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .cl-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .cl-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .cl-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .cl-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openCreditLinksDetails() {
-        var el = document.getElementById("creditlinksOfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeCreditLinksDetails() {
-        var el = document.getElementById("creditlinksOfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>
+                <!-- TIDE APP ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-sky-300 tracking-tight">tide</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Tide Business Account App</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Mobile App • Account Open + ₹50 Funding • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹95</span>
+                        <button type="button" onclick="openOfferModal('tideAppOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
 
                 <!-- CREDITMANTRI ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <span class="text-base font-extrabold text-sky-300 tracking-tight">₹CM</span>
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">CreditMantri Credit Score</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">OTP + PAN &amp; profiling • Age 25–55 • 45–60d</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-amber-300 text-base mb-1">₹8</span>
-        <button type="button" onclick="openCreditMantriDetails()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
-    </div>
-</div>
-
-<!-- OFFER DETAILS OVERLAY (CREDITMANTRI) -->
-<div id="creditmantriOfferDetails" class="cm-details-backdrop" aria-hidden="true">
-    <div class="cm-details-panel">
-        <div class="cm-details-header">
-            <button type="button" onclick="closeCreditMantriDetails()" class="cm-back-btn" aria-label="Back">←</button>
-            <h2 class="cm-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="cm-hero-card">
-            <div class="cm-hero-top">
-                <span class="cm-verified-pill">✓ VERIFIED TASK</span>
-                <span class="cm-reward-pill">+₹8</span>
-            </div>
-            <div class="cm-hero-main">
-                <div class="cm-hero-icon">₹CM</div>
-                <div>
-                    <div class="cm-hero-title">CREDITMANTRI</div>
-                    <p class="cm-hero-desc">Free credit score check with OTP &amp; PAN profiling</p>
-                    <div class="cm-status-tag">Cashback Allowed • Age 25–55 • PAN India</div>
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-sky-300 tracking-tight">₹CM</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Cashback Allowed</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">CreditMantri Credit Score</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">OTP + PAN &amp; profiling • Age 25–55 • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹8</span>
+                        <button type="button" onclick="openOfferModal('creditmantriOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="cm-path-label">COMPLETION PATH</div>
-
-        <div class="cm-step-wrap">
-            <div class="cm-step-num">01</div>
-            <div class="cm-step-card">
-                <div class="cm-step-head">
-                    <span class="cm-step-title">Credit Score Profiling</span>
-                    <span class="cm-step-meta">FINAL • +₹8</span>
-                </div>
-                <ol class="cm-step-list">
-                    <li>Click <strong>Start Now</strong> button below to open CreditMantri</li>
-                    <li>Enter your mobile number and verify with OTP</li>
-                    <li>Fill basic details (Email, PAN, DOB, City) to view Credit Score</li>
-                    <li>Eligible age: 25–55 years on Mobile Web or Desktop</li>
-                    <li>Validation takes 45–60 days (Organic/Bio traffic only; no paid ads)</li>
-                </ol>
+        <!-- ==================== BANKING OFFERS TAB ==================== -->
+        <section id="extra" class="tab-content max-w-4xl mx-auto py-2">
+            <div class="mb-5">
+                <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                </button>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">Banking &amp; Credit Card Offers</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Verified digital savings accounts, business banking, and credit card partner offers.</p>
             </div>
-        </div>
 
-        <div class="cm-bottom-cta-wrap">
-            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpl&url=https%3A%2F%2Fwww.creditmantri.com%2Fcampaign%2Fequifax%2Fcredit-score%2F" target="_blank" rel="noopener noreferrer nofollow" class="cm-start-now-btn">
-                Start Now →
-            </a>
-        </div>
-    </div>
-</div>
+            <div class="w-full space-y-3.5">
+                <!-- KOTAK 811 -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="kotak.png" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-rose-400 tracking-tight\'>811</span>'" class="w-full h-full object-cover" alt="Kotak 811">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Banking • Savings</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Kotak 811 Savings Account</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Zero Balance A/c &amp; ₹2,000+ Deposit • Age 25–45</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                        <button type="button" onclick="openOfferModal('kotak811OfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
 
-<style>
-    .cm-details-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #050c1d;
-        overflow-y: auto;
-        font-family: Arial, sans-serif;
-        color: #ffffff;
-    }
+                <!-- SCAPIA CREDIT CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-orange-400 tracking-tight">SC</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Credit Card</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Scapia Federal Bank Credit Card</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Age 23–60 • CIBIL 720+ • Card Disbursal • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹250</span>
+                        <button type="button" onclick="openOfferModal('scapiaCardOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
 
-    .cm-details-backdrop.is-open {
-        display: block;
-    }
+                <!-- TIDE BUSINESS ACCOUNT -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <span class="text-base font-extrabold text-sky-300 tracking-tight">tide</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-2 py-0.5 rounded">Business Account</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Tide Business Account App</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Mobile App • Account Open + ₹50 Funding • 45–60d</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2">
+                        <span class="font-extrabold text-amber-300 text-base mb-1">₹95</span>
+                        <button type="button" onclick="openOfferModal('tideAppOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start ›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    .cm-details-panel {
-        max-width: 520px;
-        min-height: 100vh;
-        margin: 0 auto;
-        padding: 18px 16px 96px;
-        background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
-        position: relative;
-    }
+        <!-- ==================== REFER & EARN TAB ==================== -->
+        <section id="refer" class="tab-content max-w-2xl mx-auto py-2">
+            <div class="mb-5">
+                <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                </button>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">Refer &amp; Earn ₹25</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Apne dosto ko Earnova invite karein aur har active referral par ₹25 bonus paayein.</p>
+            </div>
 
-    .cm-details-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
+            <div class="navy-card rounded-2xl p-5 sm:p-7 space-y-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-2xl shrink-0">🎁</div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Earn ₹25 Per Active Referral</h3>
+                        <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Jab aapka dost aapke link se join karke apna pehla verified partner offer complete karta hai, toh aapko ₹25 wallet bonus milta hai.</p>
+                    </div>
+                </div>
 
-    .cm-back-btn {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: rgba(15, 36, 77, 0.9);
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-    }
+                <div class="navy-subcard rounded-xl p-4 space-y-2.5">
+                    <label for="userInviteLink" class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider">Your Referral Invite Link</label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="userInviteLink" readonly value="https://earnova-eus.pages.dev/?ref=earnova" class="flex-1 border border-blue-500/25 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-blue-200 bg-[#060f24] focus:outline-none">
+                        <button type="button" onclick="copyReferralLink()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-2.5 rounded-xl border border-blue-400/30 transition text-xs sm:text-sm shrink-0">
+                            Copy Link 📋
+                        </button>
+                    </div>
+                </div>
 
-    .cm-details-heading {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #f8fafc;
-    }
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="navy-subcard p-3.5 rounded-xl">
+                        <p class="font-bold text-blue-300 mb-1">1. Share Link</p>
+                        <p class="text-slate-400">WhatsApp ya Telegram par dosto ko apna invite link bhejein.</p>
+                    </div>
+                    <div class="navy-subcard p-3.5 rounded-xl">
+                        <p class="font-bold text-blue-300 mb-1">2. Friend Completes Offer</p>
+                        <p class="text-slate-400">Dost koi bhi 1 partner task verify karwaye.</p>
+                    </div>
+                    <div class="navy-subcard p-3.5 rounded-xl">
+                        <p class="font-bold text-emerald-300 mb-1">3. Get ₹25 Bonus</p>
+                        <p class="text-slate-400">Seedha aapke UPI-withdrawable wallet mein add hota hai.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    .cm-hero-card {
-        background: linear-gradient(145deg, #0d224c 0%, #091736 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 20px;
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    .cm-hero-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-    }
-
-    .cm-verified-pill {
-        font-size: 11px;
-        font-weight: 700;
-        color: #7dd3fc;
-        background: rgba(14, 165, 233, 0.14);
-        border: 1px solid rgba(125, 211, 252, 0.3);
-        padding: 5px 10px;
-        border-radius: 999px;
-    }
-
-    .cm-reward-pill {
-        font-size: 14px;
-        font-weight: 800;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.16);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .cm-hero-main {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-
-    .cm-hero-icon {
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #1d4ed8, #0284c7);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: 800;
-        color: #ffffff;
-        flex-shrink: 0;
-    }
-
-    .cm-hero-title {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        color: #ffffff;
-    }
-
-    .cm-hero-desc {
-        margin: 4px 0 8px;
-        font-size: 13px;
-        color: #cbd5e1;
-        line-height: 1.4;
-    }
-
-    .cm-status-tag {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        color: #93c5fd;
-        background: rgba(30, 58, 138, 0.45);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        padding: 4px 10px;
-        border-radius: 999px;
-    }
-
-    .cm-path-label {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 1.4px;
-        color: #94a3b8;
-        margin-bottom: 12px;
-    }
-
-    .cm-step-wrap {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .cm-step-num {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: #0d234d;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        color: #93c5fd;
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .cm-step-card {
-        flex: 1;
-        background: linear-gradient(155deg, #0b1f44 0%, #08152f 100%);
-        border: 1px solid rgba(96, 165, 250, 0.25);
-        border-radius: 18px;
-        padding: 14px;
-    }
-
-    .cm-step-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-
-    .cm-step-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
-    .cm-step-meta {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fbbf24;
-        background: rgba(245, 158, 11, 0.14);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-        padding: 3px 9px;
-        border-radius: 999px;
-    }
-
-    .cm-step-list {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: #cbd5e1;
-    }
-
-    .cm-step-list li {
-        margin-bottom: 5px;
-    }
-
-    .cm-bottom-cta-wrap {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 14px 16px;
-        background: rgba(5, 13, 33, 0.94);
-        border-top: 1px solid rgba(96, 165, 250, 0.2);
-        display: flex;
-        justify-content: center;
-    }
-
-    .cm-start-now-btn {
-        width: 100%;
-        max-width: 488px;
-        text-align: center;
-        text-decoration: none;
-        background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 18px;
-        border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-    }
-</style>
-
-<script>
-    function openCreditMantriDetails() {
-        var el = document.getElementById("creditmantriOfferDetails");
-        if (el) {
-            el.classList.add("is-open");
-            el.setAttribute("aria-hidden", "false");
-        }
-    }
-
-    function closeCreditMantriDetails() {
-        var el = document.getElementById("creditmantriOfferDetails");
-        if (el) {
-            el.classList.remove("is-open");
-            el.setAttribute("aria-hidden", "true");
-        }
-    }
-</script>
-                
+        <!-- ==================== WALLET TAB ==================== -->
         <section id="wallet" class="tab-content max-w-2xl mx-auto py-2 w-full">
             <div class="mb-5">
-                <button onclick="showTab('dashboard')" class="text-blue-400 font-semibold text-xs hover:underline mb-2 inline-block">← Back to Home</button>
+                <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                </button>
                 <h2 class="text-xl md:text-2xl font-extrabold text-white tracking-tight">Wallet &amp; Withdrawals</h2>
                 <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Manage your verified earnings and request UPI or Bank transfers.</p>
             </div>
@@ -2734,7 +1411,9 @@
         <section id="spin" class="tab-content max-w-md mx-auto py-4">
             <div class="navy-card rounded-2xl p-6 md:p-8 text-center space-y-5 relative overflow-hidden">
                 <div class="flex justify-start">
-                    <button onclick="showTab('dashboard')" class="text-blue-400 font-bold text-xs hover:underline">← Back to Home</button>
+                    <button onclick="showTab('dashboard')" class="earnova-back-btn" aria-label="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
                 </div>
 
                 <div>
@@ -2778,7 +1457,9 @@
         <section id="scratch" class="tab-content max-w-md mx-auto py-4">
             <div class="navy-card rounded-2xl p-6 md:p-8 text-center space-y-4">
                 <div class="flex justify-start">
-                    <button onclick="showTab('dashboard')" class="text-blue-400 font-bold text-xs hover:underline">← Back to Home</button>
+                    <button onclick="showTab('dashboard')" class="earnova-back-btn" aria-label="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
                 </div>
 
                 <div>
@@ -2814,7 +1495,9 @@
         <section id="checkin" class="tab-content max-w-xl mx-auto py-4">
             <div class="navy-card rounded-2xl p-6 md:p-8 text-center space-y-6">
                 <div class="flex justify-start">
-                    <button onclick="showTab('dashboard')" class="text-blue-400 font-bold text-xs hover:underline">← Back to Home</button>
+                    <button onclick="showTab('dashboard')" class="earnova-back-btn" aria-label="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
                 </div>
 
                 <div>
@@ -2878,7 +1561,7 @@
     </div>
 </main>
 
-<!-- DARK NAVY WEBSITE FOOTER (OFFSET ON DESKTOP WITH md:pl-64) -->
+<!-- DARK NAVY WEBSITE FOOTER -->
 <footer class="bg-[#070f24] border-t border-blue-500/20 mt-10 md:pl-64">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-blue-500/15 text-xs text-slate-400">
@@ -2916,6 +1599,308 @@
         </div>
     </div>
 </footer>
+
+<!-- ==================== OFFER DETAILS OVERLAYS ==================== -->
+
+<!-- 1. TIDE APP OVERLAY -->
+<div id="tideAppOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('tideAppOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹95</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);">tide</div>
+                <div>
+                    <div class="offer-hero-title">TIDE APP</div>
+                    <p class="offer-hero-desc">Business account &amp; admin tools for freelancers, contractors &amp; businesses</p>
+                    <div class="offer-status-tag">Cashback Allowed • Mobile App • Min ₹50 Deposit</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Account Open &amp; ₹50 Funding</span>
+                    <span class="offer-step-meta">FINAL • +₹95</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below and install the <strong>Tide App</strong> on mobile</li>
+                    <li>Enter email &amp; mobile number, verify email and mobile OTP, and complete registration</li>
+                    <li>Open the account successfully and add at least <strong>₹50 deposit/funding</strong> (only funded accounts qualify)</li>
+                    <li>Validation &amp; payout take 45–60 days (Organic/Bio traffic only; YouTube &amp; paid ads not allowed)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fwww.tide.co%2Fen-IN%2F" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 2. SCAPIA CREDIT CARD OVERLAY -->
+<div id="scapiaCardOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('scapiaCardOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹250</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #ea580c, #1d4ed8);">SC</div>
+                <div>
+                    <div class="offer-hero-title">SCAPIA CREDIT CARD</div>
+                    <p class="offer-hero-desc">Federal Bank travel credit card with zero forex markup &amp; airport lounge perks</p>
+                    <div class="offer-status-tag">Age 23–60 • CIBIL 720+ • 5-Day Cookie • 45–60 Days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Card Application &amp; Disbursal</span>
+                    <span class="offer-step-meta">FINAL • +₹250</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the Scapia Credit Card application page</li>
+                    <li>Fill the initial form, confirm OTP, and complete work &amp; application details</li>
+                    <li>Complete verification on the call from the team until the card is disbursed</li>
+                    <li>Eligibility: Age 23–60 years, CIBIL 720+, valid ID/address proof (Mobile Web &amp; Desktop)</li>
+                    <li>Complete within 5 days of clicking; validation takes 45–60 days (Organic &amp; YouTube allowed; paid ads not allowed)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fapply.scapia.cards%2F" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 3. KOTAK 811 OVERLAY -->
+<div id="kotak811OfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('kotak811OfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹250</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #e11d48, #1d4ed8);">811</div>
+                <div>
+                    <div class="offer-hero-title">KOTAK 811</div>
+                    <p class="offer-hero-desc">Zero balance digital savings account with virtual debit card</p>
+                    <div class="offer-status-tag">Age 25–45 • Min ₹2,000 Deposit • 30 Days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Account Open &amp; Initial Deposit</span>
+                    <span class="offer-step-meta">FINAL • +₹250</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the official Kotak 811 website</li>
+                    <li>Register for a new Kotak 811 account using your PAN, Aadhaar &amp; basic details</li>
+                    <li>Complete KYC &amp; deposit <strong>₹2,000 or above</strong> in your new Kotak 811 account</li>
+                    <li>Eligibility: Age 25–45 years, income ₹3L+ (complete in one session without ad-blocker; missing claims not allowed)</li>
+                    <li>Tracking updates in 96 hours and reward confirms within 30 days</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://bilty.co/wCDELY" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 4. FIVERR OVERLAY -->
+<div id="fiverrOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('fiverrOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹250</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #059669, #1d4ed8);">fi</div>
+                <div>
+                    <div class="offer-hero-title">FIVERR</div>
+                    <p class="offer-hero-desc">Global freelance marketplace for design, web, video, writing &amp; digital services</p>
+                    <div class="offer-status-tag">Cashback Allowed • Paid Service Purchase • 45–60 Days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Account Signup &amp; Service Purchase</span>
+                    <span class="offer-step-meta">FINAL • +₹250</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the official Fiverr website</li>
+                    <li>Create a new Fiverr buyer account and purchase any eligible freelance service</li>
+                    <li>Complete payment in one session without ad-blockers (missing claims are not accepted)</li>
+                    <li>Tracking updates within 48 hours and reward validates in 45–60 days (Organic/Bio traffic only; YouTube &amp; paid ads not allowed)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpa&url=https%3A%2F%2Fwww.fiverr.com" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 5. CREDITLINKS OVERLAY -->
+<div id="creditlinksOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('creditlinksOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">Upto ₹300</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);">CL</div>
+                <div>
+                    <div class="offer-hero-title">CREDITLINKS</div>
+                    <p class="offer-hero-desc">Alternative non-bank personal &amp; business financial loans</p>
+                    <div class="offer-status-tag">Cashback Allowed • Desktop Browser Only • 45–60 Days</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Loan Application &amp; Disbursal</span>
+                    <span class="offer-step-meta">FINAL • Upto ₹300</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Open this offer on a <strong>Desktop / Laptop browser</strong> (Mobile Web/App not tracked)</li>
+                    <li>Click <strong>Start Now</strong> below to visit CreditLinks</li>
+                    <li>Verify mobile number via OTP and fill the income details form</li>
+                    <li>Complete loan application (reward depends on approved loan amount; disputed/cancelled loans do not qualify)</li>
+                    <li>Validation takes 45–60 days (Organic &amp; YouTube allowed; paid ads/SEM not allowed)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://inr.deals/BEUni7" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 6. CREDITMANTRI OVERLAY -->
+<div id="creditmantriOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('creditmantriOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹8</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);">₹CM</div>
+                <div>
+                    <div class="offer-hero-title">CREDITMANTRI</div>
+                    <p class="offer-hero-desc">Free credit score check with OTP &amp; PAN profiling</p>
+                    <div class="offer-status-tag">Cashback Allowed • Age 25–55 • PAN India</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Credit Score Profiling</span>
+                    <span class="offer-step-meta">FINAL • +₹8</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> button below to open CreditMantri</li>
+                    <li>Enter your mobile number and verify with OTP</li>
+                    <li>Fill basic details (Email, PAN, DOB, City) to view Credit Score</li>
+                    <li>Eligible age: 25–55 years on Mobile Web or Desktop</li>
+                    <li>Validation takes 45–60 days (Organic/Bio traffic only; no paid ads)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <a href="https://inr.deals/track?id=raj479299851&src=merchant-detail-backend&campaign=cpl&url=https%3A%2F%2Fwww.creditmantri.com%2Fcampaign%2Fequifax%2Fcredit-score%2F" target="_blank" rel="noopener noreferrer nofollow" class="offer-start-now-btn">
+                Start Now →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
 
 <!-- WITHDRAWAL SUCCESS POPUP MODAL -->
 <div id="withdrawalSuccessModal" class="hidden fixed inset-0 bg-slate-950/75 z-[110] items-center justify-center backdrop-blur-sm px-4">
@@ -2997,6 +1982,100 @@
     </div>
 </div>
 
+<!-- OFFER OVERLAY & ACCORDION HELPER SCRIPT -->
+<script>
+    window.openOfferModal = function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+            el.classList.add("is-open");
+            el.setAttribute("aria-hidden", "false");
+        }
+    };
+
+    window.closeOfferModal = function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+            el.classList.remove("is-open");
+            el.setAttribute("aria-hidden", "true");
+        }
+    };
+
+    (function () {
+        function findHeading(type) {
+            const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6"));
+            return candidates.find((el) => {
+                if (el.closest(".earnova-toggle-bar")) return false;
+                const text = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+                if (!text || text.length > 65) return false;
+                if (type === "how") return text === "how earnova works" || text.includes("how earnova works");
+                if (type === "faq") return text.includes("frequently asked questions") || text === "faqs" || text.includes("(faqs)");
+                return false;
+            });
+        }
+
+        function initEarnovaToggles() {
+            if (document.querySelector(".earnova-toggle-bar")) return;
+
+            const howHeading = findHeading("how");
+            const faqHeading = findHeading("faq");
+            if (!howHeading && !faqHeading) return;
+
+            const howBox = howHeading ? howHeading.closest(".navy-card") : null;
+            const faqBox = faqHeading ? faqHeading.closest(".navy-card") : null;
+            if (!howBox && !faqBox) return;
+
+            const bar = document.createElement("div");
+            bar.className = "earnova-toggle-bar";
+            const sections = [];
+
+            function registerSection(box, label) {
+                if (!box) return;
+                box.classList.add("earnova-hidden-section", "earnova-compact-mobile");
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "earnova-toggle-btn";
+                btn.textContent = label;
+                btn.setAttribute("aria-expanded", "false");
+
+                sections.push({ box, btn });
+
+                btn.addEventListener("click", () => {
+                    const isHidden = box.classList.contains("earnova-hidden-section");
+                    sections.forEach((item) => {
+                        item.box.classList.add("earnova-hidden-section");
+                        item.box.classList.remove("earnova-panel-open");
+                        item.btn.classList.remove("active");
+                        item.btn.setAttribute("aria-expanded", "false");
+                    });
+                    if (isHidden) {
+                        box.classList.remove("earnova-hidden-section");
+                        box.classList.add("earnova-panel-open");
+                        btn.classList.add("active");
+                        btn.setAttribute("aria-expanded", "true");
+                    }
+                });
+
+                bar.appendChild(btn);
+            }
+
+            registerSection(howBox, "How Earnova Works");
+            registerSection(faqBox, "FAQs");
+
+            const anchorTarget = howBox || faqBox;
+            if (anchorTarget && anchorTarget.parentElement && bar.children.length > 0) {
+                anchorTarget.parentElement.insertBefore(bar, anchorTarget);
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initEarnovaToggles);
+        } else {
+            initEarnovaToggles();
+        }
+    })();
+</script>
+
 <!-- FIREBASE & APP LOGIC SCRIPT -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
@@ -3042,7 +2121,6 @@
         if (el) el.innerText = formatMoney(value);
     }
 
-    // Single, safe source of truth for wallet reward updates
     window.addRewardToWallet = async function(amount) {
         const addAmt = Number(toMoneyNumber(amount, 0).toFixed(2));
         if (!Number.isFinite(addAmt) || addAmt <= 0) return;
@@ -3081,7 +2159,6 @@
         });
     }
 
-    // Mobile Sidebar Drawer Controls
     window.toggleMobileSidebar = function() {
         const sidebar = document.getElementById('leftSidebar');
         const backdrop = document.getElementById('sidebarBackdrop');
@@ -3103,7 +2180,6 @@
         backdrop.classList.add('hidden');
     };
 
-    // Profile Dropdown Controls
     window.toggleProfileMenu = function() {
         const dropdown = document.getElementById('profileDropdown');
         if (dropdown) dropdown.classList.toggle('active');
@@ -3126,10 +2202,13 @@
         if (event.key === 'Escape') {
             window.closeMobileSidebar();
             window.closeProfileMenu();
+            document.querySelectorAll('.offer-details-backdrop.is-open').forEach(el => {
+                el.classList.remove('is-open');
+                el.setAttribute('aria-hidden', 'true');
+            });
         }
     });
 
-    // Toast Helper
     window.showToast = function(msg, isError = false) {
         const container = document.getElementById('toast-container');
         if (!container) return;
@@ -3199,12 +2278,15 @@
         if (linkInput) {
             linkInput.select();
             linkInput.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(linkInput.value);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(linkInput.value).catch(() => document.execCommand('copy'));
+            } else {
+                document.execCommand('copy');
+            }
             showToast("Referral link copied successfully! 📋");
         }
     };
 
-    // ================= TASK TRACKING & ONE-TIME REWARD LOGIC =================
     let startedTasks = JSON.parse(localStorage.getItem('earnova_completed_tasks') || '[]');
     let isProcessingTask = false;
 
@@ -3302,7 +2384,7 @@
                         ...clickRecord
                     });
                 } catch (logErr) {
-                    console.log("Global task_clicks log skipped (check Firestore rules):", logErr.message);
+                    console.log("Global task_clicks log skipped:", logErr.message);
                 }
             } else {
                 const currentPending = toMoneyNumber(localStorage.getItem('earnova_saved_pending'), 0);
@@ -3397,7 +2479,7 @@
                     try {
                         await addDoc(collection(db, "withdrawal_requests"), withdrawalData);
                     } catch (reqErr) {
-                        console.log("withdrawal_requests collection write skipped (check Firestore rules):", reqErr.message);
+                        console.log("withdrawal_requests write skipped:", reqErr.message);
                     }
 
                     document.getElementById('upiId').value = '';
@@ -3437,12 +2519,16 @@
         const gBtn = document.getElementById('google-login-section');
         const profileInfo = document.getElementById('user-profile-info');
         const headerLoginBtn = document.getElementById('header-login-btn');
+        const sLogout = document.getElementById('sbtn-logout');
+        const inviteInput = document.getElementById('userInviteLink');
         const defaultAvatar = "https://www.svgrepo.com/show/498547/profile.svg";
 
         if (user) {
             if (gBtn) gBtn.classList.add('hidden');
             if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
             if (profileInfo) profileInfo.classList.remove('hidden');
+            if (sLogout) sLogout.classList.remove('hidden');
+            if (inviteInput) inviteInput.value = `https://earnova-eus.pages.dev/?ref=${user.uid.slice(0, 8)}`;
 
             const profilePic = document.getElementById('nav-profile-pic');
             if (profilePic) profilePic.src = user.photoURL || defaultAvatar;
@@ -3490,7 +2576,7 @@
                 if (gBtn) gBtn.classList.add('hidden');
                 if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
                 if (profileInfo) profileInfo.classList.remove('hidden');
-                const sLogout = document.getElementById('sbtn-logout'); if (sLogout) sLogout.classList.remove('hidden');
+                if (sLogout) sLogout.classList.remove('hidden');
 
                 const savedName = localStorage.getItem("earnova_user_name") || "Rajnesh Chauhan";
                 const popupName = document.getElementById('popup-user-name');
@@ -3508,7 +2594,7 @@
                 if (gBtn) gBtn.classList.remove('hidden');
                 if (headerLoginBtn) headerLoginBtn.classList.remove('hidden');
                 if (profileInfo) profileInfo.classList.add('hidden');
-                const sLogout = document.getElementById('sbtn-logout'); if (sLogout) sLogout.classList.add('hidden');
+                if (sLogout) sLogout.classList.add('hidden');
                 const userNameDisplay = document.getElementById('user-name-display');
                 if (userNameDisplay) userNameDisplay.innerText = 'Guest';
                 renderWalletBalance(0);
@@ -3529,12 +2615,10 @@
             activeTab.classList.add('active');
         }
 
-        // Update Sidebar Active State
         document.querySelectorAll('.sidebar-nav-btn').forEach(btn => btn.classList.remove('active-tab'));
         const activeSidebarBtn = document.getElementById('sbtn-' + tabId);
         if (activeSidebarBtn) activeSidebarBtn.classList.add('active-tab');
 
-        // Update Mobile Bottom Nav Active State
         document.querySelectorAll('.mobile-nav-item').forEach(btn => btn.classList.remove('active-mobile-tab'));
         const activeMobileBtn = document.getElementById('mbtn-' + tabId);
         if (activeMobileBtn) activeMobileBtn.classList.add('active-mobile-tab');
@@ -3578,7 +2662,8 @@
     window.openPopup = function(title, amount, link, termsId) {
         document.getElementById('popupTitle').innerText = title;
         document.getElementById('popupAmount').innerText = amount;
-        document.getElementById('popupTerms').innerHTML = document.getElementById(termsId).innerHTML;
+        const termsEl = document.getElementById(termsId);
+        document.getElementById('popupTerms').innerHTML = termsEl ? termsEl.innerHTML : '';
         document.getElementById('popupStartBtn').onclick = function() {
             closePopup();
             startAppTask(amount, link, title);
@@ -3594,7 +2679,6 @@
         popup.classList.remove('flex');
     };
 
-    // SPIN LOGIC
     let currentWheelRotation = 0;
     window.earnovaSpin = async function() {
         const today = new Date().toDateString();
@@ -3646,7 +2730,6 @@
         }, 3900);
     };
 
-    // CHECK-IN LOGIC
     const earnovaDailyRewards = [0.01, 0.02, 0.03, 0.05, 0.07, 0.08, 0.10];
 
     window.renderCheckinUI = function() {
@@ -3715,7 +2798,6 @@
         await window.addRewardToWallet(reward);
     };
 
-    // INTERACTIVE SCRATCH CARD
     let scratchClaiming = false;
     window.initScratchCanvas = function() {
         const canvas = document.getElementById('scratchCanvas');
@@ -3852,277 +2934,5 @@
     });
 </script>
 
-<style>
-  .earnova-back-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: rgba(30, 58, 138, 0.28);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    color: #38bdf8;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-decoration: none;
-  }
-  .earnova-back-btn:hover {
-    background: rgba(56, 189, 248, 0.18);
-    border-color: rgba(56, 189, 248, 0.5);
-    transform: translateX(-2px);
-  }
-</style>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("button, a").forEach((el) => {
-      if (el.textContent.trim().includes("Back to Home")) {
-        el.className = "earnova-back-btn";
-        el.setAttribute("aria-label", "Back to Home");
-        el.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>`;
-      }
-    });
-  });
-</script>
-
-<style>
-  .earnova-toggle-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 14px 0 12px 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .earnova-toggle-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(29, 78, 216, 0.28), rgba(14, 165, 233, 0.16));
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #e0f2fe;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.25;
-    text-align: center;
-    cursor: pointer;
-    box-sizing: border-box;
-    transition: all 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .earnova-toggle-btn::after {
-    content: "▾";
-    font-size: 12px;
-    opacity: 0.85;
-    transition: transform 0.2s ease;
-  }
-
-  .earnova-toggle-btn.active {
-    background: linear-gradient(135deg, #2563eb, #0284c7);
-    border-color: #38bdf8;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-  }
-
-  .earnova-toggle-btn.active::after {
-    transform: rotate(180deg);
-  }
-
-  .earnova-hidden-section {
-    display: none !important;
-  }
-
-  @keyframes earnovaSlideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .earnova-panel-open {
-    animation: earnovaSlideIn 0.2s ease-out;
-  }
-
-  @media (max-width: 768px) {
-    .earnova-compact-mobile {
-      max-height: 62vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 14px !important;
-    }
-  }
-</style>
-
-<script>
-  (function () {
-    function findHeading(type) {
-      const candidates = Array.from(
-        document.querySelectorAll("h1, h2, h3, h4, h5, h6, p, span, div")
-      );
-
-      return candidates.find((el) => {
-        if (el.closest(".earnova-toggle-bar")) return false;
-        // Skip large wrapper containers that hold multiple block elements
-        if (el.querySelector("h1, h2, h3, h4, section, article")) return false;
-
-        const text = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-        if (!text || text.length > 65) return false;
-
-        if (type === "how") {
-          return text === "how earnova works" || text.includes("how earnova works");
-        }
-        if (type === "faq") {
-          return (
-            text.includes("frequently asked questions") ||
-            text === "faqs" ||
-            text.includes("(faqs)")
-          );
-        }
-        return false;
-      });
-    }
-
-    function getSectionContainer(headingEl, otherHeadingEl) {
-      if (!headingEl) return null;
-
-      let curr = headingEl;
-      let bestCard = headingEl.parentElement;
-
-      while (
-        curr &&
-        curr.parentElement &&
-        curr.parentElement !== document.body &&
-        curr.parentElement !== document.documentElement
-      ) {
-        const parent = curr.parentElement;
-        const tag = parent.tagName;
-
-        // Stop before stepping into main page shell or container holding the other section
-        if (
-          tag === "MAIN" ||
-          parent.querySelector("header, nav") ||
-          (otherHeadingEl && parent.contains(otherHeadingEl))
-        ) {
-          bestCard = curr;
-          break;
-        }
-
-        const style = window.getComputedStyle(curr);
-        const hasRadius = parseFloat(style.borderRadius) > 0;
-        const hasBorder = parseFloat(style.borderTopWidth) > 0;
-        const hasBg =
-          style.backgroundColor &&
-          style.backgroundColor !== "rgba(0, 0, 0, 0)" &&
-          style.backgroundColor !== "transparent";
-
-        if (hasRadius && (hasBorder || hasBg)) {
-          bestCard = curr;
-        }
-
-        curr = parent;
-      }
-
-      return bestCard || headingEl.parentElement;
-    }
-
-    function initEarnovaToggles() {
-      if (document.querySelector(".earnova-toggle-bar")) return;
-
-      const howHeading = findHeading("how");
-      const faqHeading = findHeading("faq");
-
-      if (!howHeading && !faqHeading) return;
-
-      const howBox = getSectionContainer(howHeading, faqHeading);
-      const faqBox = getSectionContainer(faqHeading, howHeading);
-
-      if (!howBox && !faqBox) return;
-      if (howBox && faqBox && howBox === faqBox) return;
-
-      const bar = document.createElement("div");
-      bar.className = "earnova-toggle-bar";
-
-      const sections = [];
-
-      function registerSection(box, label) {
-        if (!box) return;
-        box.classList.add("earnova-hidden-section", "earnova-compact-mobile");
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "earnova-toggle-btn";
-        btn.textContent = label;
-        btn.setAttribute("aria-expanded", "false");
-
-        const entry = { box, btn };
-        sections.push(entry);
-
-        btn.addEventListener("click", () => {
-          const isCurrentlyHidden = box.classList.contains("earnova-hidden-section");
-
-          // Accordion: close all sections first so phone screen stays clean
-          sections.forEach((item) => {
-            item.box.classList.add("earnova-hidden-section");
-            item.box.classList.remove("earnova-panel-open");
-            item.btn.classList.remove("active");
-            item.btn.setAttribute("aria-expanded", "false");
-          });
-
-          if (isCurrentlyHidden) {
-            box.classList.remove("earnova-hidden-section");
-            box.classList.add("earnova-panel-open");
-            btn.classList.add("active");
-            btn.setAttribute("aria-expanded", "true");
-          }
-        });
-
-        bar.appendChild(btn);
-      }
-
-      registerSection(howBox, "How Earnova Works");
-      registerSection(faqBox, "FAQs");
-
-      const anchorTarget = howBox || faqBox;
-      if (anchorTarget && anchorTarget.parentElement && bar.children.length > 0) {
-        anchorTarget.parentElement.insertBefore(bar, anchorTarget);
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initEarnovaToggles);
-    } else {
-      initEarnovaToggles();
-    }
-
-    // Re-check if sections load dynamically (React/Next/API fetch)
-    const observer = new MutationObserver(() => {
-      if (!document.querySelector(".earnova-toggle-bar")) {
-        initEarnovaToggles();
-      }
-    });
-
-    if (document.body) {
-      observer.observe(document.body, { childList: true, subtree: true });
-    } else {
-      document.addEventListener("DOMContentLoaded", () => {
-        observer.observe(document.body, { childList: true, subtree: true });
-      });
-    }
-  })();
-</script>
-    
 </body>
 </html>
