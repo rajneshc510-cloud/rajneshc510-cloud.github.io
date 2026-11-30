@@ -1193,6 +1193,25 @@
         <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
     </div>
 </div>
+
+<!-- ABCD DIGITAL GOLD ROW CARD -->
+<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3.5 min-w-0">
+        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+            <span class="text-base font-extrabold text-sky-300 tracking-tight">AG</span>
+        </div>
+        <div class="min-w-0">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Finance • After Validation • IN</span>
+            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">ABCD Digital Gold</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">First Gold Buy ₹50+ • No Incent / VPN / Bots</p>
+        </div>
+    </div>
+    <div class="flex flex-col items-end shrink-0 ml-2">
+        <span class="font-extrabold text-sky-300 text-base mb-1">₹30</span>
+        <button type="button" onclick="openOfferModal('abcdGoldOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+    </div>
+</div>
+                
 </div>
 </section>
 
@@ -2151,7 +2170,55 @@
             </button>
         </div>
     </div>
-</div>   
+</div>
+
+    <!-- ABCD DIGITAL GOLD OVERLAY -->
+<div id="abcdGoldOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('abcdGoldOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹30</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #2563eb, #0284c7);">AG</div>
+                <div>
+                    <div class="offer-hero-title">ABCD DIGITAL GOLD</div>
+                    <p class="offer-hero-desc">Digital gold first purchase offer for Indian users</p>
+                    <div class="offer-status-tag">Min Buy ₹50+ • First Txn Only • After Validation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">First Digital Gold Purchase (₹50+)</span>
+                    <span class="offer-step-meta">FINAL • +₹30</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the ABCD Digital Gold offer link and complete registration</li>
+                    <li>Complete your <strong>first gold purchase of ₹50 or more</strong> cleanly in one session</li>
+                    <li>Payout applies after validation on first transactions only; do not use incent traffic, VPN, proxy, or bots</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <button type="button" onclick="closeOfferModal('abcdGoldOfferDetails'); startAppTask(30, 'https://track.pynix.in/c/?o=126&a=561', 'ABCD Digital Gold');" class="offer-start-now-btn">
+                Start Now →
+            </button>
+        </div>
+    </div>
+</div>
     
 <!-- OFFER OVERLAY & ACCORDION HELPER SCRIPT -->
     <script>
