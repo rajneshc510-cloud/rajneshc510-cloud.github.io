@@ -1175,7 +1175,24 @@
         <button type="button" onclick="openOfferModal('airtelPaymentsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
     </div>
 </div>
-                
+
+<!-- EQUITAS SAVINGS APP ROW CARD -->
+<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3.5 min-w-0">
+        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+            <span class="text-base font-extrabold text-sky-300 tracking-tight">EQ</span>
+        </div>
+        <div class="min-w-0">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • VKYC • IN</span>
+            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Equitas Savings App</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Selfe App + VKYC + ₹1,000 Funding • Missing Not Accepted</p>
+        </div>
+    </div>
+    <div class="flex flex-col items-end shrink-0 ml-2">
+        <span class="font-extrabold text-sky-300 text-base mb-1">₹250</span>
+        <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+    </div>
+</div>
 </div>
 </section>
 
@@ -2087,6 +2104,54 @@
         </div>
     </div>
 </div>
+
+<!-- EQUITAS SAVINGS APP OVERLAY -->
+<div id="equitasSavingsOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹250</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #2563eb, #0284c7);">EQ</div>
+                <div>
+                    <div class="offer-hero-title">EQUITAS SAVINGS APP</div>
+                    <p class="offer-hero-desc">Selfe Savings App account opening with VKYC &amp; ₹1,000 funding</p>
+                    <div class="offer-status-tag">VKYC + ₹1,000 Funding • Missing Not Accepted • Paid Daily</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Selfe App, VKYC &amp; ₹1,000 Funding</span>
+                    <span class="offer-step-meta">FINAL • +₹250</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below, install the <strong>Selfe Savings App</strong>, and complete the Savings Account opening process</li>
+                    <li>Complete <strong>VKYC</strong> successfully and fund <strong>₹1,000</strong> (maintain required funding as per campaign terms)</li>
+                    <li>Conversion is counted after successful KYC completion; missing leads are not accepted</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails'); startAppTask(250, 'https://track.pynix.in/c/?o=213&a=561', 'Equitas Savings App');" class="offer-start-now-btn">
+                Start Now →
+            </button>
+        </div>
+    </div>
+</div>   
     
 <!-- OFFER OVERLAY & ACCORDION HELPER SCRIPT -->
     <script>
