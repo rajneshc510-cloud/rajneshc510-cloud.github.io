@@ -1840,8 +1840,56 @@
     </div>
 </div>
 
+ <!-- UPSTOX APP (#149) OVERLAY -->
+<div id="upstox149OfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('upstox149OfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED PYNIX TASK</span>
+                <span class="offer-reward-pill">+₹400</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #2563eb, #0284c7);">UP</div>
+                <div>
+                    <div class="offer-hero-title">UPSTOX APP (#149)</div>
+                    <p class="offer-hero-desc">Demat &amp; trading account opening offer in India</p>
+                    <div class="offer-status-tag">Only Account Open • Paid Daily • No VPN / Bots</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Account Open &amp; Activation</span>
+                    <span class="offer-step-meta">FINAL • +₹400</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the tracked Upstox link</li>
+                    <li>Complete the <strong>Only Account Open</strong> / activation process cleanly in one session</li>
+                    <li>Do not use VPN, proxy, or bots; payout tracking runs via Pynix (#149)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <button type="button" onclick="closeOfferModal('upstox149OfferDetails'); startAppTask(400, 'https://track.pynix.in/c/?o=149&a=561', 'Upstox App');" class="offer-start-now-btn">
+                Start Now →
+            </button>
+        </div>
+    </div>
+</div>   
+
 <!-- OFFER OVERLAY & ACCORDION HELPER SCRIPT -->
-<script>
+    <script>
     window.openOfferModal = function(id) {
         var el = document.getElementById(id);
         if (el) {
