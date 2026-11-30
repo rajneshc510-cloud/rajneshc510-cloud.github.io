@@ -1121,6 +1121,24 @@
         <button type="button" onclick="openOfferModal('upstoxOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
     </div>
 </div>
+
+<!-- CREDITMANTRI ROW CARD -->
+<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3.5 min-w-0">
+        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+            <span class="text-base font-extrabold text-sky-300 tracking-tight">CM</span>
+        </div>
+        <div class="min-w-0">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Finance • Age 25–50 • IN</span>
+            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">CreditMantri</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">OTP Verify + Credit Score Flow • Paid Daily • No VPN / Bots</p>
+        </div>
+    </div>
+    <div class="flex flex-col items-end shrink-0 ml-2">
+        <span class="font-extrabold text-sky-300 text-base mb-1">₹15</span>
+        <button type="button" onclick="openOfferModal('creditmantriOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+    </div>
+</div>
 </div>
 </section>
 
@@ -1882,6 +1900,54 @@
 
         <div class="offer-bottom-cta-wrap">
             <button type="button" onclick="closeOfferModal('upstoxOfferDetails'); startAppTask(90, 'https://track.pynix.in/c/?o=149&a=561', 'Upstox App');" class="offer-start-now-btn">
+                Start Now →
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- CREDITMANTRI OVERLAY -->
+<div id="creditmantriOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('creditmantriOfferDetails')" class="offer-back-btn" aria-label="Back">←</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">✓ VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹15</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon" style="background: linear-gradient(135deg, #2563eb, #0284c7);">CM</div>
+                <div>
+                    <div class="offer-hero-title">CREDITMANTRI</div>
+                    <p class="offer-hero-desc">Credit score &amp; financial offer flow for PAN India users</p>
+                    <div class="offer-status-tag">Age 25–50 • PAN India • Paid Daily • No VPN / Bots</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">OTP Verification &amp; Score Flow</span>
+                    <span class="offer-step-meta">FINAL • +₹15</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below and enter basic details to request OTP</li>
+                    <li>Verify OTP and continue through the credit score / loan offer redirect flow</li>
+                    <li>Eligible age: 25 to 50 years (PAN India); do not use VPN, proxy, or bots</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <button type="button" onclick="closeOfferModal('creditmantriOfferDetails'); startAppTask(15, 'https://track.pynix.in/c/?o=182&a=561', 'CreditMantri');" class="offer-start-now-btn">
                 Start Now →
             </button>
         </div>
