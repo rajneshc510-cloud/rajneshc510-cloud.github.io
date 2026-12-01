@@ -590,31 +590,43 @@
         ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 99px;} 
         
 <style>
-  @keyframes earnvaShineMove {
-    0% {
-      transform: translateX(-180%) skewX(-25deg);
-    }
-    100% {
-      transform: translateX(320%) skewX(-25deg);
-    }
+  @keyframes shineSweep {
+    0% { left: -65%; opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { left: 120%; opacity: 0.2; }
   }
 
-  .earnova-shine-bar {
+  .explore-shine-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .explore-shine-btn::after {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 0;
+    top: -20%;
+    left: -65%;
     width: 45%;
-    height: 100%;
-    pointer-events: none;
+    height: 140%;
     background: linear-gradient(
       90deg,
-      transparent,
-      rgba(255, 255, 255, 0.55),
-      transparent
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 100%
     );
-    animation: earnvaShineMove 1.8s ease-in-out infinite alternate;
+    transform: skewX(-22deg);
+    animation: shineSweep 2.2s ease-in-out infinite alternate;
+    pointer-events: none;
   }
 </style>
+
+<button type="button" onclick="showTab('tasks')"
+  class="explore-shine-btn group inline-flex items-center gap-2 bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#1D4ED8] text-white font-bold text-sm px-6 py-2.5 rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.5)] hover:shadow-[0_0_28px_rgba(59,130,246,0.85)] border border-blue-400/40 transition-all duration-300 hover:scale-[1.03] active:scale-95">
+  <span class="relative z-10">Explore Partner Offers</span>
+  <svg class="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+  </svg>
+</button>
     
 </head>
 <body class="text-slate-200 relative min-h-screen flex flex-col pb-12 md:pb-0">
