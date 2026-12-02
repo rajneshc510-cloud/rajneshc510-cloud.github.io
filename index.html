@@ -1020,26 +1020,25 @@
                         </div>
                     </div>
 
-         <!-- EQUITAS SAVINGS APP (VERIFIED PARTNER OFFER CARD) -->
-<div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="equitas.png.jpg" alt="Equitas Savings App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>EQ</span>'">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Savings • Verified</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Equitas Savings App</h3>
-            <p class="text-[11px] text-slate-400 font-medium truncate">Account Open • Upload Screenshot Proof</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
-        <span class="font-extrabold text-sky-300 text-sm sm:text-base">₹250</span>
-        <div class="flex items-center gap-2">
-            <button type="button" onclick="openOfferModal('equitasOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-        </div>
-    </div>
-  </div>
-       </div>      
+              <!-- HDFC SKY WEB (HOME GRID CARD) -->
+                    <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <img src="hdfcsky.png.png" alt="HDFC SKY WEB" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>HS</span>'">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • IN</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">HDFC SKY WEB</h3>
+                                <p class="text-[11px] text-slate-400 font-medium truncate">KYC &rarr; E-Sign &rarr; Account Open</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹70</span>
+                            <button type="button" onclick="openOfferModal('hdfcSkyOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
+            </div>   
 
             <!-- BONUS EARNINGS / MEMBER ACTIVITIES -->
             <div class="space-y-3.5">
@@ -1130,6 +1129,27 @@
             </div>
 
             <div class="w-full space-y-3.5">
+                <!-- HDFC SKY WEB ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="hdfcsky.png.png" alt="HDFC SKY WEB" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>HS</span>'">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • CPA • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">HDFC SKY WEB</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Email &amp; Mobile Verify &rarr; PAN/KYC &rarr; E-Sign &amp; Account Open</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹70</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('HDFC SKY WEB', 70)" class="shine-green bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('hdfcSkyOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
+                
                 <!-- UPSTOX APP ROW CARD -->
                 <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3.5 min-w-0">
@@ -2210,6 +2230,61 @@ function toggleEarnovaAuthMode() {
             <button id="popupStartBtn" class="w-2/3 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm transition flex justify-center items-center gap-1.5">
                 Start Offer <span class="bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-md">₹<span id="popupAmount"></span></span>
             </button>
+        </div>
+    </div>
+</div>
+
+    <!-- HDFC SKY WEB OVERLAY -->
+<div id="hdfcSkyOfferDetails" class="offer-details-backdrop" aria-hidden="true">
+    <div class="offer-details-panel">
+        <div class="offer-details-header">
+            <button type="button" onclick="closeOfferModal('hdfcSkyOfferDetails')" class="offer-back-btn" aria-label="Back">&larr;</button>
+            <h2 class="offer-details-heading">Offer Details</h2>
+        </div>
+
+        <div class="offer-hero-card">
+            <div class="offer-hero-top">
+                <span class="offer-verified-pill">&#10003; VERIFIED TASK</span>
+                <span class="offer-reward-pill">+₹70</span>
+            </div>
+            <div class="offer-hero-main">
+                <div class="offer-hero-icon overflow-hidden p-0 bg-[#08122b]">
+                    <img src="hdfcsky.png.png" alt="HDFC SKY WEB" class="w-full h-full object-cover" onerror="this.outerHTML='HS'">
+                </div>
+                <div>
+                    <div class="offer-hero-title">HDFC SKY WEB</div>
+                    <p class="offer-hero-desc">Demat &amp; investment account opening offer in India</p>
+                    <div class="offer-status-tag">Account Open &bull; Genuine KYC &bull; No VPN / Bots</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-path-label">COMPLETION PATH</div>
+
+        <div class="offer-step-wrap">
+            <div class="offer-step-num">01</div>
+            <div class="offer-step-card">
+                <div class="offer-step-head">
+                    <span class="offer-step-title">Account Opening &amp; Screenshot Proof</span>
+                    <span class="offer-step-meta">FINAL &bull; +₹70</span>
+                </div>
+                <ol class="offer-step-list">
+                    <li>Click <strong>Start Now</strong> below to open the verified HDFC Sky tracking link</li>
+                    <li>Complete <strong>Email Verification &rarr; Mobile Number Verification &rarr; PAN Verification / KYC &rarr; Bank Details &rarr; E-Sign &rarr; Account Open</strong> cleanly in one session</li>
+                    <li>Ensure the account is genuine and not fake; take a completion screenshot and click <strong>Upload Proof</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="offer-bottom-cta-wrap">
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('hdfcSkyOfferDetails'); startAppTask(70, 'https://track.pynix.in/c/?o=19&a=561', 'HDFC SKY WEB');" class="offer-start-now-btn">
+                    Start Now &rarr;
+                </button>
+                <button type="button" onclick="closeOfferModal('hdfcSkyOfferDetails'); openProofModal('HDFC SKY WEB', 70);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
