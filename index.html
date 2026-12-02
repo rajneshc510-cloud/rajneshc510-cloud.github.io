@@ -1749,11 +1749,10 @@
 </div>
 
 <!-- ==========================================
-     EARNOVA CREATIVE BRAND LOGIN EXPERIENCE
+     EARNOVA BRANDED LOGIN EXPERIENCE (V2)
      ========================================== -->
-
 <div id="login-modal"
- class="hidden fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#05091A] text-white">
+ class="hidden fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#050914] text-white">
 
 <style>
 #login-modal {
@@ -1761,390 +1760,409 @@
 }
 #login-modal * { box-sizing: border-box; }
 
-#login-modal .brand-gradient {
-  background: linear-gradient(120deg,#397BFF,#37D9E8,#A78BFA);
+/* Atmospheric Horizon Glow (Left Panel) */
+#login-modal .earnova-horizon-bg {
+  background:
+    radial-gradient(ellipse 85% 50% at 48% 102%, rgba(37, 99, 235, 0.34), rgba(6, 182, 212, 0.14) 45%, transparent 72%),
+    radial-gradient(circle at 18% 15%, rgba(29, 78, 216, 0.22), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.08), transparent 40%),
+    #060b19;
+}
+
+/* Subtle Bokeh / Horizon Lights */
+#login-modal .horizon-dots {
+  background-image:
+    radial-gradient(rgba(147, 197, 253, 0.35) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(251, 191, 36, 0.28) 1px, transparent 1px);
+  background-size: 42px 42px, 68px 68px;
+  background-position: 0 0, 18px 22px;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.12) 45%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.12) 45%, transparent 75%);
+}
+
+/* Right Side Dot Matrix */
+#login-modal .right-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Brand Gradient Accent */
+#login-modal .brand-accent {
+  background: linear-gradient(95deg, #38bdf8 0%, #60a5fa 50%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-#login-modal .login-input {
-  width:100%;
-  background:#080F25;
-  border:1px solid rgba(125,160,255,.18);
-  border-radius:13px;
-  padding:13px 16px;
-  color:white;
-  outline:none;
-  font-size:14px;
-  transition:.25s;
+
+/* Frosted Glass Cards (Left) */
+#login-modal .showcase-card {
+  background: rgba(12, 21, 46, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
-#login-modal .login-input:focus {
-  border-color:#36C8F5;
-  box-shadow:0 0 0 3px rgba(54,200,245,.09);
+#login-modal .showcase-card:hover {
+  border-color: rgba(56, 189, 248, 0.32);
 }
-#login-modal .login-input::placeholder {
-  color:#63708B;
+
+/* Login Card with Signature Top Glow Border */
+#login-modal .login-card-shell {
+  position: relative;
+  background: linear-gradient(165deg, rgba(16, 26, 56, 0.96) 0%, rgba(9, 15, 34, 0.98) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  box-shadow:
+    0 30px 90px -20px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(56, 189, 248, 0.45);
 }
-#login-modal .login-glass {
-  background:linear-gradient(145deg,
-    rgba(19,37,75,.88),rgba(9,17,39,.95));
-  border:1px solid rgba(132,165,255,.18);
-  backdrop-filter:blur(22px);
+#login-modal .login-card-topline {
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #fbbf24, transparent);
+  border-radius: 999px;
+  opacity: 0.9;
 }
-#login-modal .login-primary {
-  background:linear-gradient(105deg,#2765F5,#3289F8);
-  box-shadow:0 10px 30px rgba(37,99,235,.24);
-  transition:.25s;
+
+/* Clean Inputs */
+#login-modal .login-field {
+  width: 100%;
+  background: #070d1f;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px 12px 42px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-#login-modal .login-primary:hover {
-  background:linear-gradient(105deg,#347BFF,#21BCEB);
-  transform:translateY(-2px);
-  box-shadow:0 14px 35px rgba(37,99,235,.32);
+#login-modal .login-field:focus {
+  border-color: #38bdf8;
+  background: #091229;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
 }
-#login-modal .ambient-orb {
-  position:absolute;
-  border-radius:50%;
-  filter:blur(75px);
-  pointer-events:none;
+#login-modal .login-field::placeholder {
+  color: #64748b;
 }
-#login-modal .feature-tile {
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(139,169,255,.12);
-  transition:.25s;
+
+/* Primary CTA Button */
+#login-modal .login-cta-btn {
+  background: linear-gradient(95deg, #2563eb 0%, #0ea5e9 100%);
+  box-shadow: 0 10px 28px -8px rgba(14, 165, 233, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-#login-modal .feature-tile:hover {
-  background:rgba(53,111,255,.09);
-  border-color:rgba(71,175,255,.4);
-  transform:translateY(-3px);
+#login-modal .login-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px -8px rgba(14, 165, 233, 0.65);
 }
-#login-modal .brand-art {
-  background:
-    radial-gradient(circle at 50% 45%,rgba(37,99,235,.23),transparent 53%),
-    linear-gradient(145deg,#101F46,#09132D);
-  border:1px solid rgba(100,150,255,.18);
+
+/* Gentle Float on Mascot */
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
 }
-@media(max-width:1023px) {
-  #login-modal .desktop-brand-art { max-width:100%; }
+#login-modal .earnova-mascot {
+  animation: mascotFloat 3.6s ease-in-out infinite;
 }
 </style>
 
-<div class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr]">
+<div class="w-full min-h-screen grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr]">
 
-  <!-- LEFT BRAND EXPERIENCE -->
-  <section class="relative overflow-hidden order-2 lg:order-1
-    flex flex-col justify-between px-5 py-8 sm:px-10 lg:px-14 xl:px-16 lg:min-h-screen
-    bg-[#09142E]">
+  <!-- ==================== LEFT: BRAND SHOWCASE ==================== -->
+  <section class="earnova-horizon-bg relative overflow-hidden order-2 lg:order-1
+    flex flex-col justify-between px-6 py-8 sm:px-10 lg:px-14 xl:px-16 lg:min-h-screen
+    border-t lg:border-t-0 lg:border-r border-blue-500/15">
 
-    <div class="ambient-orb w-72 h-72 sm:w-80 sm:h-80 bg-blue-600/20 -top-24 -left-20"></div>
-    <div class="ambient-orb w-64 h-64 sm:w-72 sm:h-72 bg-cyan-500/10 bottom-0 right-0"></div>
-    <div class="absolute inset-0 opacity-[.07]"
-      style="background-image:radial-gradient(#8BB5FF 1px,transparent 1px);background-size:26px 26px"></div>
+    <!-- Subtle Horizon Particles -->
+    <div class="horizon-dots absolute inset-0 pointer-events-none"></div>
 
-    <!-- BRAND HEADER -->
-    <div class="relative z-10 flex items-center gap-3">
-      <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br
-        from-blue-500/30 to-cyan-400/10 border border-blue-300/30
-        p-2 flex items-center justify-center shrink-0">
-        <img src="logo.png.png" alt="Earnova"
-          class="w-full h-full object-contain"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="hidden text-2xl font-black text-cyan-300">E</span>
+    <!-- TOP BRAND BAR -->
+    <div class="relative z-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/25 to-cyan-400/10 border border-blue-400/30 p-1.5 flex items-center justify-center shrink-0 shadow-lg">
+          <img src="logo.png.png" alt="Earnova" class="w-full h-full object-contain rounded-lg"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="hidden text-lg font-black text-sky-300">E</span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">Earnova</div>
+          <div class="text-[9px] font-bold tracking-[2.4px] text-sky-300/90 uppercase mt-1 truncate">
+            Partner Rewards Platform
+          </div>
+        </div>
       </div>
 
-      <div class="min-w-0">
-        <h2 class="text-lg sm:text-xl font-black tracking-[2px] truncate">EARNOVA</h2>
-        <p class="text-[9px] text-cyan-300 tracking-[2.5px] sm:tracking-[3px] font-bold truncate">
-          PARTNER REWARDS
-        </p>
-      </div>
-
-      <div class="ml-auto hidden sm:flex items-center gap-2
-        text-[10px] text-slate-400 border border-white/10
-        rounded-full px-3 py-1.5 shrink-0">
-        <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
-        YOUR REWARDS SPACE
-      </div>
+      <span class="hidden sm:inline-block text-[10px] font-bold tracking-[2.4px] text-slate-400 uppercase shrink-0">
+        INDIA &bull; UPI &amp; IMPS
+      </span>
     </div>
 
-    <!-- MAIN BRAND CONTENT -->
-    <div class="relative z-10 max-w-xl w-full py-8 lg:py-10">
-      <div class="inline-flex items-center gap-2 rounded-full
-        bg-blue-500/10 border border-blue-400/20 px-3.5 py-1.5 mb-5">
-        <span class="text-cyan-300 text-xs">✦</span>
-        <span class="text-[10px] font-bold tracking-[1.8px] text-blue-200">
-          DISCOVER A NEW WAY TO EARN
+    <!-- CENTER EDITORIAL HERO -->
+    <div class="relative z-10 max-w-xl w-full py-10 lg:py-8 space-y-6">
+
+      <!-- Live Status Pill -->
+      <div class="inline-flex items-center gap-2 rounded-full bg-[#0d1936]/90 border border-sky-400/25 px-3.5 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span class="text-[10px] font-extrabold tracking-[1.8px] text-slate-200 uppercase">
+          Offers Live &bull; Paying Daily
         </span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl xl:text-[62px]
-        font-black leading-[1.08] tracking-[-1.5px]">
-        Your Rewards.<br>
-        <span class="brand-gradient">Your Way.</span>
-      </h1>
+      <!-- Bold Headline -->
+      <div>
+        <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-black leading-[1.06] tracking-[-0.03em] text-white">
+          Your Rewards.<br>
+          <span class="brand-accent">Your Way.</span>
+        </h1>
+        <p class="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed mt-4 max-w-md">
+          Complete verified Demat, digital banking &amp; finance offers across India — upload screenshot proof and withdraw straight to UPI or Bank.
+        </p>
+      </div>
 
-      <p class="text-sm sm:text-base text-slate-400
-        leading-7 mt-4 sm:mt-5 max-w-md">
-        One destination for verified Demat &amp; banking offers, screenshot proof tracking,
-        and UPI/Bank withdrawals.
-      </p>
-
-      <!-- UNIQUE BRAND VISUAL -->
-      <div class="brand-art desktop-brand-art relative mt-6 sm:mt-8
-        rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 overflow-hidden">
-
-        <div class="absolute -top-20 -right-16 w-56 h-56
-          bg-blue-500/20 blur-[70px] rounded-full"></div>
-
-        <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
-          <div class="min-w-0">
-            <p class="text-[9px] tracking-[2.5px] text-cyan-300 font-bold truncate">
-              THE EARNOVA EXPERIENCE
-            </p>
-            <h3 class="text-base sm:text-lg font-extrabold mt-1 truncate">
-              One place. More possibilities.
-            </h3>
+      <!-- Clean Brand Stats Strip (Matches Image 2 Layout) -->
+      <div class="flex flex-wrap items-center gap-6 sm:gap-9 pt-1">
+        <div>
+          <div class="text-2xl sm:text-[28px] font-black text-white tracking-tight flex items-center gap-1">
+            <span class="bg-blue-600/35 border border-blue-400/35 px-2 py-0.5 rounded-lg text-sky-300">₹0</span>
           </div>
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-500/15
-            border border-blue-300/20 flex items-center justify-center
-            text-lg sm:text-xl text-cyan-300 shrink-0">✧</div>
+          <div class="text-[10px] font-bold tracking-[1.8px] text-slate-400 uppercase mt-1.5">Joining Fee</div>
         </div>
 
-        <!-- Journey Graphic -->
-        <div class="relative flex items-center justify-between gap-1.5 sm:gap-2">
-          <div class="flex-1 text-center min-w-0">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-2xl
-              bg-blue-500/20 border border-blue-300/30
-              flex items-center justify-center text-base sm:text-xl">⌕</div>
-            <p class="text-[10px] font-bold mt-2.5 truncate">Explore</p>
-            <p class="text-[9px] text-slate-500 mt-0.5 truncate">Offers</p>
-          </div>
-
-          <div class="text-cyan-400 text-sm sm:text-lg shrink-0">⟶</div>
-
-          <div class="flex-1 text-center min-w-0">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-2xl
-              bg-violet-500/20 border border-violet-300/30
-              flex items-center justify-center text-base sm:text-xl">◈</div>
-            <p class="text-[10px] font-bold mt-2.5 truncate">Complete</p>
-            <p class="text-[9px] text-slate-500 mt-0.5 truncate">Tasks</p>
-          </div>
-
-          <div class="text-cyan-400 text-sm sm:text-lg shrink-0">⟶</div>
-
-          <div class="flex-1 text-center min-w-0">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-2xl
-              bg-cyan-500/20 border border-cyan-300/30
-              flex items-center justify-center text-base sm:text-xl">✦</div>
-            <p class="text-[10px] font-bold mt-2.5 truncate">Track</p>
-            <p class="text-[9px] text-slate-500 mt-0.5 truncate">Rewards</p>
-          </div>
+        <div>
+          <div class="text-2xl sm:text-[28px] font-black text-white tracking-tight">₹30+</div>
+          <div class="text-[10px] font-bold tracking-[1.8px] text-slate-400 uppercase mt-1.5">Min Payout</div>
         </div>
 
-        <div class="mt-5 pt-3.5 border-t border-white/10
-          flex items-center justify-between gap-2">
-          <span class="text-[10px] text-slate-400 truncate">
-            MIN ₹30 UPI &amp; BANK PAYOUT
-          </span>
-          <span class="text-[10px] font-bold text-cyan-300 shrink-0">
-            EARNOVA ↗
-          </span>
+        <div>
+          <div class="text-2xl sm:text-[28px] font-black text-amber-300 tracking-tight">₹25</div>
+          <div class="text-[10px] font-bold tracking-[1.8px] text-slate-400 uppercase mt-1.5">Refer Bonus</div>
         </div>
       </div>
 
-      <!-- FEATURES -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 sm:mt-5">
-        <div class="feature-tile rounded-2xl p-4">
-          <span class="text-blue-300 text-xl">✧</span>
-          <h4 class="text-xs font-bold mt-2">Partner Offers</h4>
-          <p class="text-[10px] text-slate-500 mt-1">
-            Verified Indian brands
-          </p>
+      <!-- Member Highlight Card -->
+      <div class="showcase-card rounded-2xl p-4 sm:p-5 max-w-md">
+        <div class="flex items-center gap-1 text-amber-400 text-xs mb-2.5 tracking-wider">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
         </div>
-
-        <div class="feature-tile rounded-2xl p-4">
-          <span class="text-cyan-300 text-xl">◈</span>
-          <h4 class="text-xs font-bold mt-2">₹25 Refer Bonus</h4>
-          <p class="text-[10px] text-slate-500 mt-1">
-            Per active referral
-          </p>
+        <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed font-medium">
+          “Opened my Upstox &amp; Airtel account from Earnova, uploaded the screenshot proof, and received my UPI payout smoothly within 24 hours.”
+        </p>
+        <div class="flex items-center gap-2.5 mt-3.5">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950 font-black text-[11px] flex items-center justify-center shrink-0">
+            AK
+          </div>
+          <div class="text-[11px] text-slate-400">
+            <strong class="text-slate-100 font-bold">Aman Kumar</strong> &bull; Verified Member &bull; Delhi
+          </div>
         </div>
       </div>
+
+      <!-- Bottom Trust / Payout Card -->
+      <div class="showcase-card rounded-2xl p-3.5 sm:p-4 max-w-md flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/25 text-sky-300 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-bold text-white leading-tight">Transparent Screenshot Verification</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">
+            Track task status, daily check-ins, and UPI/IMPS withdrawals from one secure dashboard.
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- FOOTER -->
-    <div class="relative z-10 flex flex-wrap justify-between gap-3 pt-4
-      text-[10px] text-slate-500">
-      <span>© 2026 EARNOVA</span>
-      <span>BUILT FOR YOUR REWARD JOURNEY</span>
+    <!-- LEFT FOOTER -->
+    <div class="relative z-10 flex items-center justify-between text-[10px] font-semibold tracking-wider text-slate-500 pt-2">
+      <span>&copy; 2026 EARNOVA</span>
+      <span>VERIFIED PARTNER PORTAL</span>
     </div>
 
   </section>
 
-  <!-- RIGHT LOGIN AREA -->
-  <section class="relative order-1 lg:order-2 lg:min-h-screen
-    flex flex-col justify-between px-4 py-5 sm:px-8 lg:px-10 lg:py-8
-    bg-[#060B1B] overflow-hidden">
+  <!-- ==================== RIGHT: LOGIN PANEL ==================== -->
+  <section class="right-matrix relative order-1 lg:order-2 lg:min-h-screen
+    flex flex-col justify-between px-5 py-6 sm:px-10 lg:px-12 lg:py-8
+    bg-[#060916] overflow-hidden">
 
-    <div class="ambient-orb w-72 h-72 sm:w-80 sm:h-80 bg-blue-600/15 top-0 right-0"></div>
-    <div class="ambient-orb w-64 h-64 sm:w-72 sm:h-72 bg-violet-500/10 bottom-0 left-0"></div>
+    <!-- Subtle Ambient Glow Behind Card -->
+    <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-600/15 blur-[95px]"></div>
 
-    <!-- TOP BAR WITH CLOSE BUTTON -->
-    <div class="relative z-20 flex items-center justify-between w-full max-w-[430px] mx-auto mb-4 lg:mb-0">
-      <span class="lg:hidden text-[10px] font-bold tracking-[2px] text-cyan-300">
-        EARNOVA LOGIN
-      </span>
+    <!-- TOP BAR: Back to site + New here? Create account -->
+    <div class="relative z-20 flex items-center justify-between gap-3 w-full max-w-[430px] mx-auto mb-12 lg:mb-6">
       <button type="button" onclick="closeLoginModal()"
-        aria-label="Close login"
-        class="ml-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl
-        bg-white/5 border border-white/10 text-xs font-semibold
-        text-slate-300 hover:text-white hover:bg-white/10 transition">
-        <span class="text-sm leading-none">✕</span> Close
+        class="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition">
+        <span>&larr;</span>
+        <span>Back to site</span>
       </button>
+
+      <div class="flex items-center gap-2.5">
+        <span class="text-[11px] text-slate-500 hidden sm:inline" id="login-mode-hint">New here?</span>
+        <button type="button" id="login-mode-toggle" onclick="toggleEarnovaAuthMode()"
+          class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white transition">
+          Create account
+        </button>
+      </div>
     </div>
 
-    <!-- LOGIN CARD -->
-    <div class="relative z-10 w-full max-w-[430px] mx-auto my-auto">
+    <!-- LOGIN CARD + FLOATING MASCOT -->
+    <div class="relative z-10 w-full max-w-[420px] mx-auto my-auto pt-4">
 
-      <div class="login-glass rounded-[24px] sm:rounded-[28px] p-5 sm:p-8
-        shadow-[0_30px_100px_rgba(0,0,0,.4)]">
+      <!-- Custom Earnova Vector Mascot Sitting on Card Edge -->
+      <div class="earnova-mascot pointer-events-none select-none absolute -top-14 right-5 sm:right-6 z-20 w-[86px] h-[96px]" aria-hidden="true">
+        <svg viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_12px_20px_rgba(0,0,0,0.55)]">
+          <!-- Cap Back & Crown -->
+          <path d="M34 31C34 19 44 12 56 12C68 12 76 20 76 31H34Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+          <!-- Cap Brim -->
+          <path d="M31 30C31 27 42 25 56 26C69 27 81 28 84 31C76 33 44 33 31 30Z" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+          <!-- Tiny Gold Emblem on Cap -->
+          <circle cx="55" cy="21" r="4" fill="#FBBF24"/>
+          <!-- Head -->
+          <rect x="38" y="30" width="34" height="28" rx="14" fill="#FDE2C8" stroke="#0F172A" stroke-width="2.2"/>
+          <!-- Ears -->
+          <circle cx="37" cy="44" r="4" fill="#F6C7A3" stroke="#0F172A" stroke-width="2"/>
+          <circle cx="73" cy="44" r="4" fill="#F6C7A3" stroke="#0F172A" stroke-width="2"/>
+          <!-- Glasses -->
+          <circle cx="48" cy="43" r="6" fill="#E0F2FE" fill-opacity="0.35" stroke="#0F172A" stroke-width="2"/>
+          <circle cx="62" cy="43" r="6" fill="#E0F2FE" fill-opacity="0.35" stroke="#0F172A" stroke-width="2"/>
+          <line x1="54" y1="43" x2="56" y2="43" stroke="#0F172A" stroke-width="2"/>
+          <!-- Eyes -->
+          <circle cx="48" cy="43" r="1.8" fill="#0F172A"/>
+          <circle cx="62" cy="43" r="1.8" fill="#0F172A"/>
+          <!-- Smile -->
+          <path d="M51 50C53 52.5 57 52.5 59 50" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+          <!-- Hoodie Body -->
+          <rect x="33" y="57" width="44" height="36" rx="14" fill="#2563EB" stroke="#0F172A" stroke-width="2.4"/>
+          <!-- Hoodie Collar & Strings -->
+          <path d="M44 58C48 64 62 64 66 58" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="50" y1="63" x2="50" y2="73" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="60" y1="63" x2="60" y2="73" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Pocket Coin Badge -->
+          <circle cx="55" cy="79" r="5.5" fill="#FBBF24" stroke="#0F172A" stroke-width="1.6"/>
+          <text x="55" y="81.8" text-anchor="middle" fill="#0F172A" font-size="7" font-weight="900" font-family="sans-serif">₹</text>
+          <!-- Arms Resting -->
+          <rect x="26" y="61" width="10" height="24" rx="5" fill="#1D4ED8" stroke="#0F172A" stroke-width="2.2"/>
+          <rect x="74" y="61" width="10" height="24" rx="5" fill="#1D4ED8" stroke="#0F172A" stroke-width="2.2"/>
+          <circle cx="31" cy="86" r="4" fill="#FDE2C8" stroke="#0F172A" stroke-width="2"/>
+          <circle cx="79" cy="86" r="4" fill="#FDE2C8" stroke="#0F172A" stroke-width="2"/>
+          <!-- Dangling Legs -->
+          <rect x="39" y="90" width="12" height="19" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+          <rect x="59" y="90" width="12" height="19" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+          <!-- Sneakers -->
+          <rect x="37" y="106" width="16" height="8" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+          <rect x="57" y="106" width="16" height="8" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+          <line x1="40" y1="110" x2="50" y2="110" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="60" y1="110" x2="70" y2="110" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
 
-        <!-- CARD BRAND -->
-        <div class="flex items-center justify-between gap-2 mb-6 sm:mb-7">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-blue-500/15
-              border border-blue-300/20 p-1.5 flex items-center
-              justify-center overflow-hidden shrink-0">
-              <img src="logo.png.png" alt="Earnova"
-                class="w-full h-full object-contain"
-                onerror="this.outerHTML='<span class=\'text-cyan-300 font-black\'>E</span>'">
-            </div>
-            <span class="text-sm font-black tracking-wider truncate">EARNOVA</span>
+      <!-- MAIN LOGIN CARD -->
+      <div class="login-card-shell rounded-[24px] p-6 sm:p-8">
+        <div class="login-card-topline"></div>
+
+        <!-- Account Tag + Heading -->
+        <div class="mb-6">
+          <div class="inline-flex items-center gap-2 text-[10px] font-extrabold tracking-[2px] text-sky-300 uppercase mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Member Account</span>
           </div>
 
-          <span class="text-[9px] font-bold tracking-widest
-            text-cyan-300 border border-cyan-400/20
-            rounded-full px-3 py-1.5 bg-cyan-400/5 shrink-0">
-            MEMBER LOGIN
-          </span>
-        </div>
-
-        <!-- HEADING -->
-        <div class="mb-6">
-          <p class="text-[10px] font-bold tracking-[3px]
-            text-blue-300 mb-2">WELCOME BACK</p>
-
-          <h2 class="text-[28px] sm:text-[36px]
-            font-black tracking-tight leading-tight">
-            Sign in to<br>
-            <span class="brand-gradient">Earnova.</span>
+          <h2 id="login-card-title" class="text-[26px] sm:text-[30px] font-black tracking-tight text-white leading-tight">
+            Sign in
           </h2>
-
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-6">
-            Access your wallet and continue where you left off.
+          <p id="login-card-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+            Welcome back to Earnova.
           </p>
         </div>
 
-        <!-- FORM (SUPPORTS ENTER KEY) -->
+        <!-- LOGIN FORM -->
         <form onsubmit="event.preventDefault(); simulateLogin();" class="space-y-4">
 
+          <!-- EMAIL -->
           <div>
-            <label for="login-email"
-              class="block text-[10px] font-bold
-              tracking-[1.5px] text-slate-300 mb-1.5">
-              EMAIL ADDRESS
+            <label for="login-email" class="block text-[10px] font-bold tracking-[1.6px] text-slate-400 uppercase mb-1.5">
+              Email
             </label>
-
             <div class="relative">
-              <span class="absolute left-4 top-1/2
-                -translate-y-1/2 text-slate-500 text-sm pointer-events-none">✉</span>
-
-              <input type="email" id="login-email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                class="login-input pl-11">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </span>
+              <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" class="login-field">
             </div>
           </div>
 
           <!-- PASSWORD -->
           <div>
-            <label for="login-pass"
-              class="block text-[10px] font-bold
-              tracking-[1.5px] text-slate-300 mb-1.5">
-              PASSWORD
-            </label>
-
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-pass" class="text-[10px] font-bold tracking-[1.6px] text-slate-400 uppercase">
+                Password
+              </label>
+              <button type="button" onclick="showToast('Google Sign-In use karein ya support se contact karein.')" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition">
+                Forgot password?
+              </button>
+            </div>
             <div class="relative">
-              <span class="absolute left-4 top-1/2
-                -translate-y-1/2 text-slate-500 text-sm pointer-events-none">🔒</span>
-
-              <input type="password" id="login-pass"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                class="login-input pl-11 pr-16">
-
-              <button type="button"
-                onclick="toggleEarnovaPassword()"
-                class="absolute right-3.5 top-1/2
-                -translate-y-1/2 text-[11px] font-bold text-slate-400
-                hover:text-cyan-300 px-1 py-0.5">
-                SHOW
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password" class="login-field pr-11">
+              <button type="button" onclick="toggleEarnovaPassword()" aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-300 p-1 transition">
+                <svg id="earnova-eye-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
               </button>
             </div>
           </div>
 
-          <!-- SIGN IN WITH SHINE EFFECT -->
-          <button type="submit"
-            class="shine-blue login-primary w-full rounded-xl py-3.5
-            text-sm font-extrabold tracking-wide mt-1">
-            Sign In to Earnova <span class="ml-1.5">→</span>
+          <!-- PRIMARY BUTTON -->
+          <button type="submit" id="login-submit-btn"
+            class="shine-blue login-cta-btn w-full rounded-xl py-3.5 text-sm font-extrabold text-white flex items-center justify-center gap-2 mt-2">
+            <span id="login-submit-label">Sign in</span>
+            <span>&rarr;</span>
           </button>
 
         </form>
 
         <!-- DIVIDER -->
-        <div class="flex items-center gap-4 my-5">
+        <div class="flex items-center gap-3.5 my-5">
           <div class="h-px flex-1 bg-white/10"></div>
-          <span class="text-[9px] font-bold tracking-[2px]
-            text-slate-500">OR</span>
+          <span class="text-[10px] font-bold tracking-[1.8px] text-slate-500 uppercase">Or continue with</span>
           <div class="h-px flex-1 bg-white/10"></div>
         </div>
 
-        <!-- GOOGLE -->
+        <!-- GOOGLE SIGN IN -->
         <button type="button" onclick="loginWithGoogle()"
-          class="w-full flex items-center justify-center gap-3
-          rounded-xl py-3 bg-white hover:bg-slate-100
-          text-[#172033] text-sm font-bold transition shadow">
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg"
-            alt="Google" class="w-5 h-5 shrink-0">
+          class="w-full flex items-center justify-center gap-3 rounded-xl py-3 px-4
+          bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold transition shadow-md">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5 shrink-0">
           <span>Continue with Google</span>
         </button>
 
-        <!-- FOOTNOTE WITH WORKING LINKS -->
-        <p class="text-center text-[10px] leading-5
-          text-slate-500 mt-5">
-          By signing in, you agree to our
-          <a href="terms.html" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-cyan-300 underline">
-            Terms &amp; Conditions
-          </a>
+        <!-- TERMS -->
+        <p class="text-center text-[11px] leading-relaxed text-slate-500 mt-5">
+          By continuing, you agree to Earnova&rsquo;s
+          <a href="terms.html" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Terms &amp; Conditions</a>
           and
-          <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-cyan-300 underline">
-            Privacy Policy
-          </a>.
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Privacy Policy</a>.
         </p>
 
       </div>
-
-      <!-- BOTTOM BRAND SIGNATURE -->
-      <div class="flex items-center justify-center gap-2 mt-5
-        text-[10px] tracking-[2px] text-slate-600">
-        <span class="w-5 h-px bg-blue-500/40"></span>
-        EARNOVA · PARTNER REWARDS
-        <span class="w-5 h-px bg-blue-500/40"></span>
-      </div>
-
     </div>
 
-    <div class="hidden lg:block h-2"></div>
+    <!-- BOTTOM SPACER (Desktop Symmetry) -->
+    <div class="hidden lg:block h-4"></div>
+
   </section>
 
 </div>
@@ -2153,19 +2171,37 @@
 function toggleEarnovaPassword() {
   const field = document.getElementById('login-pass');
   if (!field) return;
-  const button = field.parentElement.querySelector('button');
+  field.type = field.type === 'password' ? 'text' : 'password';
+}
 
-  if (field.type === 'password') {
-    field.type = 'text';
-    if (button) button.textContent = 'HIDE';
+window.earnovaSignupMode = false;
+function toggleEarnovaAuthMode() {
+  window.earnovaSignupMode = !window.earnovaSignupMode;
+  const title = document.getElementById('login-card-title');
+  const subtitle = document.getElementById('login-card-subtitle');
+  const submitLabel = document.getElementById('login-submit-label');
+  const toggleBtn = document.getElementById('login-mode-toggle');
+  const hint = document.getElementById('login-mode-hint');
+
+  if (window.earnovaSignupMode) {
+    if (title) title.textContent = 'Create account';
+    if (subtitle) subtitle.textContent = 'Start earning verified partner rewards.';
+    if (submitLabel) submitLabel.textContent = 'Create account';
+    if (toggleBtn) toggleBtn.textContent = 'Sign in';
+    if (hint) hint.textContent = 'Already a member?';
   } else {
-    field.type = 'password';
-    if (button) button.textContent = 'SHOW';
+    if (title) title.textContent = 'Sign in';
+    if (subtitle) subtitle.textContent = 'Welcome back to Earnova.';
+    if (submitLabel) submitLabel.textContent = 'Sign in';
+    if (toggleBtn) toggleBtn.textContent = 'Create account';
+    if (hint) hint.textContent = 'New here?';
   }
+  const emailEl = document.getElementById('login-email');
+  if (emailEl) emailEl.focus();
 }
 </script>
 </div>
-<!-- END EARNOVA CREATIVE LOGIN -->
+<!-- END EARNOVA BRANDED LOGIN -->
     
 <!-- TASK TERMS POPUP -->
 <div id="taskPopup" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center z-[115] px-4 backdrop-blur-sm">
