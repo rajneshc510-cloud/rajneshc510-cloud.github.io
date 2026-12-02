@@ -2793,23 +2793,44 @@ function toggleEarnovaAuthMode() {
         });
     };
 
-    window.copyReferralLink = function() {
+  window.copyReferralLink = function() {
         if (!auth.currentUser) {
             showToast("Apna unique referral link paane ke liye pehle Sign In karein!", true);
             openLoginModal();
             return;
         }
         const linkInput = document.getElementById('userInviteLink');
-        if (linkInput) {
+        const inviteUrl = linkInput ? linkInput.value.trim() : "https://earnova-eus.pages.dev/";
+
+        const shareMessage =
+`🔥 Why just scroll when you can earn?
+
+💰 Earnova rewards you for completing verified partner offers & tasks.
+
+🎁 ₹0 Joining Fee (Free to start)
+🏆 Verified Demat, Banking & Finance offers
+💸 Withdrawals via UPI & Bank (from ₹30)
+👥 Daily bonus activities & referral rewards
+
+Start exploring in just a few taps!
+
+🚀 Join Earnova:
+${inviteUrl}`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareMessage).catch(() => {
+                if (linkInput) {
+                    linkInput.select();
+                    linkInput.setSelectionRange(0, 99999);
+                    document.execCommand('copy');
+                }
+            });
+        } else if (linkInput) {
             linkInput.select();
             linkInput.setSelectionRange(0, 99999);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(linkInput.value).catch(() => document.execCommand('copy'));
-            } else {
-                document.execCommand('copy');
-            }
-            showToast("Referral link copied! Ab dost join karega to track ho jayega 📋");
+            document.execCommand('copy');
         }
+        showToast("Referral message copied! Ab WhatsApp par paste karke bhej dein 📋");
     };
 
     let startedTasks = JSON.parse(localStorage.getItem('earnova_completed_tasks') || '[]');
