@@ -1748,27 +1748,88 @@
     </div>
 </div>
 
-<!-- LOGIN MODAL -->
-<div id="login-modal" class="hidden fixed inset-0 bg-slate-950/75 z-[100] items-center justify-center backdrop-blur-sm px-4">
-    <div class="bg-[#0b1736] border border-blue-400/30 p-7 rounded-2xl shadow-2xl max-w-sm w-full relative text-center">
-        <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#0f1d44] hover:bg-[#16295c] border border-blue-400/25 text-slate-300 font-bold text-sm flex items-center justify-center">✕</button>
-        <div class="text-xl font-extrabold mb-1 text-white tracking-tight">Sign In to Earnova</div>
-        <p class="text-xs text-slate-400 mb-6 font-medium">Save your wallet balance &amp; offer tracking safely</p>
+<!-- UNIQUE CENTERED EARNOVA LOGIN MODAL -->
+<div id="login-modal" class="hidden fixed inset-0 z-[100] overflow-y-auto bg-[#040a18]/90 backdrop-blur-md px-4 py-8">
+    <div class="min-h-full flex items-center justify-center">
+        <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0d1d42] via-[#091530] to-[#060f24] border border-sky-400/25 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(37,99,235,0.45)] overflow-hidden">
 
-        <input type="email" id="login-email" placeholder="Email Address" class="w-full mb-3 px-4 py-2.5 border border-blue-500/25 bg-[#08122b] text-white placeholder-slate-500 rounded-xl focus:outline-none focus:border-blue-400 text-sm">
-        <input type="password" id="login-pass" placeholder="Password" class="w-full mb-5 px-4 py-2.5 border border-blue-500/25 bg-[#08122b] text-white placeholder-slate-500 rounded-xl focus:outline-none focus:border-blue-400 text-sm">
-       <button onclick="simulateLogin()" class="shine-blue w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 rounded-xl mb-4 shadow text-sm transition">Sign In</button>
+            <!-- Ambient Glow Accents -->
+            <div class="pointer-events-none -top-20 -right-20 w-52 h-52 rounded-full bg-blue-500/20 blur-3xl"></div>
+            <div class="pointer-events-none -bottom-24 -left-20 w-52 h-52 rounded-full bg-amber-400/10 blur-3xl"></div>
 
-        <div class="flex items-center justify-center gap-2 mb-4">
-            <hr class="w-full border-blue-500/20"><span class="text-slate-400 text-[11px] font-bold">OR</span><hr class="w-full border-blue-500/20">
+            <!-- Top Bar: Brand Tag + Close Button -->
+            <div class="relative z-10 flex items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="h-9 w-9 rounded-xl bg-[#060f24] border border-blue-400/30 p-1 flex items-center justify-center overflow-hidden">
+                        <img src="logo.png.png" onerror="this.outerHTML='<span class=\'text-amber-300 font-extrabold text-base\'>E</span>'" alt="Earnova" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="block text-xs font-extrabold tracking-wide text-white leading-none">EARNOVA</span>
+                        <span class="block text-[10px] font-semibold text-sky-300/80 mt-0.5">Member Access</span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="closeLoginModal()" aria-label="Close Login" class="w-8 h-8 rounded-full bg-[#08122b] hover:bg-rose-500/20 border border-blue-400/25 hover:border-rose-400/40 text-slate-300 hover:text-rose-200 text-xs font-bold flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Heading -->
+            <div class="relative z-10 mb-5">
+                <h3 class="text-2xl font-extrabold text-white tracking-tight">Apne Wallet Mein Sign In Karein</h3>
+                <p class="text-xs text-slate-400 mt-1">Offers, screenshot proof status, aur referral rewards ek jagah track karein.</p>
+            </div>
+
+            <!-- Quick Highlights Strip -->
+            <div class="relative z-10 grid grid-cols-3 gap-2 mb-6 text-center">
+                <div class="rounded-xl bg-[#060f24]/80 border border-blue-500/20 py-2 px-1.5">
+                    <p class="text-xs font-extrabold text-amber-300">₹30 Min</p>
+                    <p class="text-[10px] text-slate-400">UPI / Bank</p>
+                </div>
+                <div class="rounded-xl bg-[#060f24]/80 border border-blue-500/20 py-2 px-1.5">
+                    <p class="text-xs font-extrabold text-sky-300">₹25 Refer</p>
+                    <p class="text-[10px] text-slate-400">Per Active</p>
+                </div>
+                <div class="rounded-xl bg-[#060f24]/80 border border-blue-500/20 py-2 px-1.5">
+                    <p class="text-xs font-extrabold text-emerald-300">₹0 Fee</p>
+                    <p class="text-[10px] text-slate-400">Free Join</p>
+                </div>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="relative z-10 space-y-3.5">
+                <div>
+                    <label for="login-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#060f24] border border-blue-500/25 focus:border-sky-400 text-sm text-white placeholder-slate-500 focus:outline-none transition">
+                </div>
+
+                <div>
+                    <label for="login-pass" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Password</label>
+                    <input type="password" id="login-pass" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#060f24] border border-blue-500/25 focus:border-sky-400 text-sm text-white placeholder-slate-500 focus:outline-none transition">
+                </div>
+
+                <button type="button" onclick="simulateLogin()" class="shine-blue w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-600/30 border border-blue-400/30 text-sm transition mt-1">
+                    Sign In to Earnova
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative z-10 flex items-center gap-3 my-5">
+                <div class="h-px flex-1 bg-blue-500/20"></div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">या / OR</span>
+                <div class="h-px flex-1 bg-blue-500/20"></div>
+            </div>
+
+            <!-- Google Sign In -->
+            <button type="button" onclick="loginWithGoogle()" class="relative z-10 w-full flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold py-2.5 px-4 rounded-xl shadow text-xs sm:text-sm transition">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="h-5 w-5 shrink-0" alt="Google">
+                <span>Continue with Google</span>
+            </button>
+
         </div>
-
-        <button onclick="loginWithGoogle()" class="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 rounded-xl py-2.5 transition font-bold text-slate-800 text-sm">
-            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="h-5 w-5" alt="Google"> Continue with Google
-        </button>
     </div>
 </div>
-
+    
 <!-- TASK TERMS POPUP -->
 <div id="taskPopup" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center z-[115] px-4 backdrop-blur-sm">
     <div class="bg-[#0b1736] border border-blue-400/30 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
