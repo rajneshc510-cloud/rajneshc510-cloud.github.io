@@ -396,7 +396,7 @@
             max-width: 520px;
             min-height: 100vh;
             margin: 0 auto;
-            padding: 18px 16px 96px;
+            padding: 18px 16px 110px;
             background: linear-gradient(180deg, #07132c 0%, #050d21 100%);
             position: relative;
         }
@@ -565,36 +565,65 @@
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 14px 16px;
+            padding: 12px 16px;
             background: rgba(5, 13, 33, 0.94);
             border-top: 1px solid rgba(96, 165, 250, 0.2);
             display: flex;
             justify-content: center;
         }
-        .offer-start-now-btn {
+        .offer-bottom-cta-inner {
             width: 100%;
             max-width: 488px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .offer-start-now-btn {
+            width: 100%;
             text-align: center;
             text-decoration: none;
             background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 100%);
             color: #ffffff;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
-            padding: 14px 18px;
+            padding: 13px 12px;
             border-radius: 14px;
+            border: none;
+            cursor: pointer;
             box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
         }
+        .offer-proof-btn {
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 13px 12px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+        }
 
-       ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #060f24; }
         ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 99px;}
 
-        /* ================= EXPLORE BUTTON SHINE EFFECT ================= */
-        .btn-shine {
+        /* ================= GLOBAL SHINE EFFECT FOR ALL BUTTONS ================= */
+        :where(button, .offer-start-now-btn, .offer-proof-btn):not(.absolute) {
             position: relative;
+        }
+        button,
+        .offer-start-now-btn,
+        .offer-proof-btn,
+        .btn-shine {
             overflow: hidden;
         }
-        .btn-shine::after {
+        button::before,
+        .offer-start-now-btn::before,
+        .offer-proof-btn::before,
+        .btn-shine::before {
             content: "";
             position: absolute;
             top: 0;
@@ -604,12 +633,13 @@
             background: linear-gradient(
                 120deg,
                 rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.45) 50%,
+                rgba(255, 255, 255, 0.35) 50%,
                 rgba(255, 255, 255, 0) 100%
             );
             transform: skewX(-25deg);
             animation: earnovaBtnShine 3s infinite;
             pointer-events: none;
+            z-index: 1;
         }
         @keyframes earnovaBtnShine {
             0% { left: -120%; }
@@ -684,6 +714,11 @@
                                     <span>Partner Offers</span>
                                 </button>
 
+                                <button onclick="openProofModal(); closeProfileMenu();" class="dropdown-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span>Submit Task Screenshot</span>
+                                </button>
+
                                 <button onclick="showTab('wallet'); closeProfileMenu();" class="dropdown-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
                                     <span>Wallet &amp; Payouts</span>
@@ -730,7 +765,7 @@
 <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-40 hidden md:hidden"></div>
 
 <!-- LEFT SIDEBAR NAVIGATION -->
-<aside id="leftSidebar" class="fixed top-0 bottom-0 left-0 w-64 -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col bg-[#08122b] border-r border-blue-500/20 z-50 justify-between p-4 shadow-2xl md:shadow-none">
+<aside id="leftSidebar" class="fixed top-0 bottom-0 left-0 w-64 -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col bg-[#08122b] border-r border-blue-500/20 z-50 justify-between p-4 shadow-2xl md:shadow-none overflow-y-auto">
     <div class="space-y-6 pt-1">
         <!-- Brand Block -->
         <div class="flex items-center justify-between gap-2 px-1.5 py-1">
@@ -786,6 +821,14 @@
                 <span>Withdraw</span>
             </button>
 
+            <!-- ADMIN PANEL BUTTON (ONLY VISIBLE TO ADMIN EMAIL) -->
+            <button id="sbtn-admin" onclick="showTab('admin'); closeMobileSidebar();" class="sidebar-nav-btn hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/10 border border-amber-400/25 hover:bg-amber-500/20 transition text-left">
+                <svg class="w-4 h-4 shrink-0 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>Admin Review</span>
+            </button>
+
             <div class="my-2 border-t border-blue-500/20"></div>
 
             <a href="https://wa.me/918368781802?text=Hi%20Earnova%20Support%2C%20I%20need%20help%20with%20my%20account." target="_blank" rel="noopener noreferrer" onclick="closeMobileSidebar();" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/15 transition text-left">
@@ -799,10 +842,10 @@
                 class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/10 transition">
                 <svg class="w-4 h-4 shrink-0 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
+                </svg>
                 <span>Terms &amp; Conditions</span>
-             </a>
-            
+            </a>
+
             <a href="privacy.html" target="_blank" onclick="closeMobileSidebar();" class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/15 transition text-left">
                 <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -820,7 +863,7 @@
     </div>
 
     <!-- Bottom Sidebar Info Card -->
-    <div class="navy-subcard rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed">
+    <div class="navy-subcard rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed mt-4">
         <p class="font-bold text-amber-300 mb-1">Verified Partner Rewards</p>
         <p class="text-[11px] text-slate-400">UPI &amp; Bank payouts available from ₹30 balance.</p>
     </div>
@@ -850,15 +893,19 @@
                         </h1>
 
                         <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            Browse official partner offers from leading Indian financial brands. Read eligibility rules upfront, complete your account setup through verified links, and withdraw earnings directly via UPI or bank transfer.
+                            Browse official partner offers from leading Indian financial brands. Complete your task, upload your completion screenshot proof, and receive wallet credit after verification.
                         </p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
-                     <button onclick="showTab('tasks')" class="btn-shine bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/25 border border-blue-400/30 transition">
-                      Explore Partner Offers
-                  </button>
-              
+                        <button onclick="showTab('tasks')" class="btn-shine bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/25 border border-blue-400/30 transition">
+                            Explore Partner Offers
+                        </button>
+
+                        <button onclick="openProofModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-600/20 border border-emerald-400/30 transition">
+                            📸 Submit Task Proof
+                        </button>
+
                         <button onclick="showTab('extra')" class="bg-slate-800/80 hover:bg-slate-700/80 text-slate-100 border border-blue-400/20 font-bold text-sm px-5 py-2.5 rounded-xl transition">
                             Banking Offers
                         </button>
@@ -874,8 +921,8 @@
                             <p class="text-[11px] text-slate-400 mt-0.5">UPI &amp; IMPS transfer</p>
                         </div>
                         <div>
-                            <p class="text-xs sm:text-sm font-bold text-white">Clear Rules</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Upfront offer terms</p>
+                            <p class="text-xs sm:text-sm font-bold text-white">Screenshot Proof</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Verified balance credit</p>
                         </div>
                         <div>
                             <p class="text-xs sm:text-sm font-bold text-emerald-300">₹25 Refer Bonus</p>
@@ -907,7 +954,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-white">Verified Partner Offers</h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Select an offer below to view eligibility steps before starting.</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Complete an offer and submit your screenshot proof for wallet credit.</p>
                     </div>
                     <button onclick="showTab('tasks')" class="text-xs font-bold text-blue-300 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/25 px-3.5 py-2 rounded-xl transition self-start sm:self-auto">
                         View All Offers ›
@@ -915,60 +962,62 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- 2. MPOKKET (HOME GRID CARD) -->
-<div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="mpokket.png.png" alt="mPokket" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>mP</span>'">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Loan • After Validation</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">mPokket</h3>
-            <p class="text-[11px] text-slate-400 font-medium truncate">Install &rarr; Approval &rarr; Disbursal</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹50</span>
-        <button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
-    </div>
-</div>          
-             <!-- 1. UPSTOX APP (HOME GRID CARD) -->
-<div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="upstox.png.png" alt="Upstox App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>UP</span>'">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Upstox App</h3>
-            <p class="text-[11px] text-slate-400 font-medium truncate">Only Account Open • Paid Daily</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹90</span>
-        <button type="button" onclick="openOfferModal('upstoxOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
-    </div>
-</div>
+                    <!-- MPOKKET (HOME GRID CARD) -->
+                    <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <img src="mpokket.png.png" alt="mPokket" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>mP</span>'">
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Loan • After Validation</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">mPokket</h3>
+                                <p class="text-[11px] text-slate-400 font-medium truncate">Install &rarr; Approval &rarr; Disbursal</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹50</span>
+                            <button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
+                        </div>
+                    </div>
 
-        <!-- ANGELONE (HOME GRID CARD) -->
-<div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
-            <p class="text-[11px] text-slate-400 font-medium truncate">Account Open • No VPN / Bots</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹170</span>
-        <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
-    </div>
-</div>            
-   </div>                 
-   </div>         
+                    <!-- UPSTOX APP (HOME GRID CARD) -->
+                    <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <img src="upstox.png.png" alt="Upstox App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>UP</span>'">
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • IN</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Upstox App</h3>
+                                <p class="text-[11px] text-slate-400 font-medium truncate">Only Account Open • Paid Daily</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹90</span>
+                            <button type="button" onclick="openOfferModal('upstoxOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
+                        </div>
+                    </div>
+
+                    <!-- ANGELONE (HOME GRID CARD) -->
+                    <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                                <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily</span>
+                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
+                                <p class="text-[11px] text-slate-400 font-medium truncate">Account Open • No VPN / Bots</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end shrink-0 ml-2">
+                            <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹170</span>
+                            <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-blue-400/30 transition">Start &rsaquo;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- BONUS EARNINGS / MEMBER ACTIVITIES -->
             <div class="space-y-3.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
@@ -1041,111 +1090,143 @@
                 </div>
             </div>
         </section>
-         
 
         <!-- ==================== PARTNER OFFERS / TASKS TAB ==================== -->
         <section id="tasks" class="tab-content max-w-4xl mx-auto py-2">
-            <div class="mb-5">
-                <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">All Verified Partner Offers</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Offer complete karne ke baad apna screenshot proof upload karein. Verification ke baad aapke Available Balance mein paise add honge.</p>
+                </div>
+                <button type="button" onclick="openProofModal()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-emerald-400/30 shadow transition">
+                    📸 Submit Screenshot Proof
                 </button>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-white">All Verified Partner Offers</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Complete partner offers carefully according to their instructions to receive wallet credit after verification.</p>
             </div>
 
             <div class="w-full space-y-3.5">
-            <!-- UPSTOX APP ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-    <img src="upstox.png.png" alt="upstox.png.png" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>UP</span>'">
-</div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Upstox App</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Only Account Open • Paid Daily • No VPN / Bots</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-base mb-1">₹90</span>
-        <button type="button" onclick="openOfferModal('upstoxOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-    </div>
-</div>
+                <!-- UPSTOX APP ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="upstox.png.png" alt="Upstox App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>UP</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Upstox App</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Only Account Open • Paid Daily • No VPN / Bots</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹90</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('Upstox App', 90)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('upstoxOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
 
-<!-- MPOKKET ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-    <img src="mpokket.png.png" alt="mPokket" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>mP</span>'">
-</div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Loan • After Validation • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">mPokket</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Install → Profile Approval → Loan Disbursal • Students &amp; Salaried</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-base mb-1">₹50</span>
-        <button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-    </div>
-</div>
+                <!-- MPOKKET ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="mpokket.png.png" alt="mPokket" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>mP</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Loan • After Validation • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">mPokket</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Install → Profile Approval → Loan Disbursal • Students &amp; Salaried</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹50</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('mPokket', 50)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
 
-<!-- AIRTEL PAYMENTS BANK ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-    <img src="airtel.png.png" alt="Airtel Payments Bank" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>AP</span>'">
-</div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • Daily • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Airtel Payments Bank</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open + ₹1–100 Txn • Mini Funding ₹200 • No VPN / Bots</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-base mb-1">₹180</span>
-        <button type="button" onclick="openOfferModal('airtelPaymentsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-    </div>
-</div>
-                
-<!-- EQUITAS SAVINGS APP ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-    <img src="equitas.png.jpg" alt="Equitas Savings App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>EQ</span>'">
-</div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • VKYC • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Equitas Savings App</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Selfe App + VKYC + ₹1,000 Funding • Missing Not Accepted</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-base mb-1">₹250</span>
-        <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-    </div>
-</div>
+                <!-- AIRTEL PAYMENTS BANK ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="airtel.png.png" alt="Airtel Payments Bank" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>AP</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • Daily • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Airtel Payments Bank</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open + ₹1–100 Txn • Mini Funding ₹200 • No VPN / Bots</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹180</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('Airtel Payments Bank', 180)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('airtelPaymentsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ANGELONE ROW CARD -->
-<div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3.5 min-w-0">
-        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-            <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
-        </div>
-        <div class="min-w-0">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily • IN</span>
-            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
-            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open &bull; Paid Daily &bull; No VPN / Bots</p>
-        </div>
-    </div>
-    <div class="flex flex-col items-end shrink-0 ml-2">
-        <span class="font-extrabold text-sky-300 text-base mb-1">₹170</span>
-        <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-    </div>
-</div>
-                
-</div>
-</section>
+                <!-- EQUITAS SAVINGS APP ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="equitas.png.jpg" alt="Equitas Savings App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>EQ</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • VKYC • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Equitas Savings App</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Selfe App + VKYC + ₹1,000 Funding • Missing Not Accepted</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹250</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('Equitas Savings App', 250)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANGELONE ROW CARD -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open &bull; Paid Daily &bull; No VPN / Bots</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹170</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('AngelOne', 170)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USER SUBMITTED PROOFS HISTORY -->
+            <div class="navy-card rounded-2xl p-5 mt-6 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-extrabold text-white text-base">My Submitted Task Proofs</h3>
+                        <p class="text-xs text-slate-400">Admin aapka screenshot check karke aapke Available Balance mein reward credit karenge.</p>
+                    </div>
+                    <button type="button" onclick="loadUserSubmittedProofs()" class="text-xs font-bold text-blue-300 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/25 px-3 py-1.5 rounded-xl transition">Refresh</button>
+                </div>
+                <div id="user-proofs-list" class="space-y-2.5 text-xs text-slate-400">
+                    <p>Sign in karke apne submitted task proofs dekhein.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- ==================== BANKING OFFERS TAB ==================== -->
         <section id="extra" class="tab-content max-w-4xl mx-auto py-2">
@@ -1158,8 +1239,47 @@
             </div>
 
             <div class="w-full space-y-3.5">
-        
-               
+                <!-- AIRTEL PAYMENTS BANK (BANKING TAB) -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="airtel.png.png" alt="Airtel Payments Bank" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>AP</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • Daily • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Airtel Payments Bank</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open + ₹1–100 Txn • Mini Funding ₹200</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹180</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('Airtel Payments Bank', 180)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('airtelPaymentsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EQUITAS SAVINGS APP (BANKING TAB) -->
+                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
+                            <img src="equitas.png.jpg" alt="Equitas Savings App" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-sky-300 tracking-tight\'>EQ</span>'">
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Banking • VKYC • IN</span>
+                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">Equitas Savings App</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Selfe App + VKYC + ₹1,000 Funding</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
+                        <span class="font-extrabold text-sky-300 text-base">₹250</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProofModal('Equitas Savings App', 250)" class="bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
+                            <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1178,18 +1298,19 @@
                     <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-2xl shrink-0">🎁</div>
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-white">Earn ₹25 Per Active Referral</h3>
-                        <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Jab aapka dost aapke link se join karke apna pehla verified partner offer complete karta hai, toh aapko ₹25 wallet bonus milta hai.</p>
+                        <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Jab aapka dost aapke link se join karke apna pehla verified partner offer complete karta hai aur screenshot verify hota hai, toh aapko ₹25 wallet bonus milta hai.</p>
                     </div>
                 </div>
 
                 <div class="navy-subcard rounded-xl p-4 space-y-2.5">
                     <label for="userInviteLink" class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider">Your Referral Invite Link</label>
                     <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="userInviteLink" readonly value="https://earnova-eus.pages.dev/?ref=earnova" class="flex-1 border border-blue-500/25 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-blue-200 bg-[#060f24] focus:outline-none">
+                        <input type="text" id="userInviteLink" readonly value="https://earnova-eus.pages.dev/?ref=signin" class="flex-1 border border-blue-500/25 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-blue-200 bg-[#060f24] focus:outline-none">
                         <button type="button" onclick="copyReferralLink()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-2.5 rounded-xl border border-blue-400/30 transition text-xs sm:text-sm shrink-0">
                             Copy Link 📋
                         </button>
                     </div>
+                    <p id="refer-code-note" class="text-[11px] text-slate-400">Har user ka unique referral code automatic track hota hai.</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -1199,11 +1320,22 @@
                     </div>
                     <div class="navy-subcard p-3.5 rounded-xl">
                         <p class="font-bold text-blue-300 mb-1">2. Friend Completes Offer</p>
-                        <p class="text-slate-400">Dost koi bhi 1 partner task verify karwaye.</p>
+                        <p class="text-slate-400">Dost sign in karke 1 partner task screenshot verify karwaye.</p>
                     </div>
                     <div class="navy-subcard p-3.5 rounded-xl">
                         <p class="font-bold text-emerald-300 mb-1">3. Get ₹25 Bonus</p>
-                        <p class="text-slate-400">Seedha aapke UPI-withdrawable wallet mein add hota hai.</p>
+                        <p class="text-slate-400">Admin verification ke baad seedha aapke wallet mein add hota hai.</p>
+                    </div>
+                </div>
+
+                <!-- MY REFERRAL TRACKING -->
+                <div class="navy-subcard rounded-xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Friends Joined via Your Link (<span id="my-referrals-count">0</span>)</h4>
+                        <button type="button" onclick="loadMyReferrals()" class="text-[11px] font-bold text-blue-300 hover:underline">Refresh</button>
+                    </div>
+                    <div id="my-referrals-list" class="space-y-2 text-xs text-slate-400">
+                        <p>Sign in karke apni referral history dekhein.</p>
                     </div>
                 </div>
             </div>
@@ -1239,7 +1371,7 @@
                             <span class="text-[10px] text-slate-300 font-bold uppercase tracking-wider block mb-0.5">Pending / Under Review</span>
                             <h4 class="text-3xl font-extrabold text-white tracking-tight">₹<span id="pending-display">0.00</span></h4>
                         </div>
-                        <p class="text-[11px] text-slate-400 mt-2 font-medium">Awaiting partner verification</p>
+                        <p class="text-[11px] text-slate-400 mt-2 font-medium">Screenshot proof verified hone ke baad balance credit hota hai</p>
                     </div>
                 </div>
             </div>
@@ -1286,6 +1418,38 @@
                 <button onclick="requestWithdrawal()" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-600/25 border border-blue-400/30 transition-all text-sm sm:text-base">
                     Request Withdrawal
                 </button>
+            </div>
+        </section>
+
+        <!-- ==================== ADMIN REVIEW TAB (OWNER ONLY: rajneshc510@gmail.com) ==================== -->
+        <section id="admin" class="tab-content max-w-5xl mx-auto py-2 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <button onclick="showTab('dashboard')" class="earnova-back-btn mb-3" aria-label="Back to Home">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-amber-300">Admin Review Panel</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Users ke uploaded task screenshots dekhein, verify karein, aur Available Balance mein paise add karein.</p>
+                </div>
+                <button type="button" onclick="loadAdminDashboard()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-blue-400/30 transition shrink-0">
+                    🔄 Refresh All Data
+                </button>
+            </div>
+
+            <!-- SUBMITTED PROOFS REVIEW -->
+            <div class="navy-card rounded-2xl p-5 space-y-4">
+                <h3 class="text-base font-extrabold text-white">1. Task Screenshot Proofs</h3>
+                <div id="admin-proofs-list" class="space-y-4 text-xs text-slate-300">
+                    <p class="text-slate-400">Loading proofs...</p>
+                </div>
+            </div>
+
+            <!-- REFERRAL TRACKING -->
+            <div class="navy-card rounded-2xl p-5 space-y-4">
+                <h3 class="text-base font-extrabold text-white">2. Referral Link Tracking (Kisne Kisko Refer Kiya)</h3>
+                <div id="admin-referrals-list" class="space-y-2.5 text-xs text-slate-300">
+                    <p class="text-slate-400">Loading referrals...</p>
+                </div>
             </div>
         </section>
 
@@ -1481,7 +1645,60 @@
         </div>
     </div>
 </footer>
-    
+
+<!-- SCREENSHOT PROOF UPLOAD MODAL -->
+<div id="proofUploadModal" class="hidden fixed inset-0 bg-slate-950/80 z-[130] items-center justify-center backdrop-blur-sm px-4 overflow-y-auto py-6">
+    <div class="bg-[#0b1736] border border-blue-400/30 p-6 rounded-2xl shadow-2xl max-w-md w-full relative">
+        <button type="button" onclick="closeProofModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#0f1d44] hover:bg-[#16295c] border border-blue-400/25 text-slate-300 font-bold text-sm flex items-center justify-center">✕</button>
+        <h3 class="text-lg font-extrabold text-white mb-1">Submit Task Screenshot Proof</h3>
+        <p class="text-xs text-slate-400 mb-4">Task complete karne ka screenshot upload karein. Verification ke baad reward aapke Available Balance mein add kar diya jayega.</p>
+
+        <div class="space-y-3.5 text-left">
+            <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Select Completed Offer</label>
+                <select id="proofTaskName" onchange="syncProofRewardSelect()" class="w-full border border-blue-500/25 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white bg-[#08122b] focus:outline-none focus:border-blue-400">
+                    <option value="Upstox App" data-reward="90">Upstox App (₹90)</option>
+                    <option value="mPokket" data-reward="50">mPokket (₹50)</option>
+                    <option value="Airtel Payments Bank" data-reward="180">Airtel Payments Bank (₹180)</option>
+                    <option value="Equitas Savings App" data-reward="250">Equitas Savings App (₹250)</option>
+                    <option value="AngelOne" data-reward="170">AngelOne (₹170)</option>
+                </select>
+                <input type="hidden" id="proofRewardAmount" value="90">
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Registered Mobile / Email / Details</label>
+                <input type="text" id="proofUserNote" placeholder="e.g. 9876543210 or account opened email" class="w-full border border-blue-500/25 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white placeholder-slate-500 bg-[#08122b] focus:outline-none focus:border-blue-400">
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Upload Completion Screenshot</label>
+                <input type="file" id="proofScreenshotFile" accept="image/*" onchange="previewProofScreenshot(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 bg-[#08122b] border border-blue-500/25 rounded-xl p-1.5 cursor-pointer">
+            </div>
+
+            <div id="proofPreviewWrap" class="hidden bg-[#08122b] border border-blue-500/25 rounded-xl p-2 text-center">
+                <img id="proofPreviewImg" src="" alt="Screenshot Preview" class="max-h-44 mx-auto rounded-lg object-contain">
+            </div>
+
+            <button type="button" id="submitProofBtn" onclick="submitTaskProof()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg border border-emerald-400/30 transition text-sm">
+                Submit Screenshot Proof ✓
+            </button>
+
+            <a id="proofWhatsappFallback" href="https://wa.me/918368781802?text=Hi%20Earnova%2C%20I%20completed%20a%20task%20and%20am%20sharing%20my%20screenshot%20proof." target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#08122b] hover:bg-[#0f1d44] text-emerald-300 border border-emerald-400/30 font-bold py-2.5 rounded-xl text-xs transition">
+                Also Send Screenshot on WhatsApp 📲
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- PROOF IMAGE LIGHTBOX FOR ADMIN -->
+<div id="proofLightboxModal" class="hidden fixed inset-0 bg-slate-950/90 z-[150] items-center justify-center p-4" onclick="closeProofLightbox()">
+    <div class="max-w-2xl w-full text-center" onclick="event.stopPropagation()">
+        <img id="lightboxImg" src="" alt="Full Proof Screenshot" class="max-h-[82vh] mx-auto rounded-xl border border-blue-400/40 shadow-2xl">
+        <button type="button" onclick="closeProofLightbox()" class="mt-4 bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-2 rounded-xl text-sm">Close Preview</button>
+    </div>
+</div>
+
 <!-- WITHDRAWAL SUCCESS POPUP MODAL -->
 <div id="withdrawalSuccessModal" class="hidden fixed inset-0 bg-slate-950/75 z-[110] items-center justify-center backdrop-blur-sm px-4">
     <div class="bg-[#0b1736] border border-blue-400/30 p-6 md:p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
@@ -1492,14 +1709,17 @@
     </div>
 </div>
 
-<!-- TASK START SUCCESS MODAL -->
+<!-- TASK START SUCCESS MODAL (NO AUTO CREDIT) -->
 <div id="taskSuccessModal" class="hidden fixed inset-0 bg-slate-950/75 z-[120] items-center justify-center backdrop-blur-sm px-4">
     <div class="bg-[#0b1736] border border-blue-400/30 p-6 md:p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
         <div class="w-14 h-14 bg-blue-500/20 border border-blue-400/30 text-blue-300 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">🚀</div>
-        <h3 class="text-xl font-extrabold text-white mb-1">Offer Started!</h3>
-        <p class="text-xs font-bold text-amber-300 mb-3" id="taskModalAmountDisplay">Pending Reward: ₹0</p>
-        <p class="text-xs md:text-sm text-slate-300 font-medium leading-relaxed mb-6">Partner link se sabhi required steps poora karein. Verification ke baad reward aapke wallet mein credit ho jayega.</p>
-        <button onclick="closeTaskSuccessModal()" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 rounded-xl shadow transition text-sm">Okay, Understood</button>
+        <h3 class="text-xl font-extrabold text-white mb-1">Offer Opened!</h3>
+        <p class="text-xs font-bold text-amber-300 mb-3" id="taskModalAmountDisplay">Offer Reward: ₹0 (After Screenshot Review)</p>
+        <p class="text-xs md:text-sm text-slate-300 font-medium leading-relaxed mb-5">Partner link se sabhi required steps poora karne ke baad apna screenshot proof upload karein. Screenshot verify hone par reward aapke Available Balance mein add hoga.</p>
+        <div class="space-y-2.5">
+            <button type="button" onclick="closeTaskSuccessModal(); openProofModal(window.lastStartedTaskName, window.lastStartedTaskReward);" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow transition text-sm">📸 Upload Screenshot Proof</button>
+            <button type="button" onclick="closeTaskSuccessModal()" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold py-2.5 rounded-xl shadow transition text-sm">Okay, Understood</button>
+        </div>
     </div>
 </div>
 
@@ -1593,21 +1813,26 @@
             <div class="offer-step-num">01</div>
             <div class="offer-step-card">
                 <div class="offer-step-head">
-                    <span class="offer-step-title">Account Open &amp; Activation</span>
+                    <span class="offer-step-title">Account Open &amp; Screenshot Proof</span>
                     <span class="offer-step-meta">FINAL • +₹90</span>
                 </div>
                 <ol class="offer-step-list">
                     <li>Click <strong>Start Now</strong> below to open the Upstox offer link</li>
                     <li>Complete the <strong>Only Account Open</strong> / activation process cleanly in one session</li>
-                    <li>Do not use VPN, proxy, or bots; reward tracking updates after verification</li>
+                    <li>Take a completion screenshot and click <strong>Upload Proof</strong> to submit for wallet credit</li>
                 </ol>
             </div>
         </div>
 
         <div class="offer-bottom-cta-wrap">
-            <button type="button" onclick="closeOfferModal('upstoxOfferDetails'); startAppTask(90, 'https://track.pynix.in/c/?o=149&a=561', 'Upstox App');" class="offer-start-now-btn">
-                Start Now →
-            </button>
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('upstoxOfferDetails'); startAppTask(90, 'https://track.pynix.in/c/?o=149&a=561', 'Upstox App');" class="offer-start-now-btn">
+                    Start Now →
+                </button>
+                <button type="button" onclick="closeOfferModal('upstoxOfferDetails'); openProofModal('Upstox App', 90);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1643,21 +1868,26 @@
             <div class="offer-step-num">01</div>
             <div class="offer-step-card">
                 <div class="offer-step-head">
-                    <span class="offer-step-title">App Install, Approval &amp; Loan Disbursal</span>
+                    <span class="offer-step-title">App Install, Approval &amp; Screenshot Proof</span>
                     <span class="offer-step-meta">FINAL • +₹50</span>
                 </div>
                 <ol class="offer-step-list">
                     <li>Click <strong>Start Now</strong> below, install the mPokket app, verify OTP, and complete registration</li>
                     <li>Complete profile approval and loan disbursal (Students 18–35 yrs with College ID or Salaried 21–45 yrs with 3 months bank credit/salary proof; PAN India)</li>
-                    <li>Payout is credited after validation (7-day lookback window); do not use VPN, proxy, or bots</li>
+                    <li>Upload your completion screenshot via <strong>Upload Proof</strong> for balance verification</li>
                 </ol>
             </div>
         </div>
 
         <div class="offer-bottom-cta-wrap">
-            <button type="button" onclick="closeOfferModal('mpokketOfferDetails'); startAppTask(50, 'https://track.pynix.in/c/?o=193&a=561', 'mPokket');" class="offer-start-now-btn">
-                Start Now →
-            </button>
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('mpokketOfferDetails'); startAppTask(50, 'https://track.pynix.in/c/?o=193&a=561', 'mPokket');" class="offer-start-now-btn">
+                    Start Now →
+                </button>
+                <button type="button" onclick="closeOfferModal('mpokketOfferDetails'); openProofModal('mPokket', 50);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1693,21 +1923,26 @@
             <div class="offer-step-num">01</div>
             <div class="offer-step-card">
                 <div class="offer-step-head">
-                    <span class="offer-step-title">Account Open, Funding &amp; Transaction</span>
+                    <span class="offer-step-title">Account Open, Funding &amp; Screenshot Proof</span>
                     <span class="offer-step-meta">FINAL • +₹180</span>
                 </div>
                 <ol class="offer-step-list">
                     <li>Click <strong>Start Now</strong> below to open the Airtel Payments Bank offer link</li>
                     <li>Open your account with <strong>200 INR</strong> minimum funding and complete a <strong>1–100Rs</strong> transaction after account opening</li>
-                    <li>Do not use VPN, proxy, or bots; payout tracking runs via Pynix</li>
+                    <li>Upload your transaction/account screenshot via <strong>Upload Proof</strong> for balance verification</li>
                 </ol>
             </div>
         </div>
 
         <div class="offer-bottom-cta-wrap">
-            <button type="button" onclick="closeOfferModal('airtelPaymentsOfferDetails'); startAppTask(180, 'https://track.pynix.in/c/?o=64&a=561', 'Airtel Payments Bank');" class="offer-start-now-btn">
-                Start Now →
-            </button>
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('airtelPaymentsOfferDetails'); startAppTask(180, 'https://track.pynix.in/c/?o=64&a=561', 'Airtel Payments Bank');" class="offer-start-now-btn">
+                    Start Now →
+                </button>
+                <button type="button" onclick="closeOfferModal('airtelPaymentsOfferDetails'); openProofModal('Airtel Payments Bank', 180);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1743,21 +1978,26 @@
             <div class="offer-step-num">01</div>
             <div class="offer-step-card">
                 <div class="offer-step-head">
-                    <span class="offer-step-title">Selfe App, VKYC &amp; ₹1,000 Funding</span>
+                    <span class="offer-step-title">Selfe App, VKYC &amp; Screenshot Proof</span>
                     <span class="offer-step-meta">FINAL • +₹250</span>
                 </div>
                 <ol class="offer-step-list">
                     <li>Click <strong>Start Now</strong> below, install the <strong>Selfe Savings App</strong>, and complete the Savings Account opening process</li>
-                    <li>Complete <strong>VKYC</strong> successfully and fund <strong>₹1,000</strong> (maintain required funding as per campaign terms)</li>
-                    <li>Conversion is counted after successful KYC completion; missing leads are not accepted</li>
+                    <li>Complete <strong>VKYC</strong> successfully and fund <strong>₹1,000</strong></li>
+                    <li>Take a screenshot of VKYC/Account confirmation and click <strong>Upload Proof</strong></li>
                 </ol>
             </div>
         </div>
 
         <div class="offer-bottom-cta-wrap">
-            <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails'); startAppTask(250, 'https://track.pynix.in/c/?o=213&a=561', 'Equitas Savings App');" class="offer-start-now-btn">
-                Start Now →
-            </button>
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails'); startAppTask(250, 'https://track.pynix.in/c/?o=213&a=561', 'Equitas Savings App');" class="offer-start-now-btn">
+                    Start Now →
+                </button>
+                <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails'); openProofModal('Equitas Savings App', 250);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1793,27 +2033,32 @@
             <div class="offer-step-num">01</div>
             <div class="offer-step-card">
                 <div class="offer-step-head">
-                    <span class="offer-step-title">Demat Account Opening</span>
+                    <span class="offer-step-title">Demat Account Opening &amp; Screenshot Proof</span>
                     <span class="offer-step-meta">FINAL &bull; +₹170</span>
                 </div>
                 <ol class="offer-step-list">
                     <li>Click <strong>Start Now</strong> below to open the verified AngelOne offer link</li>
                     <li>Complete the account opening steps cleanly in one session</li>
-                    <li>Do not use VPN, proxy, or bots; tracking runs via Pynix</li>
+                    <li>Take a completion screenshot and click <strong>Upload Proof</strong> to submit for review</li>
                 </ol>
             </div>
         </div>
 
         <div class="offer-bottom-cta-wrap">
-            <button type="button" onclick="closeOfferModal('angeloneOfferDetails'); startAppTask(170, 'https://track.pynix.in/c/?o=115&a=561', 'AngelOne');" class="offer-start-now-btn">
-                Start Now &rarr;
-            </button>
+            <div class="offer-bottom-cta-inner">
+                <button type="button" onclick="closeOfferModal('angeloneOfferDetails'); startAppTask(170, 'https://track.pynix.in/c/?o=115&a=561', 'AngelOne');" class="offer-start-now-btn">
+                    Start Now &rarr;
+                </button>
+                <button type="button" onclick="closeOfferModal('angeloneOfferDetails'); openProofModal('AngelOne', 170);" class="offer-proof-btn">
+                    📸 Upload Proof
+                </button>
+            </div>
         </div>
     </div>
 </div>
-    
+
 <!-- OFFER OVERLAY & ACCORDION HELPER SCRIPT -->
-    <script>
+<script>
     window.openOfferModal = function(id) {
         var el = document.getElementById(id);
         if (el) {
@@ -1910,7 +2155,22 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, addDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, addDoc, getDocs, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+
+    const ADMIN_EMAIL = "rajneshc510@gmail.com";
+
+    // Capture ?ref=CODE from URL immediately on load
+    (function captureReferralParam() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const refCode = params.get("ref");
+            if (refCode && refCode.trim().length > 0) {
+                localStorage.setItem("earnova_referred_by", refCode.trim());
+            }
+        } catch (e) {
+            console.log("Referral param read skipped:", e);
+        }
+    })();
 
     const firebaseConfig = {
         apiKey: "AIzaSyCHTnkaOHGfpE8xDQuPKijuBI8KgnL1rhI",
@@ -1928,6 +2188,8 @@
 
     window.auth = auth;
     window.db = db;
+    window.lastStartedTaskName = "Upstox App";
+    window.lastStartedTaskReward = 90;
 
     function toMoneyNumber(value, fallback = 0) {
         const parsed = Number(value);
@@ -2032,6 +2294,8 @@
         if (event.key === 'Escape') {
             window.closeMobileSidebar();
             window.closeProfileMenu();
+            window.closeProofModal();
+            window.closeProofLightbox();
             document.querySelectorAll('.offer-details-backdrop.is-open').forEach(el => {
                 el.classList.remove('is-open');
                 el.setAttribute('aria-hidden', 'true');
@@ -2072,14 +2336,8 @@
             closeLoginModal();
             location.reload();
         } catch (error) {
-            console.log("Popup login fallback triggered:", error);
-            localStorage.setItem("earnova_user_name", "Rajnesh Chauhan");
-            localStorage.setItem("earnova_logged_in", "true");
-            if (!localStorage.getItem("earnova_saved_balance")) {
-                localStorage.setItem("earnova_saved_balance", "2.36");
-            }
-            closeLoginModal();
-            location.reload();
+            console.log("Popup login error:", error);
+            showToast("Google sign-in popup blocked ya cancel hua, kripya dobara try karein.", true);
         }
     };
 
@@ -2104,6 +2362,11 @@
     };
 
     window.copyReferralLink = function() {
+        if (!auth.currentUser) {
+            showToast("Apna unique referral link paane ke liye pehle Sign In karein!", true);
+            openLoginModal();
+            return;
+        }
         const linkInput = document.getElementById('userInviteLink');
         if (linkInput) {
             linkInput.select();
@@ -2113,7 +2376,7 @@
             } else {
                 document.execCommand('copy');
             }
-            showToast("Referral link copied successfully! 📋");
+            showToast("Referral link copied! Ab dost join karega to track ho jayega 📋");
         }
     };
 
@@ -2133,6 +2396,8 @@
         });
     };
 
+    // IMPORTANT: Does NOT add money to Available Balance or Pending / Under Review when clicking Start.
+    // Money is ONLY added manually by admin after reviewing the uploaded screenshot proof.
     window.startAppTask = async function(rewardAmount, taskUrl, taskName = 'Partner Task') {
         if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
             showToast("Offer start karne ke liye pehle sign in karein!", true);
@@ -2143,39 +2408,19 @@
         if (isProcessingTask) return;
         isProcessingTask = true;
 
+        window.lastStartedTaskName = taskName;
+        window.lastStartedTaskReward = rewardAmount;
+
         try {
-            let alreadyCompleted = startedTasks.includes(taskUrl);
-
-            if (auth.currentUser && !alreadyCompleted) {
-                const userRef = doc(db, "users", auth.currentUser.uid);
-                const snap = await getDoc(userRef);
-                if (snap.exists()) {
-                    const dbTasks = snap.data().startedTasks || [];
-                    if (dbTasks.includes(taskUrl)) {
-                        alreadyCompleted = true;
-                        startedTasks = Array.from(new Set([...startedTasks, ...dbTasks]));
-                        localStorage.setItem('earnova_completed_tasks', JSON.stringify(startedTasks));
-                        updateTaskButtonsUI(startedTasks);
-                    }
-                }
-            }
-
-            if (alreadyCompleted) {
-                if (taskUrl) window.open(taskUrl, '_blank');
-                showWarningModal(
-                    "Link Opened (Reward Already Tracked)",
-                    "Aapka partner offer link open kar diya gaya hai. Ek offer par reward sirf pehli baar hi track hota hai — dobara reward add nahi hoga."
-                );
-                return;
-            }
-
-            startedTasks.push(taskUrl);
-            localStorage.setItem('earnova_completed_tasks', JSON.stringify(startedTasks));
-            updateTaskButtonsUI(startedTasks);
-
             if (taskUrl) window.open(taskUrl, '_blank');
 
-            document.getElementById('taskModalAmountDisplay').innerText = "Pending Reward: ₹" + rewardAmount;
+            if (!startedTasks.includes(taskUrl)) {
+                startedTasks.push(taskUrl);
+                localStorage.setItem('earnova_completed_tasks', JSON.stringify(startedTasks));
+                updateTaskButtonsUI(startedTasks);
+            }
+
+            document.getElementById('taskModalAmountDisplay').innerText = "Offer Reward: ₹" + rewardAmount + " (After Screenshot Review)";
             const successModal = document.getElementById('taskSuccessModal');
             if (successModal) {
                 successModal.classList.remove('hidden');
@@ -2186,25 +2431,18 @@
 
             if (auth.currentUser) {
                 const userRef = doc(db, "users", auth.currentUser.uid);
-                const snap = await getDoc(userRef);
-                const currentPending = snap.exists() ? toMoneyNumber(snap.data().pendingWithdrawals, 0) : 0;
-                const nextPending = Number((currentPending + numericReward).toFixed(2));
-
                 const clickRecord = {
                     taskName: taskName,
                     taskUrl: taskUrl,
                     reward: numericReward,
                     clickedAt: new Date().toISOString(),
-                    status: "Pending Verification"
+                    status: "Awaiting Screenshot Proof"
                 };
 
                 await setDoc(userRef, {
-                    pendingWithdrawals: nextPending,
                     startedTasks: arrayUnion(taskUrl),
                     taskHistory: arrayUnion(clickRecord)
                 }, { merge: true });
-
-                renderPendingBalance(nextPending);
 
                 try {
                     await addDoc(collection(db, "task_clicks"), {
@@ -2216,11 +2454,6 @@
                 } catch (logErr) {
                     console.log("Global task_clicks log skipped:", logErr.message);
                 }
-            } else {
-                const currentPending = toMoneyNumber(localStorage.getItem('earnova_saved_pending'), 0);
-                const nextPending = Number((currentPending + numericReward).toFixed(2));
-                localStorage.setItem('earnova_saved_pending', nextPending.toFixed(2));
-                renderPendingBalance(nextPending);
             }
         } catch (error) {
             console.error("Task start error:", error);
@@ -2229,6 +2462,456 @@
             isProcessingTask = false;
         }
     };
+
+    /* ================= SCREENSHOT PROOF UPLOAD SYSTEM ================= */
+    let compressedProofDataUrl = "";
+
+    window.syncProofRewardSelect = function() {
+        const select = document.getElementById("proofTaskName");
+        const rewardInput = document.getElementById("proofRewardAmount");
+        if (!select || !rewardInput) return;
+        const opt = select.options[select.selectedIndex];
+        rewardInput.value = opt ? (opt.getAttribute("data-reward") || "0") : "0";
+    };
+
+    window.openProofModal = function(taskName = "", rewardAmount = 0) {
+        if (!auth.currentUser) {
+            showToast("Screenshot upload karne ke liye pehle Google se Sign In karein!", true);
+            openLoginModal();
+            return;
+        }
+        const modal = document.getElementById("proofUploadModal");
+        const select = document.getElementById("proofTaskName");
+        const rewardInput = document.getElementById("proofRewardAmount");
+        const fileInput = document.getElementById("proofScreenshotFile");
+        const previewWrap = document.getElementById("proofPreviewWrap");
+        const noteInput = document.getElementById("proofUserNote");
+
+        compressedProofDataUrl = "";
+        if (fileInput) fileInput.value = "";
+        if (previewWrap) previewWrap.classList.add("hidden");
+        if (noteInput) noteInput.value = "";
+
+        if (taskName && select) {
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === taskName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        if (rewardAmount && rewardInput) {
+            rewardInput.value = rewardAmount;
+        } else {
+            window.syncProofRewardSelect();
+        }
+
+        if (modal) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+    };
+
+    window.closeProofModal = function() {
+        const modal = document.getElementById("proofUploadModal");
+        if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+    };
+
+    function compressScreenshot(file, maxSize = 900, quality = 0.65) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxSize || height > maxSize) {
+                        if (width > height) {
+                            height = Math.round((height * maxSize) / width);
+                            width = maxSize;
+                        } else {
+                            width = Math.round((width * maxSize) / height);
+                            height = maxSize;
+                        }
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL("image/jpeg", quality));
+                };
+                img.onerror = reject;
+                img.src = e.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    window.previewProofScreenshot = async function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+            compressedProofDataUrl = await compressScreenshot(file, 900, 0.65);
+            const previewImg = document.getElementById("proofPreviewImg");
+            const previewWrap = document.getElementById("proofPreviewWrap");
+            if (previewImg && previewWrap) {
+                previewImg.src = compressedProofDataUrl;
+                previewWrap.classList.remove("hidden");
+            }
+        } catch (err) {
+            console.error("Image compression error:", err);
+            showToast("Screenshot read karne mein problem aayi, dusri image try karein.", true);
+        }
+    };
+
+    window.submitTaskProof = async function() {
+        if (!auth.currentUser) {
+            showToast("Pehle Sign In karein!", true);
+            openLoginModal();
+            return;
+        }
+        const taskName = document.getElementById("proofTaskName").value;
+        const rewardAmount = toMoneyNumber(document.getElementById("proofRewardAmount").value, 0);
+        const userNote = document.getElementById("proofUserNote").value.trim();
+        const btn = document.getElementById("submitProofBtn");
+
+        if (!userNote) {
+            showToast("Kripya registered mobile number ya email likhein!", true);
+            return;
+        }
+        if (!compressedProofDataUrl) {
+            showToast("Kripya task complete karne ka screenshot select karein!", true);
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Uploading Proof...";
+
+        try {
+            const userRef = doc(db, "users", auth.currentUser.uid);
+            const userSnap = await getDoc(userRef);
+            const referredBy = userSnap.exists() ? (userSnap.data().referredBy || localStorage.getItem("earnova_referred_by") || "") : (localStorage.getItem("earnova_referred_by") || "");
+
+            const proofPayload = {
+                uid: auth.currentUser.uid,
+                userName: auth.currentUser.displayName || "User",
+                userEmail: auth.currentUser.email || "",
+                referredBy: referredBy,
+                taskName: taskName,
+                rewardAmount: rewardAmount,
+                userNote: userNote,
+                screenshotBase64: compressedProofDataUrl,
+                status: "Pending Review",
+                creditedAmount: 0,
+                submittedAt: new Date().toISOString()
+            };
+
+            await addDoc(collection(db, "task_proofs"), proofPayload);
+
+            closeProofModal();
+            showToast("Screenshot proof submit ho gaya! Admin check karke balance add karenge ✓");
+            loadUserSubmittedProofs();
+        } catch (err) {
+            console.error("Proof submit error:", err);
+            showToast("Upload failed! Screenshot size chhota rakh kar dobara try karein ya WhatsApp par bhejein.", true);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Submit Screenshot Proof ✓";
+        }
+    };
+
+    window.loadUserSubmittedProofs = async function() {
+        const container = document.getElementById("user-proofs-list");
+        if (!container) return;
+
+        if (!auth.currentUser) {
+            container.innerHTML = "<p class='text-slate-400'>Sign in karke apne submitted task proofs dekhein.</p>";
+            return;
+        }
+
+        container.innerHTML = "<p class='text-slate-400'>Loading your submitted proofs...</p>";
+
+        try {
+            const q = query(collection(db, "task_proofs"), where("uid", "==", auth.currentUser.uid));
+            const snap = await getDocs(q);
+            const items = [];
+            snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.submittedAt || "").localeCompare(a.submittedAt || ""));
+
+            if (items.length === 0) {
+                container.innerHTML = "<p class='text-slate-400'>Abhi tak koi task screenshot submit nahi kiya gaya hai.</p>";
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const badgeClass = item.status === "Approved"
+                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+                    : item.status === "Rejected"
+                    ? "bg-rose-500/20 text-rose-300 border-rose-400/30"
+                    : "bg-amber-500/20 text-amber-300 border-amber-400/30";
+
+                const dateStr = item.submittedAt ? new Date(item.submittedAt).toLocaleString("en-IN") : "";
+                const creditNote = item.status === "Approved" ? ` • Credited: ₹${item.creditedAmount || item.rewardAmount}` : "";
+
+                return `
+                    <div class="navy-subcard rounded-xl p-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-bold text-white truncate">${escapeHtml(item.taskName)} (₹${item.rewardAmount})</p>
+                            <p class="text-[11px] text-slate-400 truncate">Details: ${escapeHtml(item.userNote || "")} • ${dateStr}</p>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold border ${badgeClass}">
+                            ${escapeHtml(item.status || "Pending Review")}${creditNote}
+                        </span>
+                    </div>
+                `;
+            }).join("");
+        } catch (err) {
+            console.error("Load user proofs error:", err);
+            container.innerHTML = "<p class='text-rose-400'>Proofs load karne mein error aaya.</p>";
+        }
+    };
+
+    /* ================= REFERRAL TRACKING DISPLAY ================= */
+    window.loadMyReferrals = async function() {
+        const listEl = document.getElementById("my-referrals-list");
+        const countEl = document.getElementById("my-referrals-count");
+        if (!listEl) return;
+
+        if (!auth.currentUser) {
+            if (countEl) countEl.innerText = "0";
+            listEl.innerHTML = "<p class='text-slate-400'>Sign in karke apni referral history dekhein.</p>";
+            return;
+        }
+
+        const myCode = auth.currentUser.uid.slice(0, 8);
+        listEl.innerHTML = "<p class='text-slate-400'>Loading referrals...</p>";
+
+        try {
+            const q = query(collection(db, "referrals"), where("referrerCode", "==", myCode));
+            const snap = await getDocs(q);
+            const refs = [];
+            snap.forEach(d => refs.push({ id: d.id, ...d.data() }));
+            refs.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+            if (countEl) countEl.innerText = String(refs.length);
+            if (refs.length === 0) {
+                listEl.innerHTML = "<p class='text-slate-400'>Abhi tak kisi dost ne aapke link se join nahi kiya hai.</p>";
+                return;
+            }
+
+            listEl.innerHTML = refs.map(r => {
+                const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : "";
+                return `
+                    <div class="bg-[#060f24] border border-blue-500/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-white truncate">${escapeHtml(r.referredName || "Friend")}</p>
+                            <p class="text-[11px] text-slate-400 truncate">Joined: ${dateStr}</p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full ${r.bonusCredited ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/20 text-blue-300'}">
+                            ${r.bonusCredited ? '₹25 Credited ✓' : escapeHtml(r.status || 'Joined')}
+                        </span>
+                    </div>
+                `;
+            }).join("");
+        } catch (err) {
+            console.error("Load referrals error:", err);
+            listEl.innerHTML = "<p class='text-rose-400'>Referrals load nahi ho sake.</p>";
+        }
+    };
+
+    /* ================= ADMIN REVIEW DASHBOARD (rajneshc510@gmail.com) ================= */
+    window.openProofLightbox = function(src) {
+        const modal = document.getElementById("proofLightboxModal");
+        const img = document.getElementById("lightboxImg");
+        if (modal && img) {
+            img.src = src;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+    };
+
+    window.closeProofLightbox = function() {
+        const modal = document.getElementById("proofLightboxModal");
+        if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+    };
+
+    window.loadAdminDashboard = async function() {
+        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+
+        const proofsEl = document.getElementById("admin-proofs-list");
+        const refsEl = document.getElementById("admin-referrals-list");
+        if (proofsEl) proofsEl.innerHTML = "<p class='text-slate-400'>Loading user proofs...</p>";
+        if (refsEl) refsEl.innerHTML = "<p class='text-slate-400'>Loading referrals...</p>";
+
+        try {
+            const pSnap = await getDocs(collection(db, "task_proofs"));
+            const proofs = [];
+            pSnap.forEach(d => proofs.push({ id: d.id, ...d.data() }));
+            proofs.sort((a, b) => (b.submittedAt || "").localeCompare(a.submittedAt || ""));
+
+            if (proofsEl) {
+                if (proofs.length === 0) {
+                    proofsEl.innerHTML = "<p class='text-slate-400'>Koi screenshot proof abhi submit nahi hua hai.</p>";
+                } else {
+                    proofsEl.innerHTML = proofs.map(p => {
+                        const dateStr = p.submittedAt ? new Date(p.submittedAt).toLocaleString("en-IN") : "";
+                        const isPending = p.status === "Pending Review";
+                        const inputId = `admin-amt-${p.id}`;
+                        return `
+                            <div class="navy-subcard rounded-xl p-4 flex flex-col md:flex-row gap-4 justify-between">
+                                <div class="flex flex-col sm:flex-row gap-3.5 min-w-0 flex-1">
+                                    <img src="${p.screenshotBase64 || ''}" onclick="openProofLightbox('${p.screenshotBase64 || ''}')" alt="Proof" class="w-28 h-28 object-cover rounded-xl border border-blue-400/30 cursor-pointer shrink-0 bg-[#060f24]">
+                                    <div class="min-w-0 space-y-1">
+                                        <p class="text-sm font-extrabold text-white">${escapeHtml(p.taskName)} — <span class="text-amber-300">₹${p.rewardAmount}</span></p>
+                                        <p class="text-xs text-slate-300"><strong>User:</strong> ${escapeHtml(p.userName)} (${escapeHtml(p.userEmail)})</p>
+                                        <p class="text-xs text-slate-300"><strong>Note/Mobile:</strong> ${escapeHtml(p.userNote || '')}</p>
+                                        <p class="text-[11px] text-blue-300"><strong>Referred By Code:</strong> ${escapeHtml(p.referredBy || 'Direct (No Referral)')}</p>
+                                        <p class="text-[11px] text-slate-400">Submitted: ${dateStr} • Status: <strong class="${p.status === 'Approved' ? 'text-emerald-400' : p.status === 'Rejected' ? 'text-rose-400' : 'text-amber-300'}">${escapeHtml(p.status)}</strong></p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-center gap-2 shrink-0 md:w-56">
+                                    ${isPending ? `
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-bold text-slate-300">₹</span>
+                                            <input type="number" id="${inputId}" value="${p.rewardAmount}" class="w-full border border-blue-500/30 bg-[#060f24] text-white font-bold px-2.5 py-1.5 rounded-lg text-xs">
+                                        </div>
+                                        <button type="button" onclick="adminApproveProof('${p.id}', '${p.uid}', '${inputId}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+                                            ✓ Approve &amp; Credit Balance
+                                        </button>
+                                        <button type="button" onclick="adminRejectProof('${p.id}')" class="bg-rose-600/80 hover:bg-rose-700 text-white font-bold py-1.5 px-3 rounded-xl text-xs transition">
+                                            ✕ Reject
+                                        </button>
+                                    ` : `
+                                        <span class="text-center py-2 px-3 rounded-xl font-bold text-xs ${p.status === 'Approved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                                            ${p.status === 'Approved' ? 'Credited ₹' + (p.creditedAmount || p.rewardAmount) : 'Rejected'}
+                                        </span>
+                                    `}
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+                }
+            }
+
+            const rSnap = await getDocs(collection(db, "referrals"));
+            const refs = [];
+            rSnap.forEach(d => refs.push({ id: d.id, ...d.data() }));
+            refs.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+            if (refsEl) {
+                if (refs.length === 0) {
+                    refsEl.innerHTML = "<p class='text-slate-400'>Abhi tak koi referral record nahi hai.</p>";
+                } else {
+                    refsEl.innerHTML = refs.map(r => {
+                        const dateStr = r.createdAt ? new Date(r.createdAt).toLocaleString("en-IN") : "";
+                        return `
+                            <div class="navy-subcard rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-bold text-white">Referrer Code: <span class="text-amber-300">${escapeHtml(r.referrerCode)}</span> → Friend: ${escapeHtml(r.referredName)} (${escapeHtml(r.referredEmail)})</p>
+                                    <p class="text-[11px] text-slate-400">Joined: ${dateStr} • Status: ${escapeHtml(r.status || 'Joined')}</p>
+                                </div>
+                                ${!r.bonusCredited ? `
+                                    <button type="button" onclick="adminCreditReferralBonus('${r.id}', '${r.referrerCode}')" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs transition">
+                                        Credit ₹25 Bonus
+                                    </button>
+                                ` : `
+                                    <span class="shrink-0 text-emerald-300 font-bold text-xs">₹25 Credited ✓</span>
+                                `}
+                            </div>
+                        `;
+                    }).join("");
+                }
+            }
+        } catch (err) {
+            console.error("Admin load error:", err);
+            if (proofsEl) proofsEl.innerHTML = "<p class='text-rose-400'>Admin data load nahi hua (Firestore rules check karein).</p>";
+        }
+    };
+
+    window.adminApproveProof = async function(proofId, userUid, amountInputId) {
+        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+        const amount = toMoneyNumber(document.getElementById(amountInputId)?.value, 0);
+        if (amount <= 0) {
+            showToast("Valid amount daalein!", true);
+            return;
+        }
+        try {
+            const userRef = doc(db, "users", userUid);
+            const userSnap = await getDoc(userRef);
+            const currentBal = userSnap.exists() ? toMoneyNumber(userSnap.data().walletBalance, 0) : 0;
+            const nextBal = Number((currentBal + amount).toFixed(2));
+
+            await setDoc(userRef, { walletBalance: nextBal }, { merge: true });
+            await updateDoc(doc(db, "task_proofs", proofId), {
+                status: "Approved",
+                creditedAmount: amount,
+                reviewedAt: new Date().toISOString()
+            });
+
+            showToast(`₹${amount} user ke Available Balance mein credit ho gaya! ✓`);
+            loadAdminDashboard();
+        } catch (err) {
+            console.error("Approve proof error:", err);
+            showToast("Approve karne mein error aaya (Firestore security rules check karein).", true);
+        }
+    };
+
+    window.adminRejectProof = async function(proofId) {
+        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+        try {
+            await updateDoc(doc(db, "task_proofs", proofId), {
+                status: "Rejected",
+                reviewedAt: new Date().toISOString()
+            });
+            showToast("Proof rejected.");
+            loadAdminDashboard();
+        } catch (err) {
+            console.error("Reject proof error:", err);
+            showToast("Reject karne mein error aaya.", true);
+        }
+    };
+
+    window.adminCreditReferralBonus = async function(referralDocId, referrerCode) {
+        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+        try {
+            const uq = query(collection(db, "users"), where("referralCode", "==", referrerCode));
+            const uSnap = await getDocs(uq);
+            if (uSnap.empty) {
+                showToast("Referrer user nahi mila!", true);
+                return;
+            }
+            const referrerDoc = uSnap.docs[0];
+            const currentBal = toMoneyNumber(referrerDoc.data().walletBalance, 0);
+            const nextBal = Number((currentBal + 25).toFixed(2));
+            await updateDoc(doc(db, "users", referrerDoc.id), { walletBalance: nextBal });
+            await updateDoc(doc(db, "referrals", referralDocId), {
+                bonusCredited: true,
+                status: "₹25 Credited",
+                creditedAt: new Date().toISOString()
+            });
+            showToast("Referrer ko ₹25 bonus credit ho gaya! ✓");
+            loadAdminDashboard();
+        } catch (err) {
+            console.error("Referral bonus error:", err);
+            showToast("Referral bonus credit karne mein error aaya.", true);
+        }
+    };
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
 
     window.closeTaskSuccessModal = function() {
         const modal = document.getElementById('taskSuccessModal');
@@ -2350,6 +3033,7 @@
         const profileInfo = document.getElementById('user-profile-info');
         const headerLoginBtn = document.getElementById('header-login-btn');
         const sLogout = document.getElementById('sbtn-logout');
+        const sAdmin = document.getElementById('sbtn-admin');
         const inviteInput = document.getElementById('userInviteLink');
         const defaultAvatar = "https://www.svgrepo.com/show/498547/profile.svg";
 
@@ -2358,7 +3042,16 @@
             if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
             if (profileInfo) profileInfo.classList.remove('hidden');
             if (sLogout) sLogout.classList.remove('hidden');
-            if (inviteInput) inviteInput.value = `https://earnova-eus.pages.dev/?ref=${user.uid.slice(0, 8)}`;
+            if (sAdmin) {
+                if (user.email === ADMIN_EMAIL) {
+                    sAdmin.classList.remove('hidden');
+                } else {
+                    sAdmin.classList.add('hidden');
+                }
+            }
+
+            const myRefCode = user.uid.slice(0, 8);
+            if (inviteInput) inviteInput.value = `https://earnova-eus.pages.dev/?ref=${myRefCode}`;
 
             const profilePic = document.getElementById('nav-profile-pic');
             if (profilePic) profilePic.src = user.photoURL || defaultAvatar;
@@ -2377,16 +3070,62 @@
 
             const userRef = doc(db, "users", user.uid);
             const userSnap = await getDoc(userRef);
+            const savedRefParam = localStorage.getItem("earnova_referred_by") || "";
+            const validReferredBy = (savedRefParam && savedRefParam !== myRefCode) ? savedRefParam : "";
+
             if (!userSnap.exists()) {
                 await setDoc(userRef, {
-                    name: user.displayName,
-                    email: user.email,
+                    name: user.displayName || "User",
+                    email: user.email || "",
+                    referralCode: myRefCode,
+                    referredBy: validReferredBy,
                     walletBalance: 0,
                     pendingWithdrawals: 0,
                     startedTasks: [],
                     taskHistory: [],
                     joinedAt: new Date()
                 });
+
+                if (validReferredBy) {
+                    try {
+                        await addDoc(collection(db, "referrals"), {
+                            referrerCode: validReferredBy,
+                            referredUid: user.uid,
+                            referredName: user.displayName || "User",
+                            referredEmail: user.email || "",
+                            status: "Joined (Pending Task)",
+                            bonusAmount: 25,
+                            bonusCredited: false,
+                            createdAt: new Date().toISOString()
+                        });
+                    } catch (refErr) {
+                        console.log("Referral log skipped:", refErr);
+                    }
+                }
+            } else {
+                const existingData = userSnap.data();
+                const updates = {};
+                if (!existingData.referralCode) updates.referralCode = myRefCode;
+                if (existingData.referredBy === undefined && validReferredBy) {
+                    updates.referredBy = validReferredBy;
+                    try {
+                        await addDoc(collection(db, "referrals"), {
+                            referrerCode: validReferredBy,
+                            referredUid: user.uid,
+                            referredName: user.displayName || "User",
+                            referredEmail: user.email || "",
+                            status: "Joined (Pending Task)",
+                            bonusAmount: 25,
+                            bonusCredited: false,
+                            createdAt: new Date().toISOString()
+                        });
+                    } catch (refErr) {
+                        console.log("Referral log skipped:", refErr);
+                    }
+                }
+                if (Object.keys(updates).length > 0) {
+                    await setDoc(userRef, updates, { merge: true });
+                }
             }
 
             onSnapshot(userRef, (docSnap) => {
@@ -2401,21 +3140,25 @@
                     updateTaskButtonsUI(startedTasks);
                 }
             });
+
+            loadUserSubmittedProofs();
+            loadMyReferrals();
         } else {
+            if (sAdmin) sAdmin.classList.add('hidden');
             if (localStorage.getItem("earnova_logged_in") === "true") {
                 if (gBtn) gBtn.classList.add('hidden');
                 if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
                 if (profileInfo) profileInfo.classList.remove('hidden');
                 if (sLogout) sLogout.classList.remove('hidden');
 
-                const savedName = localStorage.getItem("earnova_user_name") || "Rajnesh Chauhan";
+                const savedName = localStorage.getItem("earnova_user_name") || "User";
                 const popupName = document.getElementById('popup-user-name');
                 if (popupName) popupName.innerText = savedName;
 
                 const userNameDisplay = document.getElementById('user-name-display');
                 if (userNameDisplay) userNameDisplay.innerText = savedName;
 
-                const savedBal = toMoneyNumber(localStorage.getItem('earnova_saved_balance'), 2.36);
+                const savedBal = toMoneyNumber(localStorage.getItem('earnova_saved_balance'), 0);
                 const savedPending = toMoneyNumber(localStorage.getItem('earnova_saved_pending'), 0);
                 renderWalletBalance(savedBal);
                 renderPendingBalance(savedPending);
@@ -2455,6 +3198,9 @@
 
         if (tabId === 'scratch') initScratchCanvas();
         if (tabId === 'checkin') renderCheckinUI();
+        if (tabId === 'tasks') loadUserSubmittedProofs();
+        if (tabId === 'refer') loadMyReferrals();
+        if (tabId === 'admin') loadAdminDashboard();
         updateTaskButtonsUI(startedTasks);
         syncBonusStatusBadges();
         window.scrollTo({ top: 0, behavior: 'smooth' });
