@@ -3820,6 +3820,8 @@ ${inviteUrl}`;
         if (modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            modal.style.display = 'block';
+            modal.style.zIndex = '9999';
         }
         if (!isUserAuthenticated()) {
             document.body.style.overflow = "hidden";
