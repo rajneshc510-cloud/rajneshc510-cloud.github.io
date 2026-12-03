@@ -980,7 +980,7 @@
                         </div>
                         <div class="flex flex-col items-end shrink-0 ml-2">
                             <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹50</span>
-                            <button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
+                            <<button type="button" onclick="openOfferModal('mpokketOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
                         </div>
                     </div>
 
@@ -2126,7 +2126,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                   </svg>
                 </span>
-                <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required class="login-field">
+                <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" class="login-field">
               </div>
             </div>
 
@@ -2136,7 +2136,7 @@
                 <label for="login-pass" class="text-[10px] font-bold tracking-[1.6px] text-slate-400 uppercase">
                   Password
                 </label>
-                <button type="button" onclick="resetEarnovaPassword()" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition">
+                <button type="button" onclick="showToast('Google Sign-In use karein ya support se contact karein.')" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition">
                   Forgot password?
                 </button>
               </div>
@@ -2146,7 +2146,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                   </svg>
                 </span>
-                <input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password" required minlength="6" class="login-field pr-11">
+                <input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password" class="login-field pr-11">
                 <button type="button" onclick="toggleEarnovaPassword()" aria-label="Toggle password visibility"
                   class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-300 p-1 transition">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2738,8 +2738,8 @@ function toggleEarnovaAuthMode() {
 <!-- FIREBASE & APP LOGIC SCRIPT -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, addDoc, getDocs, query, where, arrayUnion, writeBatch } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, addDoc, getDocs, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
 
     const ADMIN_EMAIL = "rajneshc510@gmail.com";
 
@@ -2797,11 +2797,29 @@ function toggleEarnovaAuthMode() {
         if (el) el.innerText = formatMoney(value);
     }
 
-    // Wallet credits must be issued by a trusted server after validating the event.
-    // A static HTML page must never decide or write a user's cash balance.
     window.addRewardToWallet = async function(amount) {
-        showToast("Wallet reward credit abhi paused hai. Secure server verification setup hone ke baad hi credit hoga.", true);
-        return false;
+        const addAmt = Number(toMoneyNumber(amount, 0).toFixed(2));
+        if (!Number.isFinite(addAmt) || addAmt <= 0) return;
+
+        try {
+            if (auth.currentUser) {
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                const snap = await getDoc(userRef);
+                const currentBal = snap.exists() ? toMoneyNumber(snap.data().walletBalance, 0) : 0;
+                const nextBal = Number((currentBal + addAmt).toFixed(2));
+                await setDoc(userRef, { walletBalance: nextBal }, { merge: true });
+                renderWalletBalance(nextBal);
+            } else {
+                const stored = localStorage.getItem('earnova_saved_balance');
+                const currentBal = toMoneyNumber(stored !== null ? stored : 0, 0);
+                const nextBal = Number((currentBal + addAmt).toFixed(2));
+                localStorage.setItem('earnova_saved_balance', nextBal.toFixed(2));
+                renderWalletBalance(nextBal);
+            }
+        } catch (err) {
+            console.error("Wallet reward update error:", err);
+            showToast("Wallet update failed, please try again.", true);
+        }
     };
 
     function syncBonusStatusBadges() {
@@ -2898,6 +2916,7 @@ function toggleEarnovaAuthMode() {
         try {
             const result = await signInWithPopup(auth, provider);
             localStorage.setItem("earnova_user_name", result.user.displayName || "User");
+            localStorage.setItem("earnova_logged_in", "true");
             closeLoginModal();
             location.reload();
         } catch (error) {
@@ -2906,65 +2925,23 @@ function toggleEarnovaAuthMode() {
         }
     };
 
-    window.simulateLogin = async function() {
-        const email = document.getElementById("login-email")?.value.trim() || "";
-        const password = document.getElementById("login-pass")?.value || "";
-        const submitBtn = document.getElementById("login-submit-btn");
-        if (!email || !password) {
-            showToast("Email aur password dono enter karein.", true);
+    window.simulateLogin = function() {
+        const emailInput = document.getElementById("login-email").value;
+        if (!emailInput.trim()) {
+            showToast("Kripya apna email address enter karein!", true);
             return;
         }
-        if (password.length < 6) {
-            showToast("Password kam se kam 6 characters ka hona chahiye.", true);
-            return;
-        }
-        if (submitBtn) submitBtn.disabled = true;
-        try {
-            if (window.earnovaSignupMode) {
-                const credential = await createUserWithEmailAndPassword(auth, email, password);
-                const displayName = email.split("@")[0];
-                await updateProfile(credential.user, { displayName });
-                showToast("Account successfully create ho gaya!");
-            } else {
-                await signInWithEmailAndPassword(auth, email, password);
-                showToast("Sign in successful!");
-            }
-            closeLoginModal();
-        } catch (error) {
-            console.error("Email authentication error:", error);
-            const messages = {
-                "auth/email-already-in-use": "Is email se account pehle se bana hua hai. Sign in karein.",
-                "auth/invalid-email": "Email address sahi nahi hai.",
-                "auth/invalid-credential": "Email ya password galat hai.",
-                "auth/user-not-found": "Account nahi mila. Pehle Create Account karein.",
-                "auth/weak-password": "Password kam se kam 6 characters ka rakhein.",
-                "auth/network-request-failed": "Internet connection check karein."
-            };
-            showToast(messages[error.code] || "Authentication nahi ho paya. Dobara try karein.", true);
-        } finally {
-            if (submitBtn) submitBtn.disabled = false;
-        }
-    };
-
-    window.resetEarnovaPassword = async function() {
-        const email = document.getElementById("login-email")?.value.trim() || "";
-        if (!email) return showToast("Password reset ke liye pehle email enter karein.", true);
-        try {
-            await sendPasswordResetEmail(auth, email);
-            showToast("Password reset email bhej diya gaya hai. Inbox check karein.");
-        } catch (error) {
-            console.error("Password reset error:", error);
-            showToast("Reset email nahi bhej paye. Email check karein.", true);
-        }
+        const nameToUse = emailInput.split('@')[0];
+        localStorage.setItem("earnova_user_name", nameToUse);
+        localStorage.setItem("earnova_logged_in", "true");
+        closeLoginModal();
+        location.reload();
     };
 
     window.logout = function() {
         signOut(auth).then(() => {
-            ["earnova_logged_in", "earnova_user_name", "earnova_saved_balance", "earnova_saved_pending"].forEach(k => localStorage.removeItem(k));
+            localStorage.clear();
             location.reload();
-        }).catch(error => {
-            console.error("Sign out error:", error);
-            showToast("Sign out nahi ho paya. Dobara try karein.", true);
         });
     };
 
@@ -3027,7 +3004,7 @@ ${inviteUrl}`;
     // IMPORTANT: Does NOT add money to Available Balance or Pending / Under Review when clicking Start.
     // Money is ONLY added manually by admin after reviewing the uploaded screenshot proof.
     window.startAppTask = async function(rewardAmount, taskUrl, taskName = 'Partner Task') {
-        if (!auth.currentUser) {
+        if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
             showToast("Offer start karne ke liye pehle sign in karein!", true);
             openLoginModal();
             return;
@@ -3464,35 +3441,30 @@ ${inviteUrl}`;
     };
 
     window.adminApproveProof = async function(proofId, userUid, amountInputId) {
-        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) {
-            showToast("Admin permission required.", true);
-            return;
-        }
+        if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
         const amount = toMoneyNumber(document.getElementById(amountInputId)?.value, 0);
-        if (!Number.isFinite(amount) || amount <= 0 || !userUid || !proofId) {
-            showToast("Valid proof aur amount check karein.", true);
+        if (amount <= 0) {
+            showToast("Valid amount daalein!", true);
             return;
         }
         try {
-            const proofRef = doc(db, "task_proofs", proofId);
             const userRef = doc(db, "users", userUid);
-            const [proofSnap, userSnap] = await Promise.all([getDoc(proofRef), getDoc(userRef)]);
-            if (!proofSnap.exists() || !userSnap.exists()) throw new Error("Proof ya user record nahi mila.");
-            if (proofSnap.data().status === "Approved") {
-                showToast("Ye proof pehle hi approve ho chuka hai.", true);
-                return;
-            }
-            const currentBal = toMoneyNumber(userSnap.data().walletBalance, 0);
+            const userSnap = await getDoc(userRef);
+            const currentBal = userSnap.exists() ? toMoneyNumber(userSnap.data().walletBalance, 0) : 0;
             const nextBal = Number((currentBal + amount).toFixed(2));
-            const batch = writeBatch(db);
-            batch.update(userRef, { walletBalance: nextBal });
-            batch.update(proofRef, { status: "Approved", creditedAmount: amount, reviewedAt: new Date().toISOString() });
-            await batch.commit();
-            showToast(`₹${amount.toFixed(2)} balance mein credit kar diya gaya.`);
+
+            await setDoc(userRef, { walletBalance: nextBal }, { merge: true });
+            await updateDoc(doc(db, "task_proofs", proofId), {
+                status: "Approved",
+                creditedAmount: amount,
+                reviewedAt: new Date().toISOString()
+            });
+
+            showToast(`₹${amount} user ke Available Balance mein credit ho gaya! ✓`);
             loadAdminDashboard();
         } catch (err) {
             console.error("Approve proof error:", err);
-            showToast("Approve nahi hua. Firestore Rules aur proof status check karein.", true);
+            showToast("Approve karne mein error aaya (Firestore security rules check karein).", true);
         }
     };
 
@@ -3521,18 +3493,14 @@ ${inviteUrl}`;
                 return;
             }
             const referrerDoc = uSnap.docs[0];
-            const referralRef = doc(db, "referrals", referralDocId);
-            const referralSnap = await getDoc(referralRef);
-            if (!referralSnap.exists() || referralSnap.data().bonusCredited === true) {
-                showToast("Referral bonus pehle hi credit ho chuka hai ya record nahi mila.", true);
-                return;
-            }
             const currentBal = toMoneyNumber(referrerDoc.data().walletBalance, 0);
             const nextBal = Number((currentBal + 25).toFixed(2));
-            const batch = writeBatch(db);
-            batch.update(doc(db, "users", referrerDoc.id), { walletBalance: nextBal });
-            batch.update(referralRef, { bonusCredited: true, status: "₹25 Credited", creditedAt: new Date().toISOString() });
-            await batch.commit();
+            await updateDoc(doc(db, "users", referrerDoc.id), { walletBalance: nextBal });
+            await updateDoc(doc(db, "referrals", referralDocId), {
+                bonusCredited: true,
+                status: "₹25 Credited",
+                creditedAt: new Date().toISOString()
+            });
             showToast("Referrer ko ₹25 bonus credit ho gaya! ✓");
             loadAdminDashboard();
         } catch (err) {
@@ -3568,60 +3536,90 @@ ${inviteUrl}`;
     let isProcessingWithdrawal = false;
 
     window.requestWithdrawal = async function() {
-        if (!auth.currentUser) {
-            showToast("Withdrawal ke liye pehle Firebase se sign in karein.", true);
+        if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
+            showToast("Withdrawal ke liye pehle sign in karein!", true);
             openLoginModal();
             return;
         }
+
         if (isProcessingWithdrawal) return;
-        const method = document.getElementById('paymentMethod')?.value || 'upi';
-        const upiId = document.getElementById('upiId')?.value.trim() || '';
-        const bankAcc = document.getElementById('bankAcc')?.value.trim() || '';
-        const bankIfsc = document.getElementById('bankIfsc')?.value.trim().toUpperCase() || '';
-        const amount = Number(document.getElementById('selectedWithdrawAmount')?.value);
-        if (method === 'upi' && !upiId) return showToast("Kripya apni UPI ID bharein.", true);
-        if (method === 'bank' && (!bankAcc || !bankIfsc)) return showToast("Bank Account Number aur IFSC dono bharein.", true);
-        if (!Number.isFinite(amount) || amount < 30) return showToast("Kam se kam ₹30 select karein.", true);
+
+        const method = document.getElementById('paymentMethod').value;
+        const upiId = document.getElementById('upiId').value.trim();
+        const bankAcc = document.getElementById('bankAcc').value.trim();
+        const bankIfsc = document.getElementById('bankIfsc').value.trim().toUpperCase();
+        const amount = parseFloat(document.getElementById('selectedWithdrawAmount').value);
+
+        if (method === 'upi' && !upiId) {
+            return showToast("Kripya apni UPI ID bharein.", true);
+        }
+        if (method === 'bank' && (!bankAcc || !bankIfsc)) {
+            return showToast("Kripya Bank Account Number aur IFSC Code dono bharein.", true);
+        }
+        if (isNaN(amount) || amount < 30) {
+            return showToast("Kam se kam ₹30 select karein.", true);
+        }
 
         isProcessingWithdrawal = true;
+
         try {
-            const userRef = doc(db, "users", auth.currentUser.uid);
-            const userSnap = await getDoc(userRef);
-            if (!userSnap.exists()) throw new Error("User wallet record nahi mila.");
-            const currentBal = toMoneyNumber(userSnap.data().walletBalance, 0);
-            if (amount > currentBal) {
-                showToast("Aapke available balance se zyada amount request nahi kar sakte.", true);
-                return;
+            if (auth.currentUser) {
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                const snap = await getDoc(userRef);
+
+                if (snap.exists()) {
+                    const currentBal = toMoneyNumber(snap.data().walletBalance, 0);
+                    if (amount > currentBal) {
+                        return showToast("Aapke wallet mein itna balance nahi hai!", true);
+                    }
+
+                    const nextBal = Number((currentBal - amount).toFixed(2));
+                    const withdrawalData = {
+                        uid: auth.currentUser.uid,
+                        userName: auth.currentUser.displayName || snap.data().name || "User",
+                        userEmail: auth.currentUser.email || snap.data().email || "",
+                        amount: amount,
+                        method: method,
+                        upiId: method === 'upi' ? upiId : "",
+                        bankAcc: method === 'bank' ? bankAcc : "",
+                        bankIfsc: method === 'bank' ? bankIfsc : "",
+                        status: "Pending",
+                        requestedAt: new Date().toISOString()
+                    };
+
+                    await updateDoc(userRef, {
+                        walletBalance: nextBal,
+                        withdrawalHistory: arrayUnion(withdrawalData)
+                    });
+
+                    renderWalletBalance(nextBal);
+
+                    try {
+                        await addDoc(collection(db, "withdrawal_requests"), withdrawalData);
+                    } catch (reqErr) {
+                        console.log("withdrawal_requests write skipped:", reqErr.message);
+                    }
+
+                    document.getElementById('upiId').value = '';
+                    document.getElementById('bankAcc').value = '';
+                    document.getElementById('bankIfsc').value = '';
+                    resetAmountSelection();
+                    showWithdrawalSuccessModal();
+                }
+            } else {
+                const currentBal = toMoneyNumber(localStorage.getItem('earnova_saved_balance'), 0);
+                if (amount > currentBal) {
+                    return showToast("Aapke wallet mein itna balance nahi hai!", true);
+                }
+                const nextBal = Number((currentBal - amount).toFixed(2));
+                localStorage.setItem('earnova_saved_balance', nextBal.toFixed(2));
+                renderWalletBalance(nextBal);
+                resetAmountSelection();
+                showWithdrawalSuccessModal();
             }
-            const pendingQuery = query(collection(db, "withdrawal_requests"), where("uid", "==", auth.currentUser.uid), where("status", "==", "Pending"));
-            const pendingSnap = await getDocs(pendingQuery);
-            if (!pendingSnap.empty) {
-                showToast("Aapki ek withdrawal request pehle se review mein hai.", true);
-                return;
-            }
-            const withdrawalData = {
-                uid: auth.currentUser.uid,
-                userName: auth.currentUser.displayName || userSnap.data().name || "User",
-                userEmail: auth.currentUser.email || "",
-                amount,
-                method,
-                upiId: method === 'upi' ? upiId : "",
-                bankAcc: method === 'bank' ? bankAcc : "",
-                bankIfsc: method === 'bank' ? bankIfsc : "",
-                status: "Pending",
-                requestedAt: new Date().toISOString()
-            };
-            await addDoc(collection(db, "withdrawal_requests"), withdrawalData);
-            // Balance is intentionally not changed here. A trusted admin/backend must
-            // validate and reserve/deduct funds before an actual payout.
-            document.getElementById('upiId').value = '';
-            document.getElementById('bankAcc').value = '';
-            document.getElementById('bankIfsc').value = '';
-            resetAmountSelection();
-            showToast("Withdrawal request submit ho gayi. Admin verification ke baad process hogi.");
         } catch (error) {
             console.error("Withdrawal error:", error);
-            showToast("Request submit nahi hui. Firestore Rules check karke dobara try karein.", true);
+            showToast("Withdrawal request mein error aaya, dobara try karein.", true);
         } finally {
             isProcessingWithdrawal = false;
         }
@@ -3752,14 +3750,34 @@ ${inviteUrl}`;
             loadMyReferrals();
         } else {
             if (sAdmin) sAdmin.classList.add('hidden');
-            if (gBtn) gBtn.classList.remove('hidden');
-            if (headerLoginBtn) headerLoginBtn.classList.remove('hidden');
-            if (profileInfo) profileInfo.classList.add('hidden');
-            if (sLogout) sLogout.classList.add('hidden');
-            const userNameDisplay = document.getElementById('user-name-display');
-            if (userNameDisplay) userNameDisplay.innerText = 'Guest';
-            renderWalletBalance(0);
-            renderPendingBalance(0);
+            if (localStorage.getItem("earnova_logged_in") === "true") {
+                if (gBtn) gBtn.classList.add('hidden');
+                if (headerLoginBtn) headerLoginBtn.classList.add('hidden');
+                if (profileInfo) profileInfo.classList.remove('hidden');
+                if (sLogout) sLogout.classList.remove('hidden');
+
+                const savedName = localStorage.getItem("earnova_user_name") || "User";
+                const popupName = document.getElementById('popup-user-name');
+                if (popupName) popupName.innerText = savedName;
+
+                const userNameDisplay = document.getElementById('user-name-display');
+                if (userNameDisplay) userNameDisplay.innerText = savedName;
+
+                const savedBal = toMoneyNumber(localStorage.getItem('earnova_saved_balance'), 0);
+                const savedPending = toMoneyNumber(localStorage.getItem('earnova_saved_pending'), 0);
+                renderWalletBalance(savedBal);
+                renderPendingBalance(savedPending);
+                updateTaskButtonsUI(startedTasks);
+            } else {
+                if (gBtn) gBtn.classList.remove('hidden');
+                if (headerLoginBtn) headerLoginBtn.classList.remove('hidden');
+                if (profileInfo) profileInfo.classList.add('hidden');
+                if (sLogout) sLogout.classList.add('hidden');
+                const userNameDisplay = document.getElementById('user-name-display');
+                if (userNameDisplay) userNameDisplay.innerText = 'Guest';
+                renderWalletBalance(0);
+                renderPendingBalance(0);
+            }
         }
     });
 
@@ -3794,7 +3812,7 @@ ${inviteUrl}`;
     };
 
    function isUserAuthenticated() {
-        return Boolean(auth.currentUser);
+        return Boolean(auth.currentUser) || localStorage.getItem("earnova_logged_in") === "true";
     }
 
     window.openLoginModal = function() {
@@ -4059,7 +4077,7 @@ ${inviteUrl}`;
         syncBonusStatusBadges();
 
         const statusMsg = document.getElementById('scratch-status-msg');
-        if (statusMsg) statusMsg.innerText = "Reward preview complete. Wallet credit secure verification ke baad hoga.";
+        if (statusMsg) statusMsg.innerText = "🎉 ₹0.40 aapke wallet mein add ho gaya!";
 
         document.getElementById('rewardModalAmountDisplay').innerText = "Scratch Reward: ₹" + reward.toFixed(2);
         const rewardModal = document.getElementById('rewardClaimModal');
@@ -4107,12 +4125,14 @@ ${inviteUrl}`;
                 btn.innerText = 'Come Back Tomorrow ✓';
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
             }
-        }
-        const loginScreen = document.getElementById('login-modal');
-        if (loginScreen) {
+         const loginScreen = document.getElementById('login-modal');
+        if (loginScreen && !auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
             loginScreen.classList.remove('hidden');
             loginScreen.style.display = 'block';
             loginScreen.style.zIndex = '9999';
+            document.body.style.overflow = 'hidden';
+        }
+            
         }
     });
 </script>
