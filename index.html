@@ -3811,20 +3811,32 @@ ${inviteUrl}`;
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+   function isUserAuthenticated() {
+        return Boolean(auth.currentUser) || localStorage.getItem("earnova_logged_in") === "true";
+    }
+
     window.openLoginModal = function() {
         const modal = document.getElementById('login-modal');
         if (modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
+        if (!isUserAuthenticated()) {
+            document.body.style.overflow = "hidden";
+        }
     };
 
     window.closeLoginModal = function() {
+        if (!isUserAuthenticated()) {
+            showToast("Aage badhne ke liye pehle Sign In ya Create Account karein!", true);
+            return;
+        }
         const modal = document.getElementById('login-modal');
         if (modal) {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+        document.body.style.overflow = "";
     };
 
     window.togglePaymentFields = function() {
@@ -4111,6 +4123,12 @@ ${inviteUrl}`;
                 btn.innerText = 'Come Back Tomorrow ✓';
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
             }
+           setTimeout(() => {
+               if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
+                  window.openLoginModal();
+             }
+          }, 150);
+            
         }
     });
 </script>
