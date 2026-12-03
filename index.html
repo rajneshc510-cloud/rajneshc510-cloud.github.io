@@ -4125,11 +4125,13 @@ ${inviteUrl}`;
                 btn.innerText = 'Come Back Tomorrow ✓';
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
             }
-           setTimeout(() => {
-               if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
-                  window.openLoginModal();
-             }
-          }, 150);
+         const loginScreen = document.getElementById('login-modal');
+        if (loginScreen && !auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
+            loginScreen.classList.remove('hidden');
+            loginScreen.style.display = 'block';
+            loginScreen.style.zIndex = '9999';
+            document.body.style.overflow = 'hidden';
+        }
             
         }
     });
