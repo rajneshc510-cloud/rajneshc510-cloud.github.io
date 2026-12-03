@@ -1002,24 +1002,6 @@
                         </div>
                     </div>
 
-                    <!-- ANGELONE (HOME GRID CARD) -->
-                    <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-                                <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
-                            </div>
-                            <div class="min-w-0">
-                                <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily</span>
-                                <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
-                                <p class="text-[11px] text-slate-400 font-medium truncate">Account Open • No VPN / Bots</p>
-                            </div>
-                        </div>
-                        <div class="flex flex-col items-end shrink-0 ml-2">
-                            <span class="font-extrabold text-sky-300 text-sm sm:text-base mb-1">₹170</span>
-                            <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-                        </div>
-                    </div>
-
               <!-- HDFC SKY WEB (HOME GRID CARD) -->
                     <div class="navy-row-card p-4 rounded-2xl flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3.5 min-w-0 flex-1">
@@ -1230,27 +1212,6 @@
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="openProofModal('Equitas Savings App', 250)" class="shine-green bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>
                             <button type="button" onclick="openOfferModal('equitasSavingsOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ANGELONE ROW CARD -->
-                <div class="navy-row-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center">
-                            <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'text-base font-extrabold text-amber-300 tracking-tight\'>AO</span>'">
-                        </div>
-                        <div class="min-w-0">
-                            <span class="text-[9px] font-bold uppercase tracking-wider text-sky-300 bg-blue-500/15 border border-blue-400/25 px-2 py-0.5 rounded">Demat • Daily • IN</span>
-                            <h3 class="font-bold text-white text-sm sm:text-base leading-tight mt-1 truncate">AngelOne</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">Account Open &bull; Paid Daily &bull; No VPN / Bots</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col items-end shrink-0 ml-2 gap-1.5">
-                        <span class="font-extrabold text-sky-300 text-base">₹170</span>
-                        <div class="flex items-center gap-2">
-                          <button type="button" onclick="openProofModal('AngelOne', 170)" class="shine-green bg-emerald-600/90 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-emerald-400/30 transition">Proof</button>  
-                          <button type="button" onclick="openOfferModal('angeloneOfferDetails')" class="shine-blue bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold px-4 py-1.5 rounded-xl border border-blue-400/30 transition">Start</button>
                         </div>
                     </div>
                 </div>
@@ -1726,7 +1687,6 @@
                     <option value="mPokket" data-reward="50">mPokket (₹50)</option>
                     <option value="Airtel Payments Bank" data-reward="180">Airtel Payments Bank (₹180)</option>
                     <option value="Equitas Savings App" data-reward="250">Equitas Savings App (₹250)</option>
-                    <option value="AngelOne" data-reward="170">AngelOne (₹170)</option>
                 </select>
                 <input type="hidden" id="proofRewardAmount" value="90">
             </div>
@@ -2524,61 +2484,6 @@ function toggleEarnovaAuthMode() {
                     Start Now →
                 </button>
                 <button type="button" onclick="closeOfferModal('equitasSavingsOfferDetails'); openProofModal('Equitas Savings App', 250);" class="offer-proof-btn">
-                    📸 Upload Proof
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ANGELONE OVERLAY -->
-<div id="angeloneOfferDetails" class="offer-details-backdrop" aria-hidden="true">
-    <div class="offer-details-panel">
-        <div class="offer-details-header">
-            <button type="button" onclick="closeOfferModal('angeloneOfferDetails')" class="offer-back-btn" aria-label="Back">&larr;</button>
-            <h2 class="offer-details-heading">Offer Details</h2>
-        </div>
-
-        <div class="offer-hero-card">
-            <div class="offer-hero-top">
-                <span class="offer-verified-pill">&#10003; VERIFIED TASK</span>
-                <span class="offer-reward-pill">+₹170</span>
-            </div>
-            <div class="offer-hero-main">
-                <div class="offer-hero-icon overflow-hidden p-0 bg-[#08122b]">
-                    <img src="angelone.png.png" alt="AngelOne" class="w-full h-full object-cover" onerror="this.outerHTML='AO'">
-                </div>
-                <div>
-                    <div class="offer-hero-title">ANGELONE</div>
-                    <p class="offer-hero-desc">Demat &amp; trading account opening offer in India</p>
-                    <div class="offer-status-tag">Account Open &bull; Paid Daily &bull; No VPN / Bots</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="offer-path-label">COMPLETION PATH</div>
-
-        <div class="offer-step-wrap">
-            <div class="offer-step-num">01</div>
-            <div class="offer-step-card">
-                <div class="offer-step-head">
-                    <span class="offer-step-title">Demat Account Opening &amp; Screenshot Proof</span>
-                    <span class="offer-step-meta">FINAL &bull; +₹170</span>
-                </div>
-                <ol class="offer-step-list">
-                    <li>Click <strong>Start Now</strong> below to open the verified AngelOne offer link</li>
-                    <li>Complete the account opening steps cleanly in one session</li>
-                    <li>Take a completion screenshot and click <strong>Upload Proof</strong> to submit for review</li>
-                </ol>
-            </div>
-        </div>
-
-        <div class="offer-bottom-cta-wrap">
-            <div class="offer-bottom-cta-inner">
-                <button type="button" onclick="closeOfferModal('angeloneOfferDetails'); startAppTask(170, 'https://track.pynix.in/c/?o=115&a=561', 'AngelOne');" class="offer-start-now-btn">
-                    Start Now &rarr;
-                </button>
-                <button type="button" onclick="closeOfferModal('angeloneOfferDetails'); openProofModal('AngelOne', 170);" class="offer-proof-btn">
                     📸 Upload Proof
                 </button>
             </div>
