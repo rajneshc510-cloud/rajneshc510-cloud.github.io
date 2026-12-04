@@ -1804,7 +1804,7 @@
      EARNOVA BRANDED LOGIN EXPERIENCE (WHITE & PURPLE SHADED)
      ========================================== -->
 <div id="login-modal"
- class="hidden fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#faf8ff] text-[#1e1b4b]">
+ class="fixed inset-0 z-[9999] block overflow-y-auto overscroll-contain bg-[#faf8ff] text-[#1e1b4b]">
 
 <style>
 #login-modal {
@@ -1818,6 +1818,15 @@
 #login-modal.hidden {
   display: none !important;
 }
+#login-modal.auth-locked {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+}
+#login-modal.auth-unlocked {
+  display: none !important;
+}    
 
 /* Unified White & Shaded Purple Atmospheric Background */
 #login-modal .earnova-fullpage-bg {
