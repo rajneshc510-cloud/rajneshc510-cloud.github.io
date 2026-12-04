@@ -4074,7 +4074,7 @@ ${inviteUrl}`;
         if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
         window.showTab('dashboard');
         renderCheckinUI();
         updateTaskButtonsUI(startedTasks);
@@ -4087,7 +4087,9 @@ ${inviteUrl}`;
                 btn.innerText = 'Come Back Tomorrow ✓';
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
             }
-       const hasSession = Boolean(auth.currentUser) || localStorage.getItem("earnova_logged_in") === "true";
+        }
+
+        const hasSession = Boolean(auth.currentUser) || localStorage.getItem("earnova_logged_in") === "true";
         if (!hasSession) {
             if (typeof window.lockEarnovaUI === "function") {
                 window.lockEarnovaUI();
@@ -4099,18 +4101,17 @@ ${inviteUrl}`;
         }
     });
 
-document.addEventListener("click", function(e) {
-  const gBtn = e.target.closest("#googleSignInBtn");
-  if (gBtn) {
-    e.preventDefault();
-    if (typeof window.loginWithGoogle === "function") {
-      window.loginWithGoogle();
-    } else {
-      alert("Page abhi load ho raha hai ya script mein error hai. Console (F12) check karein.");
-    }
-  }
-});
-    
+    document.addEventListener("click", function(e) {
+        const gBtn = e.target.closest("#googleSignInBtn");
+        if (gBtn) {
+            e.preventDefault();
+            if (typeof window.loginWithGoogle === "function") {
+                window.loginWithGoogle();
+            } else {
+                showToast("Login script load nahi ho saki, page refresh karein.", true);
+            }
+        }
+    });
 </script>
 
 </body>
