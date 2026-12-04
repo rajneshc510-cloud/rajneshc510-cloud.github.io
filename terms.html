@@ -1,95 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms &amp; Conditions • Earnova</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms &amp; Conditions • Earnova</title>
+    <link rel="icon" type="image/png" href="logo.png.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #faf7ff 0%, #f5f3ff 45%, #ffffff 100%);
+            color: #1e1b4b;
+        }
+        .light-card {
+            background: #ffffff;
+            border: 1px solid #e9d5ff;
+            box-shadow: 0 12px 30px -14px rgba(109, 40, 217, 0.14);
+        }
+        .light-subcard {
+            background: #faf5ff;
+            border: 1px solid #e9d5ff;
+        }
+    </style>
 </head>
-<body class="bg-[#050d21] text-slate-200 min-h-screen">
-  <div class="max-w-6xl mx-auto px-4 py-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-blue-500/20 pb-5 mb-8">
-      <div class="flex items-center gap-3">
-       <div class="h-10 w-10 rounded-xl overflow-hidden bg-[#08122b] border border-blue-400/25 flex items-center justify-center shrink-0">
-      <img src="logo.png.png" alt="Earnova Logo" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\'font-extrabold text-sky-300\'>EN</span>'">
-   </div>
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-white">Terms &amp; Conditions</h1>
-          <p class="text-xs text-slate-400">Earnova Partner Rewards • Official Guidelines, FAQs &amp; About Us</p>
+<body class="min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="h-10 w-10 rounded-xl bg-purple-50 border border-purple-200 p-1 flex items-center justify-center shrink-0">
+                    <img src="logo.png.png" alt="Earnova" class="w-full h-full object-contain rounded-lg" onerror="this.outerHTML='<span class=\'font-black text-purple-700 text-base\'>EN</span>'">
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">Terms &amp; Conditions</h1>
+                    <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Earnova Partner Rewards • Official Guidelines, FAQs &amp; About Us</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
+                <span>&larr;</span>
+                <span>Back to Earnova</span>
+            </a>
         </div>
-      </div>
-      <a href="index.html" class="px-4 py-2 rounded-xl bg-[#0b1936] hover:bg-[#112652] border border-blue-400/30 text-xs sm:text-sm font-semibold text-sky-300 transition">
-        &larr; Back to Earnova
-      </a>
-    </div>
+    </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- MAIN CONTENT: TERMS & CONDITIONS -->
-      <div class="lg:col-span-2 space-y-6">
-        <section id="terms" class="bg-[#08122b] border border-blue-500/20 rounded-2xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-white">1. Terms &amp; Conditions</h2>
-            <span class="text-xs text-sky-300 bg-blue-500/15 px-2.5 py-1 rounded-lg">Updated Dec 2026</span>
-          </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            By accessing or using Earnova, you agree to follow all platform rules and partner offer conditions. Rewards depend on partner verification, valid completion steps, and anti-fraud checks.
-          </p>
-          <ul class="list-disc pl-5 text-sm text-slate-300 space-y-2">
-            <li>Follow each offer&rsquo;s exact steps (such as account opening, KYC, minimum funding, or qualifying transaction) in a single clean session.</li>
-            <li>VPN, proxy, bots, incentive abuse, fake screenshots, or multiple/self-referral manipulation are strictly prohibited and may lead to reward cancellation or account restriction.</li>
-            <li>Payouts are processed after advertiser/network validation and are subject to minimum withdrawal limits and verification checks.</li>
-          </ul>
-        </section>
+    <!-- MAIN CONTENT -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- FAQs SECTION -->
-        <section id="faqs" class="bg-[#08122b] border border-blue-500/20 rounded-2xl p-6 space-y-4">
-          <h2 class="text-lg font-bold text-white">2. FAQs</h2>
-          <div class="space-y-3 text-sm">
-            <div class="bg-[#050d21]/80 border border-blue-500/15 rounded-xl p-4">
-              <p class="font-semibold text-sky-300">How do I earn rewards on Earnova?</p>
-              <p class="text-slate-300 mt-1">Open a verified partner offer, read the instructions carefully, complete the required steps through the tracking link, and submit your completion proof when asked.</p>
+            <!-- LEFT / MAIN SECTIONS -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- 1. TERMS & CONDITIONS -->
+                <section id="terms" class="light-card rounded-2xl p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1. Terms &amp; Conditions</h2>
+                        <span class="text-[11px] font-bold text-purple-700 bg-purple-100 border border-purple-200 px-3 py-1 rounded-full">Updated Dec 2026</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        By accessing or using Earnova, you agree to follow all platform rules and partner offer conditions. Rewards depend on partner verification, valid completion steps, and anti-fraud checks.
+                    </p>
+
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+                        <li>Follow each offer&rsquo;s exact steps (such as account opening, KYC, minimum funding, or qualifying transaction) in a single clean session.</li>
+                        <li>VPN, proxy, bots, incentive abuse, fake screenshots, or multiple/self-referral manipulation are strictly prohibited and may lead to reward cancellation or account restriction.</li>
+                        <li>Payouts are processed after advertiser/network validation and are subject to minimum withdrawal limits (₹30) and verification checks.</li>
+                        <li>Rewards are credited to your Earnova Available Balance only after your uploaded screenshot proof and partner conversion are verified.</li>
+                    </ul>
+                </section>
+
+                <!-- 2. FAQS -->
+                <section id="faqs" class="light-card rounded-2xl p-5 sm:p-7 space-y-4">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">2. FAQs</h2>
+
+                    <div class="space-y-3">
+                        <div class="light-subcard rounded-xl p-4">
+                            <h3 class="text-sm font-bold text-purple-700">How do I earn rewards on Earnova?</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Open a verified partner offer, read the instructions carefully, complete the required steps through the tracking link, and submit your completion proof screenshot.
+                            </p>
+                        </div>
+
+                        <div class="light-subcard rounded-xl p-4">
+                            <h3 class="text-sm font-bold text-purple-700">When is balance added to my account?</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Balance is credited after proof review and partner tracking/validation confirmation. Timing varies by campaign rules.
+                            </p>
+                        </div>
+
+                        <div class="light-subcard rounded-xl p-4">
+                            <h3 class="text-sm font-bold text-purple-700">How can I withdraw my earnings?</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                Once your Available Balance reaches ₹30 or more, go to the Withdraw section and submit a request via UPI or Bank Transfer (IMPS/NEFT).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. ABOUT US -->
+                <section id="about" class="light-card rounded-2xl p-5 sm:p-7 space-y-3">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3. About Us</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Earnova is an Indian partner-rewards and affiliate discovery portal connecting users with verified Demat, digital banking, and financial service offers with transparent terms and UPI/Bank payout support.
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        Support Email: <a href="mailto:rajneshc510@gmail.com" class="text-purple-700 font-bold hover:underline">rajneshc510@gmail.com</a>
+                    </p>
+                </section>
+
             </div>
-            <div class="bg-[#050d21]/80 border border-blue-500/15 rounded-xl p-4">
-              <p class="font-semibold text-sky-300">When is balance added to my account?</p>
-              <p class="text-slate-300 mt-1">Balance is credited after proof review and partner tracking/validation confirmation. Timing varies by campaign rules.</p>
-            </div>
-            <div class="bg-[#050d21]/80 border border-blue-500/15 rounded-xl p-4">
-              <p class="font-semibold text-sky-300">How can I contact support?</p>
-              <p class="text-slate-300 mt-1">You can reach Earnova support via email at <span class="text-sky-300 font-medium">rajneshc510@gmail.com</span> or through the Help &amp; Support section.</p>
-            </div>
-          </div>
-        </section>
 
-        <!-- ABOUT US SECTION -->
-        <section id="about-us" class="bg-[#08122b] border border-blue-500/20 rounded-2xl p-6 space-y-3">
-          <h2 class="text-lg font-bold text-white">3. About Us</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Earnova is a rewards and partner-offer discovery platform built to help users find verified financial, demat, banking, and digital offers with clear step-by-step guidance.
-          </p>
-          <p class="text-sm text-slate-400">
-            Our goal is to keep offer terms transparent and make task tracking simple for everyday users.
-          </p>
-        </section>
-      </div>
+            <!-- RIGHT QUICK NAVIGATION -->
+            <aside class="lg:col-span-4 light-card rounded-2xl p-5 space-y-3 lg:sticky lg:top-24">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700">On This Page</p>
+                <div class="space-y-2">
+                    <a href="#terms" class="block w-full px-3.5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs sm:text-sm font-bold text-slate-800 transition">
+                        Terms &amp; Conditions
+                    </a>
+                    <a href="#faqs" class="block w-full px-3.5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs sm:text-sm font-bold text-slate-800 transition">
+                        FAQs
+                    </a>
+                    <a href="#about" class="block w-full px-3.5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs sm:text-sm font-bold text-slate-800 transition">
+                        About Us
+                    </a>
+                </div>
+            </aside>
 
-      <!-- SIDEBAR PANEL: FAQs & ABOUT US QUICK LINKS -->
-      <aside class="space-y-4">
-        <div class="bg-[#08122b] border border-blue-500/20 rounded-2xl p-5 space-y-3">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300">On This Page</h3>
-          <div class="space-y-2 text-sm">
-            <a href="#terms" class="block px-3.5 py-2.5 rounded-xl bg-[#0b1936] hover:bg-[#122958] text-white font-medium transition">
-              Terms &amp; Conditions
-            </a>
-            <a href="#faqs" class="block px-3.5 py-2.5 rounded-xl bg-[#0b1936] hover:bg-[#122958] text-white font-medium transition">
-              FAQs
-            </a>
-            <a href="#about-us" class="block px-3.5 py-2.5 rounded-xl bg-[#0b1936] hover:bg-[#122958] text-white font-medium transition">
-              About Us
-            </a>
-          </div>
         </div>
-      </aside>
-    </div>
-  </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-purple-200/80 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>&copy; 2026 Earnova. All Rights Reserved.</span>
+            <a href="privacy.html" class="text-purple-700 font-semibold hover:underline">Privacy Policy</a>
+        </div>
+    </footer>
+
 </body>
 </html>
