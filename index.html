@@ -2850,31 +2850,55 @@ function toggleEarnovaAuthMode() {
         }
     };
 
-    window.loginWithGoogle = async function() {
-        try {
-            const result = await signInWithPopup(auth, provider);
-            localStorage.setItem("earnova_user_name", result.user.displayName || "User");
-            localStorage.setItem("earnova_logged_in", "true");
-            closeLoginModal();
-            location.reload();
-        } catch (error) {
-            console.log("Popup login error:", error);
-            showToast("Google sign-in popup blocked ya cancel hua, kripya dobara try karein.", true);
-        }
-    };
+    window.unlockEarnovaUI = function() {
+    const loginModal = document.getElementById('login-modal');
+    if (loginModal) {
+        loginModal.classList.remove('auth-locked');
+        loginModal.classList.add('auth-unlocked');
+        loginModal.classList.add('hidden');
+        loginModal.style.display = 'none';
+    }
+    document.body.style.overflow = '';
+};
 
-    window.simulateLogin = function() {
-        const emailInput = document.getElementById("login-email").value;
-        if (!emailInput.trim()) {
-            showToast("Kripya apna email address enter karein!", true);
-            return;
-        }
-        const nameToUse = emailInput.split('@')[0];
-        localStorage.setItem("earnova_user_name", nameToUse);
+window.lockEarnovaUI = function() {
+    const loginModal = document.getElementById('login-modal');
+    if (loginModal) {
+        loginModal.classList.remove('auth-unlocked');
+        loginModal.classList.remove('hidden');
+        loginModal.classList.add('auth-locked');
+        loginModal.style.display = 'block';
+        loginModal.style.zIndex = '99999';
+    }
+    document.body.style.overflow = 'hidden';
+};
+    
+    window.loginWithGoogle = async function() {
+    try {
+        const result = await signInWithPopup(auth, provider);
+        localStorage.setItem("earnova_user_name", result.user.displayName || "User");
         localStorage.setItem("earnova_logged_in", "true");
-        closeLoginModal();
+        window.unlockEarnovaUI();
         location.reload();
-    };
+    } catch (error) {
+        console.error("Google sign-in error:", error);
+        showToast("Google login error: " + (error.code || error.message), true);
+    }
+};
+
+   window.simulateLogin = function() {
+    const emailEl = document.getElementById("login-email");
+    const emailInput = emailEl ? emailEl.value.trim() : "";
+    if (!emailInput) {
+        showToast("Kripya apna email address enter karein!", true);
+        return;
+    }
+    const nameToUse = emailInput.split('@')[0];
+    localStorage.setItem("earnova_user_name", nameToUse);
+    localStorage.setItem("earnova_logged_in", "true");
+    window.unlockEarnovaUI();
+    location.reload();
+};
 
     window.logout = function() {
         signOut(auth).then(() => {
@@ -4063,14 +4087,15 @@ ${inviteUrl}`;
                 btn.innerText = 'Come Back Tomorrow ✓';
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
             }
-         const loginScreen = document.getElementById('login-modal');
-        if (loginScreen && !auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
-            loginScreen.classList.remove('hidden');
-            loginScreen.style.display = 'block';
-            loginScreen.style.zIndex = '9999';
-            document.body.style.overflow = 'hidden';
-        }
-            
+       const hasSession = Boolean(auth.currentUser) || localStorage.getItem("earnova_logged_in") === "true";
+        if (!hasSession) {
+            if (typeof window.lockEarnovaUI === "function") {
+                window.lockEarnovaUI();
+            }
+        } else {
+            if (typeof window.unlockEarnovaUI === "function") {
+                window.unlockEarnovaUI();
+            }
         }
     });
 </script>
