@@ -573,6 +573,41 @@
         ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
 
+        /* ================= MOBILE TASK CARD UNIFORM LAYOUT FIX ================= */
+#tasks .navy-row-card span[class*="uppercase"],
+#extra .navy-row-card span[class*="uppercase"],
+#dashboard .navy-row-card span[class*="uppercase"] {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 639px) {
+    #tasks .navy-row-card,
+    #extra .navy-row-card {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    #tasks .navy-row-card > div:first-child,
+    #extra .navy-row-card > div:first-child {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+    #tasks .navy-row-card > div:last-child,
+    #extra .navy-row-card > div:last-child {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(124, 58, 237, 0.12);
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+}
+        
         /* ================= PURPLE & GREEN BUTTONS SHINE EFFECT ================= */
         .shine-blue,
         .shine-green {
