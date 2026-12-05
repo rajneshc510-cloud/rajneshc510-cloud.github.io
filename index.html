@@ -4102,42 +4102,6 @@ ${inviteUrl}`;
             window.unlockEarnovaUI();
         }
     });
-
-/* ================= SMOOTH SCROLL & MOBILE PERFORMANCE BOOST ================= */
-html {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Mobile par heavy blur aur continuous shine animation band karke FPS badhayein */
-@media (max-width: 768px) {
-    .shine-blue::after,
-    .shine-green::after {
-        display: none !important;
-        animation: none !important;
-    }
-    header,
-    .mobile-bottom-nav,
-    #sidebarBackdrop,
-    #proofUploadModal,
-    #taskSuccessModal,
-    #rewardClaimModal,
-    #taskWarningModal,
-    #withdrawalSuccessModal,
-    #taskPopup {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-    .blur-3xl {
-        display: none !important;
-    }
-    .navy-row-card,
-    .navy-card {
-        box-shadow: 0 4px 12px rgba(91, 33, 182, 0.10) !important;
-        transition: transform 0.15s ease !important;
-    }
-}
-    
 </script>
 
 </body>
