@@ -3175,12 +3175,6 @@ ${inviteUrl}`;
             return;
         }
 
-  window.submitTaskProof = async function() {
-        if (!auth.currentUser) {
-            showToast("Pehle Google se Sign In karein!", true);
-            openLoginModal();
-            return;
-        }
         const taskName = document.getElementById("proofTaskName").value;
         const rewardAmount = toMoneyNumber(document.getElementById("proofRewardAmount").value, 0);
         const userNote = document.getElementById("proofUserNote").value.trim();
