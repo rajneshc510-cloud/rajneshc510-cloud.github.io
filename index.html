@@ -3533,7 +3533,7 @@ ${inviteUrl}`;
 
     let isProcessingWithdrawal = false;
 
-    window.requestWithdrawal = async function() {
+   window.requestWithdrawal = async function() {
         if (!auth.currentUser && localStorage.getItem("earnova_logged_in") !== "true") {
             showToast("Withdrawal ke liye pehle sign in karein!", true);
             openLoginModal();
@@ -3559,6 +3559,18 @@ ${inviteUrl}`;
         }
 
         isProcessingWithdrawal = true;
+
+        // Payment details ko localStorage mein save karein taaki agli baar auto-fill ho
+        const savedPayoutDetails = {
+            preferredMethod: method,
+            savedUpiId: upiId || localStorage.getItem('earnova_saved_upi') || "",
+            savedBankAcc: bankAcc || localStorage.getItem('earnova_saved_bank_acc') || "",
+            savedBankIfsc: bankIfsc || localStorage.getItem('earnova_saved_bank_ifsc') || ""
+        };
+        localStorage.setItem('earnova_saved_method', savedPayoutDetails.preferredMethod);
+        if (savedPayoutDetails.savedUpiId) localStorage.setItem('earnova_saved_upi', savedPayoutDetails.savedUpiId);
+        if (savedPayoutDetails.savedBankAcc) localStorage.setItem('earnova_saved_bank_acc', savedPayoutDetails.savedBankAcc);
+        if (savedPayoutDetails.savedBankIfsc) localStorage.setItem('earnova_saved_bank_ifsc', savedPayoutDetails.savedBankIfsc);
 
         try {
             if (auth.currentUser) {
@@ -3587,7 +3599,8 @@ ${inviteUrl}`;
 
                     await updateDoc(userRef, {
                         walletBalance: nextBal,
-                        withdrawalHistory: arrayUnion(withdrawalData)
+                        withdrawalHistory: arrayUnion(withdrawalData),
+                        savedPayoutDetails: savedPayoutDetails
                     });
 
                     renderWalletBalance(nextBal);
@@ -3598,9 +3611,6 @@ ${inviteUrl}`;
                         console.log("withdrawal_requests write skipped:", reqErr.message);
                     }
 
-                    document.getElementById('upiId').value = '';
-                    document.getElementById('bankAcc').value = '';
-                    document.getElementById('bankIfsc').value = '';
                     resetAmountSelection();
                     showWithdrawalSuccessModal();
                 }
@@ -3623,6 +3633,28 @@ ${inviteUrl}`;
         }
     };
 
+    window.populateSavedPayoutDetails = function(payoutData = null) {
+        const methodEl = document.getElementById('paymentMethod');
+        const upiEl = document.getElementById('upiId');
+        const accEl = document.getElementById('bankAcc');
+        const ifscEl = document.getElementById('bankIfsc');
+
+        const savedMethod = (payoutData && payoutData.preferredMethod) || localStorage.getItem('earnova_saved_method') || 'upi';
+        const savedUpi = (payoutData && payoutData.savedUpiId) || localStorage.getItem('earnova_saved_upi') || '';
+        const savedAcc = (payoutData && payoutData.savedBankAcc) || localStorage.getItem('earnova_saved_bank_acc') || '';
+        const savedIfsc = (payoutData && payoutData.savedBankIfsc) || localStorage.getItem('earnova_saved_bank_ifsc') || '';
+
+        if (methodEl && (savedMethod === 'upi' || savedMethod === 'bank')) {
+            methodEl.value = savedMethod;
+            if (typeof window.togglePaymentFields === 'function') {
+                window.togglePaymentFields();
+            }
+        }
+        if (upiEl && savedUpi && !upiEl.value) upiEl.value = savedUpi;
+        if (accEl && savedAcc && !accEl.value) accEl.value = savedAcc;
+        if (ifscEl && savedIfsc && !ifscEl.value) ifscEl.value = savedIfsc;
+    };
+    
     function resetAmountSelection() {
         document.getElementById('selectedWithdrawAmount').value = '';
         document.querySelectorAll('.amount-btn').forEach(b => {
@@ -3736,6 +3768,9 @@ ${inviteUrl}`;
                     const data = docSnap.data();
                     renderWalletBalance(data.walletBalance);
                     renderPendingBalance(data.pendingWithdrawals);
+                    if (data.savedPayoutDetails) {
+                        window.populateSavedPayoutDetails(data.savedPayoutDetails);
+                    }
 
                     const dbTasks = data.startedTasks || [];
                     startedTasks = Array.from(new Set([...startedTasks, ...dbTasks]));
@@ -4085,6 +4120,7 @@ ${inviteUrl}`;
         renderCheckinUI();
         updateTaskButtonsUI(startedTasks);
         syncBonusStatusBadges();
+        window.populateSavedPayoutDetails();
 
         if (localStorage.getItem('earnova_spin_date') === new Date().toDateString()) {
             const btn = document.getElementById('spinBtn');
