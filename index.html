@@ -1743,10 +1743,10 @@
                 <input type="hidden" id="proofRewardAmount" value="90">
             </div>
 
-            <div>
-                <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Registered Mobile / Email / Details</label>
-                <input type="text" id="proofUserNote" placeholder="e.g. 9876543210 or account opened email" class="w-full border border-purple-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#1e1b4b] placeholder-slate-400 bg-[#faf8ff] focus:outline-none focus:border-purple-600">
-            </div>
+                 <div>
+                    <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Registered Mobile Number (Task App) *</label>
+                    <input type="tel" id="proofUserNote" maxlength="10" placeholder="Enter 10-digit mobile number used in task" class="w-full border border-purple-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#1e1b4b] bg-[#faf8ff] focus:outline-none focus:border-purple-600" required>
+                </div>
 
             <div>
                 <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Upload Completion Screenshot</label>
@@ -3372,10 +3372,11 @@ ${inviteUrl}`;
         const userNote = document.getElementById("proofUserNote").value.trim();
         const btn = document.getElementById("submitProofBtn");
 
-        if (!userNote) {
-            showToast("Kripya registered mobile number ya email likhein!", true);
+       if (!/^[6-9]\d{9}$/.test(userNote)) {
+            showToast("Kripya task app mein register kiya hua 10-digit mobile number bharein.", true);
             return;
         }
+        
         if (!compressedProofDataUrl) {
             showToast("Kripya task complete karne ka screenshot select karein!", true);
             return;
